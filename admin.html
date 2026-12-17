@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#160F4D">
+<title>תשובות הרשמה – שבוע קודרום</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#120C3D; --muted:#6B7390; --line:#E6E3F2; --bg:#F6F5FC;
+  --navy:#160F4D; --navy2:#0E0A33;
+  --violet:#7C3AED; --pink:#EC4899; --cyan:#22C4DE; --gold:#FFD24A;
+  --accent:#6D28D9; --accent2:#C026D3;
+}
+html,body{height:100%}
+body{font-family:'Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,#3B1E8F 0%,#231469 45%,#0E0A33 100%);color:#fff;padding:22px 18px 30px;border-radius:0 0 30px 30px;box-shadow:0 18px 40px -22px rgba(20,12,70,.9)}
+.hero:before{content:'';position:absolute;top:-70px;right:-70px;width:220px;height:220px;background:radial-gradient(circle,rgba(236,72,153,.45),transparent 65%);border-radius:50%}
+.hero:after{content:'';position:absolute;bottom:-90px;left:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(34,196,222,.35),transparent 65%);border-radius:50%}
+.hero>*{position:relative;z-index:1}
+.brandrow{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
+.brandrow img{width:132px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700;text-align:center}
+.hero h1{font-size:27px;font-weight:900;margin:8px 0 8px;line-height:1.22;text-align:center;letter-spacing:-.01em}
+.hero h1 span{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4DE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:14.5px;opacity:.9;text-align:center;max-width:420px;margin:0 auto}
+.hero .meta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:999px;font-weight:600}
+.card{background:#fff;border-radius:22px;padding:20px;margin-top:16px;border:1px solid var(--line);box-shadow:0 10px 26px -22px rgba(18,12,61,.5)}
+.card>h2{font-size:17px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card>h2 .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));display:inline-block}
+.card .hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+.field{margin-bottom:15px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+label .opt{font-weight:500;color:var(--muted);font-size:12.5px}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;transition:border-color .15s,box-shadow .15s;appearance:none}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7390' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 14px center;padding-left:38px}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,58,237,.14)}
+input.err,select.err,textarea.err{border-color:#DC2626;box-shadow:0 0 0 4px rgba(220,38,38,.1)}
+.opts{display:grid;gap:9px}
+.opt-row{display:flex;align-items:center;gap:11px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;background:#fff;font-size:15px;font-weight:600;transition:all .12s;user-select:none}
+.opt-row:active{transform:scale(.994)}
+.opt-row input{width:20px;height:20px;accent-color:var(--violet);flex:0 0 auto}
+.opt-row.on{border-color:var(--violet);background:rgba(124,58,237,.06);box-shadow:0 0 0 3px rgba(124,58,237,.08)}
+/* workshop cards */
+.ws{position:relative;display:block;border:1.5px solid var(--line);border-radius:18px;padding:15px 15px 14px;cursor:pointer;background:#fff;transition:all .14s;user-select:none;overflow:hidden}
+.ws:before{content:'';position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,#7C3AED);opacity:.9}
+.ws.on{border-color:var(--c,#7C3AED);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#7C3AED) 18%,transparent);background:#FCFAFF}
+.ws .top{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.ws .tag{font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--c,#7C3AED);padding:4px 9px;border-radius:999px}
+.ws h3{font-size:16px;font-weight:800;line-height:1.28;margin-bottom:3px;padding-left:24px}
+.ws .who{font-size:13px;color:var(--muted);font-weight:600}
+.ws .when{display:flex;gap:8px;align-items:center;margin-top:9px;font-size:13px;font-weight:700;color:var(--ink)}
+.ws .when .chip{background:#F2EFFC;color:#4C1D95;border-radius:9px;padding:4px 9px;font-weight:800}
+.ws input{position:absolute;top:14px;left:14px;width:20px;height:20px;accent-color:var(--violet)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:16px;padding:17px;font-family:inherit;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 16px 30px -16px rgba(192,38,211,.85);cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55}
+.sticky{position:fixed;inset:auto 0 0 0;background:rgba(246,245,252,.92);backdrop-filter:blur(12px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:5}
+.sticky .inner{max-width:560px;margin:0 auto}
+.err-msg{color:#DC2626;font-size:13px;font-weight:600;margin-top:6px;display:none}
+.done{display:none;text-align:center;padding:44px 18px}
+.done .tick{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:#fff;font-size:38px;box-shadow:0 16px 30px -16px rgba(192,38,211,.8)}
+.done h2{font-size:23px;font-weight:900;margin-bottom:8px}
+.done p{color:var(--muted);font-size:15px}
+.logos{display:flex;align-items:center;justify-content:center;margin-top:26px}
+.logos img{width:100%;max-width:330px;height:auto;border-radius:10px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
+</style>
+<style>
+body{background:#F2F0FA}
+.wide{max-width:1100px;margin:0 auto;padding:0 14px 60px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1.5px solid #E0D9F5;background:#fff;color:#3B2E6E;font-family:inherit;font-size:13.5px;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;border-color:transparent}
+.search{flex:1;min-width:180px}
+.search input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid #E0D9F5;font-family:inherit;font-size:15px;background:#fff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.stat{background:#fff;border:1px solid #E6E3F2;border-radius:14px;padding:10px 14px;font-size:13px;color:#6B7390;font-weight:700}
+.stat b{color:#160F4D;font-size:18px;display:block}
+.tblwrap{background:#fff;border:1px solid #E6E3F2;border-radius:16px;overflow:auto;max-height:70vh}
+table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #F0EDF9}
+th{position:sticky;top:0;background:#F8F6FE;font-weight:800;color:#3B2E6E;z-index:2}
+tr:hover td{background:#FCFAFF}
+.muted{color:#6B7390}
+.empty{text-align:center;padding:40px 16px;color:#6B7390;font-size:15px}
+.gate{max-width:420px;margin:40px auto;background:#fff;border:1px solid #E6E3F2;border-radius:18px;padding:22px}
+.gate h2{font-size:18px;margin-bottom:8px}
+.gate p{font-size:13.5px;color:#6B7390;margin-bottom:14px}
+.gate input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #E6E3F2;font-size:16px;font-family:inherit;margin-bottom:10px}
+.gate button{width:100%;border:none;border-radius:12px;padding:14px;font-family:inherit;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#7C3AED,#EC4899)}
+.mini{border:1px solid #E0D9F5;background:#fff;color:#3B2E6E;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.err{color:#DC2626;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<header class="hero" style="padding:20px 18px 24px">
+  <div class="kickker" style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700;text-align:center">מחוז דרום · תקשוב דרום</div>
+  <h1 style="font-size:24px;text-align:center;margin-top:6px">תשובות הרשמה – <span style="background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4DE);-webkit-background-clip:text;background-clip:text;color:transparent">שבוע קודרום</span></h1>
+  <p style="font-size:13.5px;opacity:.9;text-align:center">נתונים חיים מהמסד · מתעדכן אוטומטית</p>
+</header>
+
+<div class="wide">
+  <div id="gate" class="gate">
+    <h2>כניסה לתשובות</h2>
+    <p>הזינו את קוד הגישה שקיבלתם. הקוד נשמר במכשיר הזה בלבד.</p>
+    <input id="key" type="password" placeholder="קוד גישה" autocomplete="current-password">
+    <button id="enter">כניסה</button>
+    <div class="err" id="gateErr">קוד שגוי. נסו שוב.</div>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="top">
+      <div class="tabs">
+        <button class="tab on" data-f="all">הכל</button>
+        <button class="tab" data-f="school">בתי ספר</button>
+        <button class="tab" data-f="codarom">סדנאות</button>
+        <button class="tab" data-f="teachers">מורים</button>
+      </div>
+      <div class="search"><input id="q" placeholder="חיפוש: בית ספר, איש קשר, סדנה…"></div>
+      <button class="mini" id="refresh">רענון</button>
+      <button class="mini" id="csv">הורדת אקסל</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="nAll">0</b>סה״כ תשובות</div>
+      <div class="stat"><b id="nSchool">0</b>בתי ספר</div>
+      <div class="stat"><b id="nWs">0</b>סדנאות</div>
+      <div class="stat"><b id="last">—</b>עדכון אחרון</div>
+    </div>
+    <div class="tblwrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </div>
+</div>
+
+<script>
+const API = 'https://south-code-week.asherna.workers.dev/api/responses';
+const LABELS = {school:'בית ספר', semel:'סמל מוסד', authority:'רשות', city:'יישוב', contact:'איש קשר', role:'תפקיד', phone:'טלפון', email:'מייל', intent:'השתתפות', workshop:'סדנה', participants:'משתתפים', grades:'שכבות', equipment:'ציוד', notes:'הערות', name:'שם'};
+const FORM_NAMES = {school:'בית ספר', 'codarom-school':'בית ספר', codarom:'סדנה', 'codarom-teachers':'סדנת מורים'};
+let rows = [], filter = 'all', key = localStorage.getItem('kdrmKey') || '';
+
+const $ = s => document.querySelector(s);
+
+function showGate(msg){
+  $('#gate').style.display = 'block';
+  $('#dash').style.display = 'none';
+  if(msg) $('#gateErr').style.display = 'block';
+}
+
+async function load(){
+  if(!key) return showGate(false);
+  try{
+    const r = await fetch(API + '?key=' + encodeURIComponent(key), {cache:'no-store'});
+    if(r.status === 401){ localStorage.removeItem('kdrmKey'); key=''; return showGate(true); }
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error || 'error');
+    rows = j.rows || [];
+    $('#gate').style.display = 'none';
+    $('#dash').style.display = 'block';
+    render();
+  }catch(e){
+    showGate(true);
+  }
+}
+
+function dataOf(row){
+  try{ return typeof row.data === 'string' ? JSON.parse(row.data) : (row.data || {}); }catch(e){ return {}; }
+}
+function kindOf(row){ return row.form === 'codarom' || row.form === 'codarom-teachers' ? 'ws' : 'school'; }
+function matches(row){
+  if(filter === 'all') return true;
+  if(filter === 'school') return kindOf(row) === 'school';
+  if(filter === 'teachers') return row.form === 'codarom-teachers';
+  return row.form === 'codarom';
+}
+function textOf(row){
+  const d = dataOf(row);
+  return Object.values(d).join(' ').toLowerCase();
+}
+
+function render(){
+  const q = ($('#q').value || '').trim().toLowerCase();
+  const vis = rows.filter(r => matches(r) && (!q || textOf(r).includes(q)));
+  const cols = ['created_at']; 
+  const keys = [];
+  vis.forEach(r => Object.keys(dataOf(r)).forEach(k => { if(!keys.includes(k)) keys.push(k); }));
+  const order = ['name','school','semel','city','authority','contact','role','phone','email','intent','workshop','participants','grades','equipment','notes'];
+  keys.sort((a,b) => order.indexOf(a) - order.indexOf(b));
+  const all = cols.concat(keys);
+
+  const thead = $('#tbl thead'), tbody = $('#tbl tbody');
+  thead.innerHTML = '<tr>' + all.map(k => '<th>' + (k === 'created_at' ? 'מתי' : (LABELS[k] || k)) + '</th>').join('') + '</tr>';
+  if(!vis.length){
+    tbody.innerHTML = '<tr><td colspan="' + all.length + '"><div class="empty">אין תשובות עדיין. ברגע שמישהו ישלח טופס, הוא יופיע כאן.</div></td></tr>';
+  } else {
+    tbody.innerHTML = vis.map(r => {
+      const d = dataOf(r);
+      const t = new Date(r.created_at);
+      const when = isNaN(t) ? '' : t.toLocaleString('he-IL', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+      return '<tr>' + all.map(k => '<td>' + (k === 'created_at' ? when : esc(d[k] || '')) + '</td>').join('') + '</tr>';
+    }).join('');
+  }
+
+  const nS = rows.filter(r => kindOf(r) === 'school').length;
+  const nW = rows.filter(r => kindOf(r) === 'ws').length;
+  $('#nAll').textContent = rows.length;
+  $('#nSchool').textContent = nS;
+  $('#nWs').textContent = nW;
+  $('#last').textContent = new Date().toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'});
+}
+function esc(v){ return String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+$('#enter').onclick = function(){
+  key = $('#key').value.trim();
+  localStorage.setItem('kdrmKey', key);
+  $('#gateErr').style.display = 'none';
+  load();
+};
+$('#key').addEventListener('keydown', e => { if(e.key === 'Enter') $('#enter').click(); });
+$('#refresh').onclick = load;
+document.querySelectorAll('.tab').forEach(t => t.onclick = function(){
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  t.classList.add('on'); filter = t.dataset.f; render();
+});
+$('#q').addEventListener('input', render);
+
+$('#csv').onclick = function(){
+  const vis = rows.filter(matches);
+  if(!vis.length) return;
+  const keys = [];
+  vis.forEach(r => Object.keys(dataOf(r)).forEach(k => { if(!keys.includes(k)) keys.push(k); }));
+  const head = ['מתי'].concat(keys.map(k => LABELS[k] || k));
+  const lines = [head.join(',')].concat(vis.map(r => {
+    const d = dataOf(r);
+    const t = new Date(r.created_at);
+    const when = isNaN(t) ? '' : t.toLocaleString('he-IL');
+    return [when].concat(keys.map(k => '"' + String(d[k] || '').replace(/"/g, '""') + '"')).join(',');
+  }));
+  const blob = new Blob(['\ufeff' + lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kodorom-registrations.csv';
+  a.click();
+};
+
+load();
+setInterval(() => { if(key && $('#dash').style.display !== 'none') load(); }, 20000);
+</script>
+</body></html>
