@@ -50,7 +50,7 @@ details li{margin-bottom:4px}
 .back{display:block;text-align:center;margin-top:12px;font-size:12px;color:#c4b5fd;text-decoration:none;font-weight:700}
 </style></head><body><div class="app">
 <header><img src="assets/ministry-strip.png" alt=""><div class="ttl"><div class="k">CoDaRom</div><h1 id="hTitle">הרפתקת הקוד</h1><p id="hSub">נותנים פקודות, הבוט מבצע</p></div><button class="lang" id="langBtn">العربية</button></header>
-<div class="stage"><div class="hud"><span class="chip" id="hLvl"></span><span class="chip gold" id="hLum"></span><span class="chip" id="hAtt"></span><span class="chip gold" id="hGap"></span></div>
+<div class="stage"><div class="hud"><span class="chip" id="hLvl"></span><span class="chip gold" id="hLum"></span><span class="chip" id="hAtt"></span></div>
 <canvas id="cv" width="960" height="540"></canvas><div id="errbar" style="position:absolute;inset-inline:8px;top:44px;display:none;background:#b91c1c;color:#fff;font:700 12px Heebo;padding:8px 10px;border-radius:10px;z-index:9"></div><div class="msg" id="msg"></div>
 <div class="win" id="winBox" hidden><h2 id="winTitle"></h2><p id="winText"></p><button class="cmd" id="winBtn" style="min-width:180px;background:linear-gradient(135deg,#22c55e,#0ea5e9)"></button></div></div>
 <div class="pad"><div class="prog" id="prog"></div>
@@ -166,16 +166,16 @@ function updateHud(){
  var got=0; var total=E.LEVELS[li].lums.length;
  if(frames&&frames.length){ got=frames[Math.min(frames.length-1,Math.round(fi))].got; }
  el("hLum").textContent="✦ "+got+"/"+total;
- el("hAtt").textContent=t("att")+" "+attempts; var gi=gapInfo(); el("hGap").textContent=t("gap")+": "+gi;
+ el("hAtt").textContent=t("att")+" "+attempts;
 }
 function renderProg(){
  var p=el("prog"); p.innerHTML="";
  if(!prog.length){ p.innerHTML="<span class=\"empty\">"+t("empty")+"</span>"; return; }
  prog.forEach(function(c){ var s=document.createElement("span"); s.className="tok "+(c==="R"?"run":(c==="J"?"jump":"wait")); s.textContent=t("tok")[c]; p.appendChild(s); });
 }
-function push(c){ if(playing) return; if(prog.length>=20){ el("msg").textContent=t("max"); return; } prog.push(c); renderProg(); el("msg").textContent=""; }
-function undo(){ if(playing) return; prog.pop(); renderProg(); }
-function resetLevel(soft){ if(!soft){ attempts=0; } playing=false; frames=null; fi=0; prog=[]; lumsState=E.LEVELS[li].lums.map(function(){return false;}); particles=[]; lastGot=0; prevGround=true; camX=0; shake=0; winMode=false; el("winBox").hidden=true; el("msg").textContent=""; renderProg(); updateHud(); }
+function push(c){ if(playing) return; if(prog.length>=20){ el("msg").textContent=t("max"); return; } prog.push(c); renderProg(); recomputePlan(); el("msg").textContent=""; }
+function undo(){ if(playing) return; prog.pop(); renderProg(); recomputePlan(); }
+function resetLevel(soft){ if(!soft){ attempts=0; } playing=false; frames=null; fi=0; prog=[]; lumsState=E.LEVELS[li].lums.map(function(){return false;}); particles=[]; lastGot=0; prevGround=true; camX=0; shake=0; winMode=false; el("winBox").hidden=true; el("msg").textContent=""; renderProg(); updateHud(); recomputePlan(); }
 function startPlay(){
  if(playing) return; if(!prog.length){ el("msg").textContent=t("empty"); return; }
  var r=E.simulate(li,prog); frames=r.frames; fi=0; playing=true; attempts++; winMode=false;
@@ -195,6 +195,9 @@ el("bR").onclick=function(){push("R");}; el("bJ").onclick=function(){push("J");}
 el("playBtn").onclick=startPlay; el("resetBtn").onclick=function(){resetLevel();}; el("undoBtn").onclick=undo;
 el("langBtn").onclick=function(){ LANG=LANG==="he"?"ar":"he"; applyLang(); };
 document.addEventListener("keydown",function(e){ if(e.key==="ArrowRight")push("R"); else if(e.key===" "){e.preventDefault();push("J");} else if(e.key==="ArrowDown")push("W"); else if(e.key==="Enter")startPlay(); });
+var planMarks=[];
+function recomputePlan(){ planMarks=[]; for(var k=1;k<=prog.length;k++){ var r=E.simulate(li, prog.slice(0,k)); var f=r.frames[r.frames.length-1]; planMarks.push({x:f.x,y:f.y,cmd:prog[k-1],dead:f.dead,win:f.win}); } }
+function drawPlanMarks(cx){ if(!planMarks.length) return; for(var i=0;i<planMarks.length && i<10;i++){ var m=planMarks[i]; var tx=Math.floor((m.x+17)/100)*100 - cx; var ty=m.y+E.PH; var col = m.dead? "#ef4444" : (m.cmd==="R" ? "rgba(56,189,248,.85)" : (m.cmd==="J" ? "rgba(251,146,60,.9)" : "rgba(148,163,184,.8)")); ctx.save(); ctx.setLineDash([7,6]); ctx.lineWidth=3; ctx.strokeStyle=col; ctx.strokeRect(tx+3, ty-97, 94, 94); ctx.setLineDash([]); ctx.globalAlpha=.14; ctx.fillStyle=col; ctx.fillRect(tx+3, ty-97, 94, 94); ctx.globalAlpha=1; ctx.fillStyle=col; ctx.font="bold 15px Heebo, sans-serif"; ctx.textAlign="center"; ctx.fillText(String(i+1), tx+50, ty-78); ctx.restore(); } }
 function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r); ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath(); }
 function hills(off,amp,base,color,alpha){ ctx.globalAlpha=alpha; ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(-20,H); for(var x=-20;x<=W+20;x+=16){ var y=base+Math.sin((x+off)*0.0055)*amp+Math.sin((x+off)*0.014)*amp*0.42; ctx.lineTo(x,y);} ctx.lineTo(W+20,H); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1; }
 function drawBg(ts,cx){
@@ -287,7 +290,7 @@ function loop(now){
  var target=Math.max(0,Math.min(L.width-W,px-W*0.40)); camX+=(target-camX)*Math.min(1,dt*7);
  ctx.save();
  if(shake>0.01){ ctx.translate((Math.random()-0.5)*6*shake,(Math.random()-0.5)*6*shake); shake*=0.9; }
- try{ drawBg(clock,camX); drawGrid(camX); drawPortal(camX,clock); drawPlatforms(camX); drawLums(camX,clock);
+ try{ drawBg(clock,camX); drawGrid(camX); drawPortal(camX,clock); drawPlatforms(camX); drawPlanMarks(camX); drawLums(camX,clock);
  drawPlayer(px-camX,py,phase,air,squash);
  drawParticles(camX); }catch(err){ var eb=document.getElementById('errbar'); if(eb){ eb.style.display='block'; eb.textContent='שגיאה: '+err.message; } }
  ctx.restore();
