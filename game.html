@@ -1,244 +1,216 @@
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1B1035">
-<title>קודרום — הרפתקת הקוד</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#120c33"><title>קודרום · הרפתקת הקוד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Heebo',system-ui,Arial,sans-serif;background:#120C2B;color:#fff;min-height:100vh}
-.hero{padding:14px 16px 10px;text-align:center;background:radial-gradient(120% 100% at 80% 0%,#4B1E8F 0%,#241353 55%,#120C2B 100%)}
-.hero h1{font-size:20px;font-weight:900}
-.hero p{font-size:13px;opacity:.8;margin-top:4px}
-.stage{position:relative;max-width:560px;margin:0 auto}
-canvas{display:block;width:100%;height:auto;background:#1A1040}
-.hud{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:13px;font-weight:700;background:#1A1040;max-width:560px;margin:0 auto}
-.hud .lums{color:#FFD24A}
-.wrap{max-width:560px;margin:0 auto;padding:10px 14px 36px}
-.panel{background:#1F1546;border:1px solid #322563;border-radius:16px;padding:10px;margin-bottom:10px}
-.panel h2{font-size:14px;font-weight:800;margin-bottom:8px}
-.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pad{background:#2B1E5C;color:#fff;border:1px solid #3C2C79;border-radius:14px;padding:12px 4px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
-.pad span{display:block;font-size:20px;margin-bottom:2px}
-.pad:active{transform:scale(.97)}
-.queue{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;background:#171038;border:1px dashed #3A2A72;border-radius:12px;padding:7px;margin-top:8px}
-.chip{background:linear-gradient(135deg,#7C3AED,#EC4899);border:0;color:#fff;border-radius:9px;padding:6px 9px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
-.btn{border:0;border-radius:13px;padding:13px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
-.btn.run{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;grid-column:1/-1}
-.btn.ghost{background:#241A4E;color:#CBC3F5;border:1px solid #372A6B}
-.msg{text-align:center;font-size:13px;font-weight:700;color:#FFD24A;min-height:18px;margin-top:8px}
-.foot{text-align:center;font-size:11px;opacity:.55;margin-top:10px}
-.win{position:fixed;inset:0;background:rgba(10,6,28,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
-.win.on{display:flex}
-.win .box{background:#fff;color:#120C3D;border-radius:22px;padding:22px;text-align:center;max-width:320px}
-.win h3{font-size:20px;font-weight:900;margin-bottom:6px}
-.win p{font-size:14px;color:#6B7390;margin-bottom:14px}
-.win .btn.run{width:100%}
-</style>
-</head>
-<body>
-<header class="hero">
-  <img src="assets/ministry-strip.png" alt="משרד החינוך · מחוז דרום · תקשוב דרום" style="height:36px;width:auto;max-width:92%;background:#fff;border-radius:9px;padding:4px 7px;margin:0 auto 10px;display:block">
-  <h1>הרפתקת הקוד בקודרום</h1>
-  <p>תנו פקודות לריימן־בוט, אספו לומים והגיעו לשער</p>
-</header>
-<div class="stage"><canvas id="cv" width="960" height="540"></canvas></div>
-<div class="hud"><div id="level">שלב 1 מתוך 3</div><div class="lums" id="lums">לומים 0/0</div></div>
-<div class="wrap">
-  <div class="panel">
-    <h2>הפקודות</h2>
-    <div class="pads">
-      <button class="pad" data-c="walk"><span>🏃</span>ריצה</button>
-      <button class="pad" data-c="jump"><span>🦘</span>קפיצה</button>
-      <button class="pad" data-c="wait"><span>✋</span>עצירה</button>
-    </div>
-    <div class="queue" id="queue"></div>
-    <div class="actions">
-      <button class="btn run" id="run">▶ הרצת הקוד</button>
-      <button class="btn ghost" id="clear">ניקוי</button>
-      <button class="btn ghost" id="hint">רמז</button>
-      <button class="btn ghost" id="reset">איפוס שלב</button>
-    </div>
-    <div class="msg" id="msg"></div>
-  </div>
-  <div class="foot">שבוע קודרום · מחוז דרום</div>
-</div>
-<div class="win" id="win"><div class="box"><h3 id="wt">שלב הושלם!</h3><p id="wx"></p><button class="btn run" id="next">המשך</button></div></div>
-<script>
-const SPEED=3, G=0.45, JUMP=-11, WALK=90, WAIT=45, MAXC=8;
-const LEVELS=[
- {name:'היער הזוהר', plats:[{x1:0,x2:900,y:470},{x1:1000,x2:1800,y:470}], portal:{x:1560,y:470},
-  lums:[{x:450,y:410},{x:700,y:410},{x:860,y:390},{x:1060,y:400},{x:1250,y:410},{x:1450,y:410}],
-  hint:['walk','walk','walk','jump','walk','walk']},
- {name:'המדרגה המרחפת', plats:[{x1:0,x2:900,y:470},{x1:1000,x2:1800,y:470},{x1:1390,x2:1700,y:360}], portal:{x:1660,y:360},
-  lums:[{x:400,y:410},{x:760,y:390},{x:1050,y:400},{x:1300,y:410},{x:1470,y:300},{x:1600,y:300}],
-  hint:['walk','walk','walk','jump','walk','jump','walk']},
- {name:'מערת הלומים', plats:[{x1:0,x2:1000,y:470},{x1:1020,x2:1900,y:470},{x1:1500,x2:1750,y:340}], portal:{x:1650,y:340},
-  lums:[{x:500,y:410},{x:900,y:390},{x:1150,y:410},{x:1350,y:400},{x:1560,y:280},{x:1650,y:280}],
-  hint:['walk','walk','walk','jump','walk','walk','jump']}
-];
-const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
-let li=0, L, player, queue=[], running=false, collected=0, camX=0, t=0;
-
-const qEl=document.getElementById('queue'), msgEl=document.getElementById('msg');
-const lvEl=document.getElementById('level'), lumEl=document.getElementById('lums');
-const LBL={walk:'🏃',jump:'🦘',wait:'✋'};
-
-function load(i){
-  li=i; L=JSON.parse(JSON.stringify(LEVELS[i]));
-  player={x:80,y:470,vy:0,onGround:true,face:1};
-  queue=[];running=false;collected=0;camX=0;
-  lvEl.textContent='שלב '+(i+1)+' מתוך '+LEVELS.length+' · '+L.name;
-  renderQueue(); updateLums(); msgEl.textContent='';
+:root{--ink:#0b1020;--gold:#fbbf24;--violet:#8b5cf6}
+body{font-family:Heebo,system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#2a1160 0%,#120a2e 45%,#080513 100%);color:#fff;min-height:100vh;padding:10px 10px 26px;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:Cairo,Heebo,system-ui,sans-serif}
+.app{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+header img{height:30px;width:auto;background:#fff;border-radius:8px;padding:2px 5px}
+header .ttl{flex:1;min-width:0}
+header .k{font-size:10px;letter-spacing:.22em;font-weight:800;color:#c4b5fd;text-transform:uppercase}
+header h1{font-size:19px;font-weight:900;line-height:1.15}
+header p{font-size:11px;color:#cbd5e1;margin-top:2px}
+.lang{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:700 12px Heebo;padding:7px 11px;border-radius:999px;cursor:pointer}
+.stage{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b0720}
+.hud{position:absolute;top:8px;inset-inline-start:8px;inset-inline-end:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:3}
+.chip{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(8,4,24,.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14)}
+.chip.gold{color:#fde68a}
+.msg{position:absolute;bottom:8px;inset-inline:8px;text-align:center;font-size:12px;font-weight:700;color:#f1f5f9;text-shadow:0 2px 8px #000;pointer-events:none;z-index:3;min-height:16px}
+.win{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,4,24,.78);backdrop-filter:blur(4px);z-index:5;text-align:center;padding:16px}
+.win h2{font-size:22px;font-weight:900;color:#fde68a}
+.win p{font-size:13px;color:#e2e8f0}
+.pad{margin-top:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:10px}
+.prog{display:flex;gap:5px;flex-wrap:wrap;min-height:34px;margin-bottom:8px}
+.tok{font-size:11px;font-weight:800;padding:6px 9px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 6px 14px -8px #db2777}
+.tok.run{background:linear-gradient(135deg,#2563eb,#06b6d4)}
+.tok.jump{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.tok.wait{background:linear-gradient(135deg,#475569,#94a3b8)}
+.prog .empty{font-size:11px;color:#94a3b8;padding:8px 2px}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cmd{border:0;border-radius:14px;padding:14px 4px;font:900 14px Heebo;color:#fff;cursor:pointer;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .08s}
+.cmd:active{transform:scale(.97)}
+.cmd[data-c="R"]{background:linear-gradient(135deg,#2563eb,#06b6d4)}
+.cmd[data-c="J"]{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.cmd[data-c="W"]{background:linear-gradient(135deg,#475569,#94a3b8)}
+.acts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:8px}
+.acts button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:800 13px Heebo;padding:12px 6px;border-radius:12px;cursor:pointer}
+.acts .go{background:linear-gradient(135deg,#22c55e,#0ea5e9);border:0}
+.acts button:disabled{opacity:.45}
+details{margin-top:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#e2e8f0}
+details summary{font-weight:900;font-size:13px;cursor:pointer;color:#c4b5fd}
+details ul{margin:8px 0 0;padding-inline-start:18px}
+details li{margin-bottom:4px}
+.back{display:block;text-align:center;margin-top:12px;font-size:12px;color:#c4b5fd;text-decoration:none;font-weight:700}
+</style></head><body><div class="app">
+<header><img src="assets/ministry-strip.png" alt=""><div class="ttl"><div class="k">CoDaRom</div><h1 id="hTitle">הרפתקת הקוד</h1><p id="hSub">נותנים פקודות, הבוט מבצע</p></div><button class="lang" id="langBtn">العربية</button></header>
+<div class="stage"><div class="hud"><span class="chip" id="hLvl"></span><span class="chip gold" id="hLum"></span><span class="chip" id="hAtt"></span></div>
+<canvas id="cv" width="960" height="540"></canvas><div class="msg" id="msg"></div>
+<div class="win" id="winBox" hidden><h2 id="winTitle"></h2><p id="winText"></p><button class="cmd" id="winBtn" style="min-width:180px;background:linear-gradient(135deg,#22c55e,#0ea5e9)"></button></div></div>
+<div class="pad"><div class="prog" id="prog"></div>
+<div class="btns"><button class="cmd" data-c="R" id="bR"></button><button class="cmd" data-c="J" id="bJ"></button><button class="cmd" data-c="W" id="bW"></button></div>
+<div class="acts"><button class="go" id="playBtn"></button><button id="resetBtn"></button><button id="undoBtn"></button></div></div>
+<details id="how"><summary id="howSum"></summary><div id="howBody"></div></details>
+<a class="back" href="index.html" id="backLink"></a>
+</div><script src="assets/engine.js"></script><script>
+var E=window.ENGINE, W=E.W, H=E.H;
+var cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+var DPR=Math.min(2,window.devicePixelRatio||1);
+cv.width=W*DPR; cv.height=H*DPR; cv.style.width="100%"; ctx.scale(DPR,DPR);
+var LANG="he", li=0, prog=[], attempts=0, playing=false, frames=null, fi=0, camX=0, particles=[], lastGot=0, prevGround=true, shake=0, clock=0, winMode=false, lumsState=[];
+var TXT={
+ he:{title:"הרפתקת הקוד",sub:"נותנים פקודות, הבוט מבצע",run:"רוץ",jump:"קפיצה",wait:"המתן",play:"הרצה",reset:"איפוס",undo:"מחיקה",lvl:"שלב",of:"מתוך",lum:"לומים",att:"ניסיונות",empty:"הוסיפו פקודות ואז הרצה",winTitle:"השלב הושלם!",winAll:"סיימת את כל השלבים!",winText:"אספתם לומים והגעתם לשער.",next:"לשלב הבא",again:"מהתחלה",fail:"הבוט נפל. נסו שוב.",short:"הבוט לא הגיע לשער. עוד פקודות?",max:"מגבלת הפקודות: 12",howSum:"הוראות",back:"חזרה לדף הבית",levels:["התחלה","מדרגות","מעברים","זיגזג","השער"],tok:{R:"רוץ",J:"קפיצה",W:"המתן"}},
+ ar:{title:"مغامرة الكود",sub:"أعطِ أوامر، والروبوت ينفّذ",run:"تقدّم",jump:"قفزة",wait:"انتظر",play:"تشغيل",reset:"إعادة",undo:"حذف",lvl:"مرحلة",of:"من",lum:"لوم",att:"محاولات",empty:"أضف أوامر ثم شغّل",winTitle:"أكملت المرحلة!",winAll:"أنهيت كل المراحل!",winText:"جمعت اللوم ووصلت إلى البوابة.",next:"المرحلة التالية",again:"من البداية",fail:"سقط الروبوت. حاول مرة أخرى.",short:"لم يصل الروبوت إلى البوابة. أضف أوامر.",max:"حد الأوامر: 12",howSum:"تعليمات",back:"العودة إلى الصفحة الرئيسية",levels:["البداية","الدرجات","الممرات","المتعرج","البوابة"],tok:{R:"تقدّم",J:"قفزة",W:"انتظر"}}
+};
+var HOW={he:"<ul><li>לוחצים על פקודה כדי להוסיף אותה לתור הפקודות.</li><li>הבוט מבצע את הפקודות לפי הסדר, אחת אחרי השנייה.</li><li>רוץ = 0.3 שניות קדימה · קפיצה = קפיצה קדימה · המתן = עצירה קצרה.</li><li>אספו לומים ונסו להגיע לשער הזוהר בסוף השלב.</li><li>נפלתם? לוחצים איפוס ומנסים שוב.</li></ul>",ar:"<ul><li>اضغط على الأمر لإضافته إلى قائمة الأوامر.</li><li>الروبوت ينفّذ الأوامر بالترتيب واحدًا تلو الآخر.</li><li>تقدّم = 0.3 ثانية إلى الأمام · قفزة = قفزة إلى الأمام · انتظر = توقف قصير.</li><li>اجمع اللوم واصل إلى البوابة المضيئة في نهاية المرحلة.</li><li>سقطت؟ اضغط إعادة وحاول مرة أخرى.</li></ul>"};
+function t(k){return TXT[LANG][k];}
+function el(id){return document.getElementById(id);}
+function applyLang(){
+ document.documentElement.lang=LANG; document.documentElement.dir="rtl";
+ el("hTitle").textContent=t("title"); el("hSub").textContent=t("sub");
+ el("bR").textContent=t("run"); el("bJ").textContent=t("jump"); el("bW").textContent=t("wait");
+ el("playBtn").textContent=t("play"); el("resetBtn").textContent=t("reset"); el("undoBtn").textContent=t("undo");
+ el("howSum").textContent=t("howSum"); el("howBody").innerHTML=HOW[LANG]; el("backLink").textContent=t("back");
+ el("langBtn").textContent=LANG==="he"?"العربية":"עברית";
+ renderProg(); updateHud();
 }
-function updateLums(){lumEl.textContent='לומים '+collected+'/'+L.lums.length;}
-function renderQueue(){
-  qEl.innerHTML='';
-  queue.forEach((c,idx)=>{const b=document.createElement('button');b.className='chip';b.textContent=LBL[c];b.onclick=()=>{if(running)return;queue.splice(idx,1);renderQueue();};qEl.appendChild(b);});
+function updateHud(){
+ el("hLvl").textContent=t("lvl")+" "+(li+1)+" "+t("of")+" "+E.LEVELS.length+" · "+t("levels")[li];
+ var got=0; var total=E.LEVELS[li].lums.length;
+ if(frames&&frames.length){ got=frames[Math.min(frames.length-1,Math.round(fi))].got; }
+ el("hLum").textContent="✦ "+got+"/"+total;
+ el("hAtt").textContent=t("att")+" "+attempts;
 }
-function push(c){if(running)return;if(queue.length>=MAXC){msgEl.textContent='אפשר עד '+MAXC+' פקודות בכל ניסיון.';return;}queue.push(c);renderQueue();msgEl.textContent='';}
-document.querySelectorAll('.pad').forEach(b=>b.onclick=()=>push(b.dataset.c));
-
-function physics(cmd){
-  let vx=0;
-  if(cmd==='walk')vx=SPEED;
-  if(cmd==='jump'){if(player.onGround){player.vy=JUMP;player.onGround=false;}vx=SPEED;}
-  player.x+=vx; if(vx>0)player.face=1;
-  player.vy+=G; player.y+=player.vy;
-  let hit=false;
-  for(const p of L.plats){
-    if(player.x>=p.x1-6&&player.x<=p.x2+6&&player.vy>0&&player.y>=p.y&&player.y-player.vy<=p.y+2){
-      player.y=p.y;player.vy=0;player.onGround=true;hit=true;break;
-    }
-  }
-  if(!hit)player.onGround=false;
+function renderProg(){
+ var p=el("prog"); p.innerHTML="";
+ if(!prog.length){ p.innerHTML="<span class=\"empty\">"+t("empty")+"</span>"; return; }
+ prog.forEach(function(c){ var s=document.createElement("span"); s.className="tok "+(c==="R"?"run":(c==="J"?"jump":"wait")); s.textContent=t("tok")[c]; p.appendChild(s); });
 }
-
-function collect(){
-  L.lums.forEach((l,i)=>{
-    if(l.dead)return;
-    if(Math.abs(player.x-l.x)<38&&Math.abs(player.y-l.y)<52){l.dead=true;collected++;updateLums();}
-  });
+function push(c){ if(playing) return; if(prog.length>=12){ el("msg").textContent=t("max"); return; } prog.push(c); renderProg(); el("msg").textContent=""; }
+function undo(){ if(playing) return; prog.pop(); renderProg(); }
+function resetLevel(soft){ if(!soft){ attempts=0; } playing=false; frames=null; fi=0; prog=[]; lumsState=E.LEVELS[li].lums.map(function(){return false;}); particles=[]; lastGot=0; prevGround=true; camX=0; shake=0; winMode=false; el("winBox").hidden=true; el("msg").textContent=""; renderProg(); updateHud(); }
+function startPlay(){
+ if(playing) return; if(!prog.length){ el("msg").textContent=t("empty"); return; }
+ var r=E.simulate(li,prog); frames=r.frames; fi=0; playing=true; attempts++; winMode=false;
+ lumsState=E.LEVELS[li].lums.map(function(){return false;}); lastGot=0; prevGround=true; particles=[]; el("msg").textContent="";
 }
-
-function draw(){
-  t++;
-  const w=cv.width,h=cv.height;
-  const g=ctx.createLinearGradient(0,0,0,h);
-  g.addColorStop(0,'#4B1E8F');g.addColorStop(.55,'#2A155F');g.addColorStop(1,'#170E3A');
-  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  // glow blobs
-  for(let i=0;i<5;i++){
-    const bx=(i*260+((t*0.3)%260))%1200-camX*0.3, by=90+((i*47)%120);
-    ctx.fillStyle='rgba(236,72,153,.10)';ctx.beginPath();ctx.arc(bx,by,70,0,7);ctx.fill();
-  }
-  for(let i=0;i<7;i++){
-    const fx=(i*180+((t*0.5)%180))%1260-camX*0.5, fy=60+((i*61)%200);
-    ctx.fillStyle='rgba(34,196,222,.16)';ctx.beginPath();ctx.arc(fx,fy,26,0,7);ctx.fill();
-  }
-  // platforms
-  for(const p of L.plats){
-    const x=p.x1-camX, wd=p.x2-p.x1;
-    if(x>w||x+wd<0)continue;
-    ctx.fillStyle='#2C1B5E';roundRect(x,p.y+10,wd,140,14);ctx.fill();
-    const gr=ctx.createLinearGradient(0,p.y,0,p.y+18);
-    gr.addColorStop(0,'#48D9A0');gr.addColorStop(1,'#1E9E74');
-    ctx.fillStyle=gr;roundRect(x,p.y-6,wd,22,11);ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,.10)';roundRect(x+6,p.y+26,wd-12,10,6);ctx.fill();
-  }
-  // portal
-  const px=L.portal.x-camX, py=L.portal.y;
-  ctx.save();ctx.translate(px,py-40);
-  for(let r=3;r>=1;r--){
-    ctx.beginPath();ctx.arc(0,0,16*r,0,7);
-    ctx.fillStyle=['rgba(236,72,153,.16)','rgba(124,58,237,.22)','rgba(255,210,74,.30)'][3-r];ctx.fill();
-  }
-  ctx.rotate((t*0.02));
-  ctx.strokeStyle='#FFD24A';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,20,0,5);ctx.stroke();
-  ctx.restore();
-  // lums
-  for(const l of L.lums){
-    if(l.dead)continue;
-    const x=l.x-camX,y=l.y+Math.sin((t+l.x)*0.06)*4;
-    if(x<-40||x>w+40)continue;
-    ctx.fillStyle='rgba(255,210,74,.22)';ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();
-    ctx.fillStyle='#FFE9A3';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
-    ctx.fillStyle='#FFD24A';ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
-  }
-  // player (rayman-ish)
-  const x=player.x-camX, y=player.y;
-  const bob=player.onGround?Math.sin(t*0.25)*1.5:0;
-  // hands
-  ctx.fillStyle='#F2F0FA';
-  ctx.beginPath();ctx.arc(x-20,y-46+bob,8,0,7);ctx.fill();
-  ctx.beginPath();ctx.arc(x+20,y-46-bob,8,0,7);ctx.fill();
-  // body
-  ctx.fillStyle='#7C3AED';roundRect(x-12,y-44,24,30,10);ctx.fill();
-  // head
-  ctx.fillStyle='#FFE0BD';ctx.beginPath();ctx.arc(x,y-58,15,0,7);ctx.fill();
-  // hair/tuft
-  ctx.fillStyle='#F2F0FA';ctx.beginPath();ctx.arc(x,y-72,7,0,7);ctx.fill();
-  // eyes
-  ctx.fillStyle='#120C3D';
-  ctx.beginPath();ctx.arc(x-5,y-60,2.6,0,7);ctx.fill();
-  ctx.beginPath();ctx.arc(x+5,y-60,2.6,0,7);ctx.fill();
-  // feet
-  ctx.fillStyle='#EC4899';roundRect(x-13,y-16,11,10,5);ctx.fill();roundRect(x+2,y-16,11,10,5);ctx.fill();
+function finish(){
+ playing=false; var f=frames[frames.length-1];
+ if(f.win){ winMode=true; var last=li===E.LEVELS.length-1;
+  el("winTitle").textContent=last?t("winAll"):t("winTitle");
+  el("winText").textContent=t("winText")+" ✦ "+f.got+"/"+E.LEVELS[li].lums.length;
+  el("winBtn").textContent=last?t("again"):t("next"); el("winBox").hidden=false; burst(E.LEVELS[li].portal.x, E.LEVELS[li].portal.y, 60);
+ } else if(f.dead){ el("msg").textContent=t("fail"); shake=1; } else { el("msg").textContent=t("short"); }
+ updateHud();
 }
-
-function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-
-function stepFrame(){draw();}
-
-async function runCode(){
-  if(running||!queue.length)return;
-  running=true;msgEl.textContent='ריימן־בוט רץ...';
-  for(const cmd of queue){
-    let f=0,cap=cmd==='jump'?220:cmd==='walk'?WALK:WAIT,left=false;
-    await new Promise(res=>{
-      const iv=setInterval(()=>{
-        physics(cmd);
-        collect();
-        camX=Math.max(0,Math.min(player.x-380,L.portal.x-560));
-        draw();
-        f++;
-        if(player.y>760){clearInterval(iv);res('fall');return;}
-        const atPortal=Math.abs(player.x-L.portal.x)<55&&Math.abs(player.y-L.portal.y)<70;
-        if(atPortal){clearInterval(iv);res('win');return;}
-        if(cmd==='jump'&&!player.onGround)left=true;
-        if(cmd==='jump'&&left&&player.onGround){clearInterval(iv);res('done');return;}
-        if(f>=cap){clearInterval(iv);res('done');}
-      },1000/60);
-    }).then(r=>{ if(r==='fall'||r==='win'){state=r;} });
-    if(state==='fall'){running=false;msgEl.textContent='אופס, נפלנו לבור. נסו שוב.';player={x:80,y:470,vy:0,onGround:true,face:1};camX=0;draw();return;}
-    if(state==='win'){running=false;winScreen();return;}
+el("winBtn").onclick=function(){ if(li===E.LEVELS.length-1){ li=0; } else { li++; } resetLevel(); };
+el("bR").onclick=function(){push("R");}; el("bJ").onclick=function(){push("J");}; el("bW").onclick=function(){push("W");};
+el("playBtn").onclick=startPlay; el("resetBtn").onclick=function(){resetLevel();}; el("undoBtn").onclick=undo;
+el("langBtn").onclick=function(){ LANG=LANG==="he"?"ar":"he"; applyLang(); };
+document.addEventListener("keydown",function(e){ if(e.key==="ArrowRight")push("R"); else if(e.key===" "){e.preventDefault();push("J");} else if(e.key==="ArrowDown")push("W"); else if(e.key==="Enter")startPlay(); });
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r); ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath(); }
+function hills(off,amp,base,color,alpha){ ctx.globalAlpha=alpha; ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(-20,H); for(var x=-20;x<=W+20;x+=16){ var y=base+Math.sin((x+off)*0.0055)*amp+Math.sin((x+off)*0.014)*amp*0.42; ctx.lineTo(x,y);} ctx.lineTo(W+20,H); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1; }
+function drawBg(ts,cx){
+ var sky=E.LEVELS[li].sky;
+ var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,sky[0]); g.addColorStop(0.55,sky[1]); g.addColorStop(1,sky[2]);
+ ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+ ctx.globalAlpha=.55; var rg=ctx.createRadialGradient(W*0.74-cx*0.03,120,10,W*0.74-cx*0.03,120,240); rg.addColorStop(0,"#fff7ed"); rg.addColorStop(.45,"rgba(253,186,116,.5)"); rg.addColorStop(1,"rgba(253,186,116,0)"); ctx.fillStyle=rg; ctx.fillRect(0,0,W,H); ctx.globalAlpha=1;
+ hills(-cx*0.12+300,46,H*0.62,"#0b1233",.75);
+ hills(-cx*0.22+900,38,H*0.70,"#111a45",.8);
+ hills(-cx*0.36+1500,30,H*0.78,"#1a2456",.85);
+ for(var i=0;i<46;i++){ var sx=((i*137.5+cx*0.25)%(W+80))-40; var sy=(i*97+ts*14)%H; var r=1+((i*7)%3)*0.9; ctx.globalAlpha=.35+Math.sin(ts*1.4+i)*0.2; ctx.fillStyle=i%5===0?"#fde68a":"#e9d5ff"; ctx.beginPath(); ctx.arc(sx,sy,r,0,6.283); ctx.fill(); }
+ ctx.globalAlpha=1;
+}
+function drawPlatforms(cx){
+ var P=E.LEVELS[li].platforms;
+ for(var i=0;i<P.length;i++){ var p=P[i], x=p[0]-cx, y=p[1], w=p[2], h=p[3]; if(x>W+40||x+w<-40) continue;
+  ctx.save(); ctx.shadowColor="rgba(0,0,0,.55)"; ctx.shadowBlur=18; ctx.shadowOffsetY=8;
+  var g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,"#243352"); g.addColorStop(1,"#0d1424");
+  ctx.fillStyle=g; rr(x,y+10,w,h-10,12); ctx.fill(); ctx.restore();
+  var tg=ctx.createLinearGradient(0,y,0,y+16); tg.addColorStop(0,"#5eead4"); tg.addColorStop(1,"#0d9488");
+  ctx.fillStyle=tg; rr(x,y,w,18,9); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.35)"; rr(x+3,y+2,w-6,4,2); ctx.fill();
+  for(var k=0;k<w-16;k+=26){ ctx.globalAlpha=.35; ctx.fillStyle="#99f6e4"; ctx.beginPath(); ctx.ellipse(x+10+k,y+1,7,4,0,0,6.283); ctx.fill(); ctx.globalAlpha=1; }
+ }
+}
+function drawLums(cx,ts){
+ var L=E.LEVELS[li].lums;
+ for(var i=0;i<L.length;i++){ var l=L[i], x=l[0]-cx+13, y=l[1]+13; if(x<-40||x>W+40) continue;
+  if(lumsState[i]){ ctx.globalAlpha=.18; }
+  var pulse=1+Math.sin(ts*3+i)*0.12;
+  var rg=ctx.createRadialGradient(x,y,1,x,y,20*pulse); rg.addColorStop(0,"#fffbeb"); rg.addColorStop(.4,"#fbbf24"); rg.addColorStop(1,"rgba(251,191,36,0)");
+  ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,20*pulse,0,6.283); ctx.fill();
+  ctx.fillStyle="#fff7cc"; ctx.beginPath(); ctx.arc(x,y,5.5,0,6.283); ctx.fill();
+  ctx.globalAlpha=1;
+ }
+}
+function drawPortal(cx,ts){
+ var p=E.LEVELS[li].portal, x=p[0]-cx+p.w/2, y=p[1]+p.h/2; if(x<-80||x>W+80) return;
+ var rg=ctx.createRadialGradient(x,y,4,x,y,64); rg.addColorStop(0,"rgba(125,211,252,.95)"); rg.addColorStop(.45,"rgba(139,92,246,.55)"); rg.addColorStop(1,"rgba(139,92,246,0)");
+ ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,64,0,6.283); ctx.fill();
+ for(var r=0;r<3;r++){ ctx.strokeStyle="rgba(224,231,255,"+(0.55-r*0.13)+")"; ctx.lineWidth=3-r*0.6; ctx.beginPath(); ctx.ellipse(x,y,26+r*7,34+r*6,Math.sin(ts*1.2+r)*0.25,ts*(1.4+r*0.5),ts*(1.4+r*0.5)+4.2); ctx.stroke(); }
+ ctx.fillStyle="rgba(248,250,252,.9)"; ctx.beginPath(); ctx.ellipse(x,y,13,20,0,0,6.283); ctx.fill();
+}
+function drawPlayer(px,py,phase,air,squash){
+ var bob=air?0:Math.sin(phase*6)*1.5;
+ ctx.save(); ctx.translate(px+17,py+23+bob);
+ var sy=1-squash*0.35, sx=1+squash*0.2;
+ if(air){ sy=1.05; sx=0.95; }
+ ctx.scale(sx,sy);
+ ctx.globalAlpha=.28; ctx.fillStyle="#000"; ctx.beginPath(); ctx.ellipse(0,30,17,5,0,0,6.283); ctx.fill(); ctx.globalAlpha=1;
+ ctx.strokeStyle="#c4b5fd"; ctx.lineWidth=4; ctx.lineCap="round";
+ var sw=Math.sin(phase*10)*(air?0.5:1);
+ ctx.beginPath(); ctx.moveTo(-6,10); ctx.lineTo(-11,air?4:12+sw*4); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(6,10); ctx.lineTo(11,air?4:12-sw*4); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(-5,22); ctx.lineTo(-7,31+sw*3); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(5,22); ctx.lineTo(7,31-sw*3); ctx.stroke();
+ var bg=ctx.createLinearGradient(-16,-10,16,22); bg.addColorStop(0,"#c4b5fd"); bg.addColorStop(.5,"#8b5cf6"); bg.addColorStop(1,"#6d28d9");
+ ctx.fillStyle=bg; rr(-16,-12,32,34,12); ctx.fill();
+ ctx.fillStyle="rgba(255,255,255,.25)"; rr(-13,-9,10,12,6); ctx.fill();
+ ctx.fillStyle="#0b1020"; rr(-12,-6,24,12,6); ctx.fill();
+ ctx.fillStyle="#67e8f9"; ctx.beginPath(); ctx.arc(-4,-1,2.6,0,6.283); ctx.fill(); ctx.beginPath(); ctx.arc(4,-1,2.6,0,6.283); ctx.fill();
+ ctx.strokeStyle="#fbbf24"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(0,-12); ctx.lineTo(0,-21); ctx.stroke();
+ ctx.fillStyle="#fde68a"; ctx.beginPath(); ctx.arc(0,-23,3.2,0,6.283); ctx.fill();
+ ctx.restore();
+}
+function burst(x,y,n){ for(var i=0;i<n;i++){ var a=Math.random()*6.283, sp=40+Math.random()*180; particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-40,life:1,col:Math.random()<0.5?"#fbbf24":"#a5f3fc",r:1.5+Math.random()*2.5}); } }
+function dust(x,y){ for(var i=0;i<6;i++){ particles.push({x:x,y:y,vx:(Math.random()-0.5)*90,vy:-Math.random()*60,life:.6,col:"#cbd5e1",r:1+Math.random()*2}); } }
+function stepParticles(dt){ for(var i=particles.length-1;i>=0;i--){ var p=particles[i]; p.life-=dt*0.9; p.vy+=520*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; if(p.life<=0) particles.splice(i,1); } }
+function drawParticles(cx){ for(var i=0;i<particles.length;i++){ var p=particles[i]; ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.col; ctx.beginPath(); ctx.arc(p.x-cx,p.y,p.r,0,6.283); ctx.fill(); } ctx.globalAlpha=1; }
+var last=performance.now();
+function loop(now){
+ var dt=Math.min(0.05,(now-last)/1000); last=now; clock+=dt;
+ var L=E.LEVELS[li];
+ var px=L.start[0], py=L.start[1], vx=0, vy=0, ground=true, phase=clock, air=false, squash=0;
+ if(frames&&frames.length){
+  if(playing){ fi+=dt*120; if(fi>=frames.length-1){ fi=frames.length-1; } }
+  var i0=Math.floor(fi), i1=Math.min(frames.length-1,i0+1), f0=frames[i0], f1=frames[i1], k=fi-i0;
+  px=f0.x+(f1.x-f0.x)*k; py=f0.y+(f1.y-f0.y)*k; ground=f0.ground; air=!f0.ground; phase+=f0.x*0.02;
+  if(!prevGround&&f0.ground){ dust(px+17,py+44); squash=0.9; shake=Math.min(1,shake+0.25); }
+  prevGround=f0.ground;
+  if(f0.got>lastGot){
+   var bx=0,by=0,bd=1e9;
+   for(var q=0;q<L.lums.length;q++){ if(lumsState[q])continue; var dx=L.lums[q][0]+13-(px+17), dy=L.lums[q][1]+13-(py+23); var d=dx*dx+dy*dy; if(d<bd){bd=d;bx=L.lums[q][0]+13;by=L.lums[q][1]+13;} }
+   for(var q2=0;q2<L.lums.length;q2++){ if(!lumsState[q2]&&Math.abs(L.lums[q2][0]+13-bx)<1&&Math.abs(L.lums[q2][1]+13-by)<1){ lumsState[q2]=true; break; } }
+   burst(bx,by,16); lastGot=f0.got;
   }
-  running=false;
-  const atPortal=Math.abs(player.x-L.portal.x)<55&&Math.abs(player.y-L.portal.y)<70;
-  if(atPortal)winScreen();
-  else msgEl.textContent='כמעט! עוד לא בשער. הוסיפו או תקנו פקודות.';
+  if(playing&&fi>=frames.length-1){ finish(); }
+ }
+ var target=Math.max(0,Math.min(L.width-W,px-W*0.40)); camX+=(target-camX)*Math.min(1,dt*7);
+ ctx.save();
+ if(shake>0.01){ ctx.translate((Math.random()-0.5)*6*shake,(Math.random()-0.5)*6*shake); shake*=0.9; }
+ drawBg(clock,camX); drawPortal(camX,clock); drawPlatforms(camX); drawLums(camX,clock);
+ drawPlayer(px-camX,py,phase,air,squash);
+ drawParticles(camX);
+ ctx.restore();
+ stepParticles(dt);
+ if(Math.floor(clock*10)%2===0) updateHud();
+ requestAnimationFrame(loop);
 }
-let state=null;
-
-function winScreen(){
-  const last=li===LEVELS.length-1;
-  document.getElementById('wt').textContent=last?'סיימתם את קודרום!':'שלב הושלם!';
-  document.getElementById('wx').textContent='אספתם '+collected+' לומים.';
-  document.getElementById('next').textContent=last?'מהתחלה':'לשלב הבא';
-  document.getElementById('win').classList.add('on');
-}
-document.getElementById('next').onclick=()=>{document.getElementById('win').classList.remove('on');load(li===LEVELS.length-1?0:li+1);draw();};
-document.getElementById('run').onclick=()=>{state=null;runCode();};
-document.getElementById('clear').onclick=()=>{if(running)return;queue=[];renderQueue();msgEl.textContent='';};
-document.getElementById('reset').onclick=()=>{if(running)return;load(li);draw();msgEl.textContent='השלב אופס.';};
-document.getElementById('hint').onclick=()=>{if(running)return;queue=L.hint.slice();renderQueue();msgEl.textContent='הרצף הזה אמור להספיק. אפשר לשנות.';};
-load(0);draw();
-setInterval(()=>{if(!running)draw();},120);
-</script>
-</body>
-</html>
+applyLang(); resetLevel(); requestAnimationFrame(loop);
+</script></body></html>
