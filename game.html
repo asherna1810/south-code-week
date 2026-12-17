@@ -185,7 +185,7 @@ function finish(){
  if(f.win){ winMode=true; var last=li===E.LEVELS.length-1;
   el("winTitle").textContent=last?t("winAll"):t("winTitle");
   el("winText").textContent=t("winText")+" ✦ "+f.got+"/"+E.LEVELS[li].lums.length;
-  el("winBtn").textContent=last?t("again"):t("next"); el("winBox").hidden=false; burst(E.LEVELS[li].portal.x, E.LEVELS[li].portal.y, 60);
+  el("winBtn").textContent=last?t("again"):t("next"); el("winBox").hidden=false; burst(E.LEVELS[li].portal[0]+22, E.LEVELS[li].portal[1]+32, 60);
  } else if(f.dead){ el("msg").textContent=t("fail"); shake=1; } else { el("msg").textContent=t("short"); }
  updateHud();
 }
@@ -231,7 +231,7 @@ function drawLums(cx,ts){
  }
 }
 function drawPortal(cx,ts){
- var p=E.LEVELS[li].portal, x=p[0]-cx+p.w/2, y=p[1]+p.h/2; if(x<-80||x>W+80) return;
+ var p=E.LEVELS[li].portal, x=p[0]-cx+22, y=p[1]+32; if(x<-80||x>W+80) return;
  var rg=ctx.createRadialGradient(x,y,4,x,y,64); rg.addColorStop(0,"rgba(125,211,252,.95)"); rg.addColorStop(.45,"rgba(139,92,246,.55)"); rg.addColorStop(1,"rgba(139,92,246,0)");
  ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,64,0,6.283); ctx.fill();
  for(var r=0;r<3;r++){ ctx.strokeStyle="rgba(224,231,255,"+(0.55-r*0.13)+")"; ctx.lineWidth=3-r*0.6; ctx.beginPath(); ctx.ellipse(x,y,26+r*7,34+r*6,Math.sin(ts*1.2+r)*0.25,ts*(1.4+r*0.5),ts*(1.4+r*0.5)+4.2); ctx.stroke(); }
@@ -285,9 +285,9 @@ function loop(now){
  var target=Math.max(0,Math.min(L.width-W,px-W*0.40)); camX+=(target-camX)*Math.min(1,dt*7);
  ctx.save();
  if(shake>0.01){ ctx.translate((Math.random()-0.5)*6*shake,(Math.random()-0.5)*6*shake); shake*=0.9; }
- drawBg(clock,camX); drawPortal(camX,clock); drawPlatforms(camX); drawLums(camX,clock);
+ try{ drawBg(clock,camX); drawPortal(camX,clock); drawPlatforms(camX); drawLums(camX,clock);
  drawPlayer(px-camX,py,phase,air,squash);
- drawParticles(camX);
+ drawParticles(camX); }catch(err){ var eb=document.getElementById('errbar'); if(eb){ eb.style.display='block'; eb.textContent='שגיאה: '+err.message; } }
  ctx.restore();
  stepParticles(dt);
  if(Math.floor(clock*10)%2===0) updateHud();
