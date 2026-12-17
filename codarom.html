@@ -129,21 +129,12 @@ input.err,select.err,textarea.err{border-color:#DC2626;box-shadow:0 0 0 4px rgba
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required>
         <div class="err-msg">יש למלא טלפון</div>
       </div>
-      <div class="field">
+      <div class="field" style="margin-bottom:0">
         <label for="email">דואר אלקטרוני</label>
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@school.org.il" required>
         <div class="err-msg">יש למלא מייל תקין</div>
       </div>
-      <div class="field" style="margin-bottom:0">
-        <label for="district">מחוז</label>
-        <select id="district" name="district" required>
-          <option value="">בחרו מחוז</option>
-          <option>דרום</option><option>ירושלים</option><option>תל אביב</option><option>מרכז</option>
-          <option>חיפה</option><option>צפון</option><option>מנח"י</option><option>חרדי</option>
-          <option>צפון מגזר ערבי</option><option>מגזר דרוזי וצ'רקסי</option><option>מחוז התיישבותי</option>
-        </select>
-        <div class="err-msg">יש לבחור מחוז</div>
-      </div>
+      
     </div>
 
     <div class="card">
@@ -182,14 +173,14 @@ input.err,select.err,textarea.err{border-color:#DC2626;box-shadow:0 0 0 4px rgba
           <input type="radio" name="workshop" value="מיקרוגוצ׳י: טגמוצ׳י במיקרוביט — יום ד׳ 23.12 12:00" required>
           <div class="top"><span class="tag">מיקרוביט · לתלמידים</span></div>
           <h3>מיקרוגוצ׳י: טגמוצ׳י במיקרוביט</h3>
-          <div class="who">ניקול אוטחה קולר</div>
+          <div class="who">ניקול אוחנה</div>
           <div class="when"><span class="chip">יום ד׳ 23.12</span><span class="chip">12:00</span></div>
         </label>
         <label class="ws" style="--c:#12B5C9">
           <input type="radio" name="workshop" value="מבוך עיר העתיד — יום ה׳ 24.12 12:00" required>
           <div class="top"><span class="tag">סקראץ׳ · לתלמידים</span></div>
           <h3>מבוך עיר העתיד</h3>
-          <div class="who">חדוה בדב</div>
+          <div class="who">חדוה נדב</div>
           <div class="when"><span class="chip">יום ה׳ 24.12</span><span class="chip">12:00</span></div>
         </label>
       <div class="err-msg" id="wsErr" style="margin-top:10px">יש לבחור סדנה</div>
