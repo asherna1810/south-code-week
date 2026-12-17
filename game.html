@@ -61,6 +61,7 @@ canvas{display:block;width:100%;height:auto;background:#1A1040}
       <button class="btn run" id="run">▶ הרצת הקוד</button>
       <button class="btn ghost" id="clear">ניקוי</button>
       <button class="btn ghost" id="hint">רמז</button>
+      <button class="btn ghost" id="reset">איפוס שלב</button>
     </div>
     <div class="msg" id="msg"></div>
   </div>
@@ -233,6 +234,7 @@ function winScreen(){
 document.getElementById('next').onclick=()=>{document.getElementById('win').classList.remove('on');load(li===LEVELS.length-1?0:li+1);draw();};
 document.getElementById('run').onclick=()=>{state=null;runCode();};
 document.getElementById('clear').onclick=()=>{if(running)return;queue=[];renderQueue();msgEl.textContent='';};
+document.getElementById('reset').onclick=()=>{if(running)return;load(li);draw();msgEl.textContent='השלב אופס.';};
 document.getElementById('hint').onclick=()=>{if(running)return;queue=L.hint.slice();renderQueue();msgEl.textContent='הרצף הזה אמור להספיק. אפשר לשנות.';};
 load(0);draw();
 setInterval(()=>{if(!running)draw();},120);
