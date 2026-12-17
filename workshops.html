@@ -180,7 +180,7 @@ input.err,textarea.err{border-color:#DC2626;box-shadow:0 0 0 4px rgba(220,38,38,
 </div>
 <div class="sticky"><div class="inner"><button class="btn" form="f" type="submit">שליחת הרשמה לסדנאות</button></div></div>
 <script>
-const CONFIG = window.__SDC__ || {};
+const CONFIG = {action:'https://south-code-week.asherna.workers.dev/api/submit?form=workshop'};
 function bindOpts(){
   document.querySelectorAll('.opt-row').forEach(function(row){
     const inp = row.querySelector('input');
@@ -199,7 +199,7 @@ function validate(form){
   form.querySelectorAll('[required]').forEach(function(el){
     let bad = false;
     if(el.type === 'radio'){ bad = !form.querySelector('input[name="'+el.name+'"]:checked'); }
-    else { bad = !el.value.trim(); }
+    else { bad = !el.value.trim(); if(!bad && el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim())) bad = true; }
     const wrap = el.closest('.field');
     if(bad){ ok = false; if(!first) first = el; if(wrap){ el.classList.add('err'); const m = wrap.querySelector('.err-msg'); if(m) m.style.display='block'; } }
     else { el.classList.remove('err'); const wrap2 = el.closest('.field'); if(wrap2){ const m = wrap2.querySelector('.err-msg'); if(m) m.style.display='none'; } }
@@ -220,11 +220,18 @@ function payload(form){
   return out;
 }
 async function send(form){
-  if(!CONFIG.action){ alert('הטופס עדיין לא מחובר, נסו שוב מאוחר יותר.'); return; }
-  const body = payload(form);
+  const btn = document.querySelector('.sticky .btn');
+  const label = btn ? btn.textContent : '';
+  if(btn){ btn.disabled = true; btn.textContent = 'שולח...'; }
   try{
-    await fetch(CONFIG.action, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}, body: body.toString()});
-  }catch(e){}
+    const fd = new FormData(form);
+    const res = await fetch(CONFIG.action, {method:'POST', body: fd});
+    if(!res.ok) throw new Error('http ' + res.status);
+  }catch(e){
+    if(btn){ btn.disabled = false; btn.textContent = label; }
+    alert('השליחה נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.');
+    return;
+  }
   document.getElementById('formArea').style.display = 'none';
   const st = document.querySelector('.sticky'); if(st) st.style.display = 'none';
   const done = document.getElementById('done'); done.style.display = 'block';
