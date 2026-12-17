@@ -72,10 +72,20 @@ input.err,select.err,textarea.err{border-color:#DC2626;box-shadow:0 0 0 4px rgba
 .logos{display:flex;align-items:center;justify-content:center;margin-top:26px}
 .logos img{width:100%;max-width:330px;height:auto;border-radius:10px}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
+
+.gov{display:flex;justify-content:center;margin:0 0 16px}
+.gov img{width:100%;max-width:235px;height:auto;background:#fff;border-radius:10px;padding:5px 9px;box-shadow:0 10px 22px -12px rgba(0,0,0,.65)}
+.ws .person{display:flex;align-items:center;gap:11px;margin:5px 0 3px}
+.ws .person .txt{min-width:0}
+.ws .av{width:54px;height:54px;border-radius:50%;flex:0 0 auto;border:2px solid #fff;box-shadow:0 6px 14px -7px rgba(18,12,61,.5);background-color:#E9E4F7;background-image:url(assets/avatars.webp);background-repeat:no-repeat;background-size:324px 54px}
+.ws .avs{display:flex;flex:0 0 auto}
+.ws .avs .av+.av{margin-right:-15px}
+.ws h3{padding-left:0}
 </style>
 </head>
 <body>
 <header class="hero">
+  <div class="gov"><img src="assets/logo-ministry.webp" alt="משרד החינוך · מחוז דרום · תקשוב דרום"></div>
   <div class="brandrow"><img src="assets/codarom-hero.webp" alt="CoDaRom – שבוע קודרום"></div>
   <div class="kicker">מחוז דרום · תקשוב דרום</div>
   <h1>הרשמה לסדנאות <span>שבוע קודרום</span></h1>
@@ -95,7 +105,7 @@ input.err,select.err,textarea.err{border-color:#DC2626;box-shadow:0 0 0 4px rgba
       </div>
       <div class="field">
         <label for="semel">סמל מוסד</label>
-        <input id="semel" name="semel" type="text" inputmode="numeric" placeholder="8 ספרות" required>
+        <input id="semel" name="semel" type="text" inputmode="numeric" placeholder="6 ספרות" required>
         <div class="err-msg">יש למלא סמל מוסד</div>
       </div>
       <div class="field" style="margin-bottom:0">
@@ -144,42 +154,33 @@ input.err,select.err,textarea.err{border-color:#DC2626;box-shadow:0 0 0 4px rgba
         <label class="ws" style="--c:#10B981">
           <input type="radio" name="workshop" value="קידוד AI: זיהוי כף יד בסקראץ׳ — יום ב׳ 21.12 11:00" required>
           <div class="top"><span class="tag">בינה מלאכותית · לתלמידים</span></div>
-          <h3>קידוד AI: זיהוי כף יד בסקראץ׳</h3>
-          <div class="who">אשר נחמני</div>
+          <div class="person"><span class="av" style="background-position:-0px 0"></span><div class="txt"><h3>קידוד AI: זיהוי כף יד בסקראץ׳</h3><div class="who">אשר נחמני</div></div></div>
           <div class="when"><span class="chip">יום ב׳ 21.12</span><span class="chip">11:00</span></div>
         </label>
         <label class="ws" style="--c:#EC4899">
           <input type="radio" name="workshop" value="יצירת משחקים באמצעות Vibe Coding — יום ג׳ 22.12 09:00" required>
           <div class="top"><span class="tag">Vibe Coding · לתלמידים</span></div>
-          <h3>יצירת משחקים באמצעות Vibe Coding</h3>
-          <div class="who">יעלה אגאי</div>
+          <div class="person"><span class="av" style="background-position:-54px 0"></span><div class="txt"><h3>יצירת משחקים באמצעות Vibe Coding</h3><div class="who">יעלה אגאי</div></div></div>
           <div class="when"><span class="chip">יום ג׳ 22.12</span><span class="chip">09:00</span></div>
         </label>
         <label class="ws" style="--c:#0EA5E9">
           <input type="radio" name="workshop" value="ברכת חופשת חורף בסקראץ׳ – בערבית — יום ד׳ 23.12 11:00" required>
           <div class="top"><span class="tag">סקראץ׳ בערבית · לתלמידים</span></div>
-          <h3>ברכת חופשת חורף בסקראץ׳ – בערבית</h3>
-          <div class="who">ראניה אבו שארב ותגריד מחמוד</div>
+          <div class="person"><span class="avs"><span class="av" style="background-position:-108px 0"></span><span class="av" style="background-position:-162px 0"></span></span><div class="txt"><h3>ברכת חופשת חורף בסקראץ׳ – בערבית</h3><div class="who">ראניה אבו שארב ותגריד מחמוד</div></div></div>
           <div class="when"><span class="chip">יום ד׳ 23.12</span><span class="chip">11:00</span></div>
         </label>
         <label class="ws" style="--c:#F59E0B">
           <input type="radio" name="workshop" value="מיקרוגוצ׳י: טגמוצ׳י במיקרוביט — יום ד׳ 23.12 12:00" required>
           <div class="top"><span class="tag">מיקרוביט · לתלמידים</span></div>
-          <h3>מיקרוגוצ׳י: טגמוצ׳י במיקרוביט</h3>
-          <div class="who">ניקול אוחנה</div>
+          <div class="person"><span class="av" style="background-position:-216px 0"></span><div class="txt"><h3>מיקרוגוצ׳י: טגמוצ׳י במיקרוביט</h3><div class="who">ניקול אוחנה</div></div></div>
           <div class="when"><span class="chip">יום ד׳ 23.12</span><span class="chip">12:00</span></div>
         </label>
         <label class="ws" style="--c:#12B5C9">
           <input type="radio" name="workshop" value="מבוך עיר העתיד — יום ה׳ 24.12 12:00" required>
           <div class="top"><span class="tag">סקראץ׳ · לתלמידים</span></div>
-          <h3>מבוך עיר העתיד</h3>
-          <div class="who">חדוה נדב</div>
+          <div class="person"><span class="av" style="background-position:-270px 0"></span><div class="txt"><h3>מבוך עיר העתיד</h3><div class="who">חדוה נדב</div></div></div>
           <div class="when"><span class="chip">יום ה׳ 24.12</span><span class="chip">12:00</span></div>
         </label>
-      <div style="margin-top:14px;padding:13px 14px;border:1.5px dashed #D9CDF5;border-radius:14px;background:#FAF7FF;font-size:13.5px;line-height:1.55">
-        מורה שמעוניין בסדנה הארצית "סוכני AI ועולם ה-Agentic" עם טל מיכלוביץ׳, יום ב׳ 21.12 בשעה 18:00 —
-        <a href="https://forms.gle/jRLevRB34aV1fLvZ8" target="_blank" rel="noopener" style="color:#6D28D9;font-weight:800;text-decoration:none">להרשמה כאן</a>
-      </div>
       <div class="err-msg" id="wsErr" style="margin-top:10px">יש לבחור סדנה</div>
     </div>
 
@@ -215,7 +216,6 @@ input.err,select.err,textarea.err{border-color:#DC2626;box-shadow:0 0 0 4px rgba
       </div>
     </div>
 
-    <div class="logos"><img src="assets/logo-ministry.webp" alt="משרד החינוך · מחוז דרום · תקשוב דרום"></div>
     <div class="foot">הפרטים נשמרים לצורכי תיאום הסדנאות בלבד.</div>
   </form>
 </div>
