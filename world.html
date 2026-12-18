@@ -39,10 +39,17 @@ video{width:100%;display:block;border-radius:12px;background:#0E0A33}
 @media(min-width:700px){.actions{grid-template-columns:1fr 1fr}}
 a.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:15px 16px;border-radius:16px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(135deg,#6D28D9,#C026D3);box-shadow:0 10px 24px rgba(109,40,217,.24)}
 a.btn.alt{background:#fff;color:#4C1D95;border:1.5px solid #DCD6F5;box-shadow:none}
-.world{display:block;text-decoration:none;color:inherit;background:linear-gradient(135deg,#160F4D,#3B1E8F);border-radius:18px;padding:18px;color:#fff;box-shadow:0 12px 28px rgba(22,15,77,.22)}
+.world{display:block;text-decoration:none;border-radius:22px;padding:24px 18px;color:#fff;text-align:center;background:linear-gradient(135deg,#7C3AED,#EC4899 55%,#22C4DE);background-size:220% 220%;animation:hueSlide 9s linear infinite,glowPulse 3.2s ease-in-out infinite}
+@keyframes hueSlide{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes glowPulse{0%,100%{box-shadow:0 12px 30px rgba(124,58,237,.35)}50%{box-shadow:0 20px 50px rgba(236,72,153,.55)}}
+.topbar{background:#fff;padding:10px 14px;display:flex;justify-content:center;border-bottom:1px solid var(--line)}
+.topbar img{width:min(430px,100%);display:block}
 .world b{display:block;font-size:17px;font-weight:900;margin-bottom:4px}
 .world span{font-size:13.5px;color:#CFC9EE}
-.world em{display:inline-block;margin-top:10px;font-style:normal;font-weight:900;font-size:13.5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:6px 12px}
+.world em{display:inline-block;margin-top:14px;font-style:normal;font-weight:900;font-size:16px;background:#fff;color:#4C1D95;border-radius:999px;padding:13px 30px;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .15s}
+.world:active em{transform:scale(.97)}
+.world b{font-size:20px}
+.world span{display:block;margin-top:6px}
 .copybox{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px}
 .copybox pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;color:#3A3560;background:#F8F7FE;border-radius:12px;padding:12px;border:1px solid #EEEAFB;max-height:220px;overflow:auto}
 button.copy{margin-top:12px;width:100%;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:15.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#0EA5E9,#22C4DE);cursor:pointer}
@@ -52,6 +59,8 @@ button.copy:active{transform:scale(.99)}
 </style>
 </head>
 <body>
+
+<div class="topbar"><img src="assets/ministry-strip.png" alt="משרד החינוך · מחוז דרום · תקשוב דרום"></div>
 
 <div class="hero">
   <div class="inner">
@@ -79,20 +88,12 @@ button.copy:active{transform:scale(.99)}
     <div class="cap">סרטון לילדים · מיקי המיקרוביט</div>
   </div>
 
-  <h2><span class="dot"></span>שני הסרטונים</h2>
-  <div class="grid">
-    <div class="card">
-      <video controls playsinline preload="metadata" poster="assets/mickey-poster.jpg">
-        <source src="assets/mickey.mp4" type="video/mp4">
-      </video>
-      <div class="cap">מיקי המיקרוביט</div>
-    </div>
-    <div class="card">
-      <video controls playsinline preload="metadata" poster="assets/codarom-poster.webp">
-        <source src="assets/promo.mp4" type="video/mp4">
-      </video>
-      <div class="cap">סרטון קודרום</div>
-    </div>
+  <h2><span class="dot"></span>סרטון קודרום</h2>
+  <div class="card">
+    <video controls playsinline preload="metadata" poster="assets/codarom-poster.webp">
+      <source src="assets/promo.mp4" type="video/mp4">
+    </video>
+    <div class="cap">סרטון שבוע קודרום</div>
   </div>
 
   <h2><span class="dot"></span>הרשמה</h2>
@@ -129,7 +130,6 @@ button.copy:active{transform:scale(.99)}
   </div>
 
   <div class="foot">
-    <img src="assets/ministry-strip.png" alt="משרד החינוך · מחוז דרום · תקשוב דרום" style="width:min(360px,100%);display:block;margin:0 auto 12px">
     צוות חשמ״ר – מחוז דרום ים
   </div>
 </div>
