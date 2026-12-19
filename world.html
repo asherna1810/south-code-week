@@ -54,6 +54,11 @@ a.btn.alt{background:#fff;color:#4C1D95;border:1.5px solid #DCD6F5;box-shadow:no
 .copybox pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;color:#3A3560;background:#F8F7FE;border-radius:12px;padding:12px;border:1px solid #EEEAFB;max-height:220px;overflow:auto}
 button.copy{margin-top:12px;width:100%;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:15.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#0EA5E9,#22C4DE);cursor:pointer}
 button.copy:active{transform:scale(.99)}
+.warn{display:flex;gap:10px;align-items:flex-start;background:#FFF7E6;border:1.5px solid #FFE0A3;color:#7A4B00;border-radius:16px;padding:12px 14px;font-size:13.5px;font-weight:700;margin-bottom:14px;line-height:1.45}
+.warn b{display:block;margin-bottom:2px;font-size:14px}
+.sub{font-size:13.5px;color:#4C1D95;font-weight:900;margin:0 0 8px 2px}
+button.copy.stu{background:linear-gradient(135deg,#EC4899,#7C3AED)}
+a.btn.class{background:linear-gradient(135deg,#1E8E3E,#34A853);box-shadow:0 10px 24px rgba(30,142,62,.28);margin-top:14px;font-size:16.5px}
 .note{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
 .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px}
 </style>
@@ -108,8 +113,38 @@ button.copy:active{transform:scale(.99)}
     <em>כניסה לעולם ←</em>
   </a>
 
-  <h2><span class="dot"></span>הודעה מוכנה ל-Classroom</h2>
+  <h2><span class="dot"></span>Classroom</h2>
+
+  <div class="warn">
+    <span style="font-size:16px">⚠️</span>
+    <div><b>חשוב לפני השיוך</b>מתחברים ל-Classroom עם חשבון משרד החינוך – מחוז דרום. בחשבון פרטי השיוך לא יעבוד.</div>
+  </div>
+
   <div class="copybox">
+    <div class="sub">🎉 הודעה מלהיבה לתלמידים</div>
+    <pre id="msgStudents">🎉 שבוע קודרום יוצא לדרך! 20–25.12 🎉
+
+היי תלמידות ותלמידים 👋
+מצפה לנו שבוע שלם של קוד, רובוטיקה ויצירה – הכי כיף שיש:
+
+🤖 פוגשים את מיקי המיקרוביט – רובוט שמגיב, רוקד ועונה לנו
+🎮 יוצרים משחקים משלנו בסקראץ׳
+🌍 נכנסים ל"עולם קודרום" – סביבה תלת־ממדית עם תחנות למידה, מיקרוביט, רובוטיקה ומיינקראפט STEM
+🏆 מגלים כמה רחוק אפשר להגיע – יוזמה, חשיבה ויצירה
+
+🎬 הסרטון של מיקי: https://asherna1810.github.io/south-code-week/assets/mickey.mp4
+🎬 הסרטון של השבוע: https://asherna1810.github.io/south-code-week/assets/promo.mp4
+🌍 עולם קודרום: https://codarom-pilot.onrender.com
+
+🏫 הרשמת בית ספר: https://asherna1810.github.io/south-code-week/register.html
+🎟️ הרשמה לסדנאות: https://asherna1810.github.io/south-code-week/codarom.html
+
+מוכנים לאתגר? נתראה בשבוע קודרום! 🚀</pre>
+    <button class="copy stu" id="copyStudents" type="button">📋 העתקת ההודעה לתלמידים</button>
+  </div>
+
+  <div class="copybox" style="margin-top:12px">
+    <div class="sub">👩‍🏫 הודעה למורים</div>
     <pre id="msg">שבוע קודרום – 20–25.12
 
 שלום לכולם,
@@ -124,9 +159,12 @@ button.copy:active{transform:scale(.99)}
 🎟️ הרשמה לסדנאות: https://asherna1810.github.io/south-code-week/codarom.html
 
 נתראה בשבוע קודרום!</pre>
-    <button class="copy" id="copyBtn" type="button">📋 העתקת ההודעה ל-Classroom</button>
+    <button class="copy" id="copyBtn" type="button">📋 העתקת ההודעה למורים</button>
     <div class="note">מדביקים בכרטסת הכרזה או מטלה ב-Classroom.</div>
   </div>
+
+  <a class="btn class" id="assignBtn" href="https://classroom.google.com/share?url=https%3A%2F%2Fasherna1810.github.io%2Fsouth-code-week%2Fworld.html" target="_blank" rel="noopener">🎒 שיוך ישירות ל-Classroom</a>
+  <div class="note">נפתחת כרטסת חדשה ב-Classroom עם ההודעה והקישור. בוחרים כיתה, הכרזה או מטלה, ומפרסמים.</div>
 
   <div class="foot">
     נוצר ע״י אשר נחמני · רפרנט חשיבה מחשובית ורובוטיקה ומדריך תקשוב מחוז דרום
@@ -134,21 +172,24 @@ button.copy:active{transform:scale(.99)}
 </div>
 
 <script>
-document.getElementById('copyBtn').addEventListener('click', async function(){
-  const btn = this;
-  const text = document.getElementById('msg').textContent;
-  try{
-    await navigator.clipboard.writeText(text);
-  }catch(e){
+function copyFrom(id, btn, done){
+  const text = document.getElementById(id).textContent;
+  return navigator.clipboard.writeText(text).catch(function(){
     const ta = document.createElement('textarea');
     ta.value = text; document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); }catch(_){}
     document.body.removeChild(ta);
-  }
-  const old = btn.textContent;
-  btn.textContent = '✓ ההודעה הועתקה';
-  setTimeout(function(){ btn.textContent = old; }, 2200);
-});
+  }).then(function(){
+    const old = btn.textContent;
+    btn.textContent = done;
+    setTimeout(function(){ btn.textContent = old; }, 2200);
+  });
+}
+document.getElementById('copyBtn').addEventListener('click', function(){ copyFrom('msg', this, '✓ ההודעה הועתקה'); });
+document.getElementById('copyStudents').addEventListener('click', function(){ copyFrom('msgStudents', this, '✓ ההודעה הועתקה'); });
+var loc = 'https://asherna1810.github.io/south-code-week/world.html';
+var studentText = document.getElementById('msgStudents').textContent;
+document.getElementById('assignBtn').href = 'https://classroom.google.com/share?url=' + encodeURIComponent(loc) + '&title=' + encodeURIComponent('שבוע קודרום 20–25.12 – בואו נכנסים לעולם קודרום!') + '&body=' + encodeURIComponent(studentText);
 </script>
 </body>
 </html>
