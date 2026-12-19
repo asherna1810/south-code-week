@@ -61,67 +61,71 @@ button.copy.stu{background:linear-gradient(135deg,#EC4899,#7C3AED)}
 a.btn.class{background:linear-gradient(135deg,#1E8E3E,#34A853);box-shadow:0 10px 24px rgba(30,142,62,.28);margin-top:14px;font-size:16.5px}
 .note{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
 .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px}
+.langbar{max-width:760px;margin:10px auto 0;padding:0 16px;display:flex;gap:8px;justify-content:flex-end}
+.langbar button{font-family:inherit;font-size:13px;font-weight:800;color:#4C1D95;background:#fff;border:1.5px solid #DCD6F5;border-radius:999px;padding:7px 16px;cursor:pointer}
+.langbar button.on{background:linear-gradient(135deg,#6D28D9,#C026D3);color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
 
 <div class="topbar"><img src="assets/ministry-strip.png" alt="משרד החינוך · מחוז דרום · תקשוב דרום"></div>
+<div class="langbar"><button type="button" class="on" data-lang="he">עברית</button><button type="button" data-lang="ar">العربية</button></div>
 
 <div class="hero">
   <div class="inner">
-    <span class="kicker">🚀 שבוע קודרום · מחוז דרום</span>
-    <h1>עולם <span>קודרום</span></h1>
-    <p>סביבה תלת־ממדית של תחנות למידה, אתגרי קידוד ורובוטיקה. כאן רואים את הסרטונים, נרשמים לשבוע ומקבלים הודעה מוכנה ל-Classroom.</p>
+    <span class="kicker" id="tKicker">🚀 שבוע קודרום · מחוז דרום</span>
+    <h1 id="tTitle">עולם <span>קודרום</span></h1>
+    <p id="tLead">סביבה תלת־ממדית של תחנות למידה, אתגרי קידוד ורובוטיקה. כאן רואים את הסרטונים, נרשמים לשבוע ומקבלים הודעה מוכנה ל-Classroom.</p>
   </div>
 </div>
 
 <div class="wrap">
 
-  <img src="assets/codarom-logo.png" alt="עולם קודרום" style="width:150px;display:block;margin:18px auto 4px">
+  <img id="logoImg" src="assets/codarom-logo.png" alt="עולם קודרום" style="width:150px;display:block;margin:18px auto 4px">
 
   <div class="card" style="margin-top:16px;padding:0;overflow:hidden">
-    <img src="assets/week-poster.jpg" alt="פותחים את שבוע קודרום · 20–25.12" style="width:100%;display:block">
+    <img id="posterImg" src="assets/week-poster.jpg" alt="פותחים את שבוע קודרום · 20–25.12" style="width:100%;display:block">
   </div>
 
-  <h2><span class="dot"></span>מיקי המיקרוביט</h2>
+  <h2 id="hMickey"><span class="dot"></span>מיקי המיקרוביט</h2>
   <div class="card">
     <video controls playsinline preload="metadata" poster="assets/mickey-poster.jpg">
       <source src="assets/mickey.mp4" type="video/mp4">
       הדפדפן שלכם לא תומך בווידאו.
     </video>
-    <div class="cap">סרטון לילדים · מיקי המיקרוביט</div>
+    <div class="cap" id="capMickey">סרטון לילדים · מיקי המיקרוביט</div>
   </div>
 
-  <h2><span class="dot"></span>סרטון קודרום</h2>
+  <h2 id="hPromo"><span class="dot"></span>סרטון קודרום</h2>
   <div class="card">
     <video controls playsinline preload="metadata" poster="assets/codarom-poster.webp">
       <source src="assets/promo.mp4" type="video/mp4">
     </video>
-    <div class="cap">סרטון שבוע קודרום</div>
+    <div class="cap" id="capPromo">סרטון שבוע קודרום</div>
   </div>
 
-  <h2><span class="dot"></span>הרשמה</h2>
+  <h2 id="hReg"><span class="dot"></span>הרשמה</h2>
   <div class="actions">
-    <a class="btn" href="register.html">🏫 הרשמת בית ספר</a>
-    <a class="btn alt" href="codarom.html">🎟️ הרשמה לסדנאות</a>
+    <a class="btn" id="btnReg" href="register.html">🏫 הרשמת בית ספר</a>
+    <a class="btn alt" id="btnWork" href="codarom.html">🎟️ הרשמה לסדנאות</a>
   </div>
 
-  <h2><span class="dot"></span>עולם קודרום</h2>
+  <h2 id="hWorld"><span class="dot"></span>עולם קודרום</h2>
   <a class="world" href="https://codarom.com" target="_blank" rel="noopener">
-    <b>🌍 כניסה לעולם קודרום</b>
-    <span>הטעינה הראשונה יכולה לקחת עד דקה.</span>
-    <em>כניסה לעולם ←</em>
+    <b id="wTitle">🌍 כניסה לעולם קודרום</b>
+    <span id="wNote">הטעינה הראשונה יכולה לקחת עד דקה.</span>
+    <em id="wCta">כניסה לעולם ←</em>
   </a>
 
-  <h2><span class="dot"></span>Classroom</h2>
+  <h2 id="hClass"><span class="dot"></span>Classroom</h2>
 
   <div class="warn">
     <span style="font-size:16px">⚠️</span>
-    <div><b>חשוב לפני השיוך</b>מתחברים ל-Classroom עם חשבון משרד החינוך – מחוז דרום. בחשבון פרטי השיוך לא יעבוד.</div>
+    <div id="warnBox"><b>חשוב לפני השיוך</b>מתחברים ל-Classroom עם חשבון משרד החינוך – מחוז דרום. בחשבון פרטי השיוך לא יעבוד.</div>
   </div>
 
   <div class="copybox">
-    <div class="sub">🎉 הודעה מלהיבה לתלמידים</div>
+    <div class="sub" id="subStudents">🎉 הודעה מלהיבה לתלמידים</div>
     <pre id="msgStudents">🎉 שבוע ״קודרום״ יוצא לדרך! 20–25 בדצמבר
 כל תלמידי בתי הספר היסודיים במחוז דרום מקודדים ומשחקים.
 היי תלמידות ותלמידים 👋
@@ -139,7 +143,7 @@ https://codarom.com
   </div>
 
   <div class="copybox" style="margin-top:12px">
-    <div class="sub">👩‍🏫 הודעה למורים</div>
+    <div class="sub" id="subTeachers">👩‍🏫 הודעה למורים</div>
     <pre id="msg">שבוע קודרום – 20–25.12
 
 שלום לכולם,
@@ -155,36 +159,151 @@ https://codarom.com
 
 נתראה בשבוע קודרום!</pre>
     <button class="copy" id="copyBtn" type="button">📋 העתקת ההודעה למורים</button>
-    <div class="note">מדביקים בכרטסת הכרזה או מטלה ב-Classroom.</div>
+    <div class="note" id="noteTeacher">מדביקים בכרטסת הכרזה או מטלה ב-Classroom.</div>
   </div>
 
   <a class="btn class" id="assignBtn" href="https://classroom.google.com/share?url=https%3A%2F%2Fasherna1810.github.io%2Fsouth-code-week%2Fworld.html" target="_blank" rel="noopener">🎒 שיוך ישירות ל-Classroom</a>
-  <div class="note">נפתחת כרטסת חדשה ב-Classroom עם ההודעה והקישור. בוחרים כיתה, הכרזה או מטלה, ומפרסמים.</div>
+  <div class="note" id="noteAssign">נפתחת כרטסת חדשה ב-Classroom עם ההודעה והקישור. בוחרים כיתה, הכרזה או מטלה, ומפרסמים.</div>
 
-  <div class="foot">
+  <div class="foot" id="footTxt">
     נוצר ע״י אשר נחמני · רפרנט חשיבה מחשובית ורובוטיקה ומדריך תקשוב מחוז דרום
   </div>
 </div>
 
 <script>
-function copyFrom(id, btn, done){
-  const text = document.getElementById(id).textContent;
-  return navigator.clipboard.writeText(text).catch(function(){
-    const ta = document.createElement('textarea');
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); }catch(_){}
+var I18N = {
+ "he": {
+  "lang": "he",
+  "font": "'Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif",
+  "title": "עולם קודרום – שבוע קודרום 20–25.12",
+  "kicker": "🚀 שבוע קודרום · מחוז דרום",
+  "h1": "עולם <span>קודרום</span>",
+  "lead": "סביבה תלת־ממדית של תחנות למידה, אתגרי קידוד ורובוטיקה. כאן רואים את הסרטונים, נרשמים לשבוע ומקבלים הודעה מוכנה ל-Classroom.",
+  "logoAlt": "עולם קודרום",
+  "posterAlt": "פותחים את שבוע קודרום · 20–25.12",
+  "hMickey": "מיקי המיקרוביט",
+  "hPromo": "סרטון קודרום",
+  "hReg": "הרשמה",
+  "hWorld": "עולם קודרום",
+  "hClass": "Classroom",
+  "capMickey": "סרטון לילדים · מיקי המיקרוביט",
+  "capPromo": "סרטון שבוע קודרום",
+  "btnReg": "🏫 הרשמת בית ספר",
+  "btnWork": "🎟️ הרשמה לסדנאות",
+  "wTitle": "🌍 כניסה לעולם קודרום",
+  "wNote": "הטעינה הראשונה יכולה לקחת עד דקה.",
+  "wCta": "כניסה לעולם ←",
+  "warn": "<b>חשוב לפני השיוך</b>מתחברים ל-Classroom עם חשבון משרד החינוך – מחוז דרום. בחשבון פרטי השיוך לא יעבוד.",
+  "subStudents": "🎉 הודעה מלהיבה לתלמידים",
+  "subTeachers": "👩‍🏫 הודעה למורים",
+  "copyStudents": "📋 העתקת ההודעה לתלמידים",
+  "copyTeachers": "📋 העתקת ההודעה למורים",
+  "noteTeacher": "מדביקים בכרטסת הכרזה או מטלה ב-Classroom.",
+  "assign": "🎒 שיוך ישירות ל-Classroom",
+  "noteAssign": "נפתחת כרטסת חדשה ב-Classroom עם ההודעה והקישור. בוחרים כיתה, הכרזה או מטלה, ומפרסמים.",
+  "foot": "נוצר ע״י אשר נחמני · רפרנט חשיבה מחשובית ורובוטיקה ומדריך תקשוב מחוז דרום",
+  "assignTitle": "שבוע קודרום 20–25.12 – בואו נכנסים לעולם קודרום!",
+  "copied": "✓ ההודעה הועתקה",
+  "studentMsg": "🎉 שבוע ״קודרום״ יוצא לדרך! 20–25 בדצמבר\nכל תלמידי בתי הספר היסודיים במחוז דרום מקודדים ומשחקים.\nהיי תלמידות ותלמידים 👋\nמצפה לנו שבוע שלם של קוד, רובוטיקה ויצירה – הכי כיף שיש:\n🌍 נכנסים לעולם ״קודרום״ – סביבה תלת־ממדית שבה נפגשים כולם יחד, עם תחנות למידה, משחקי קידוד, מיקרוביט, רובוטיקה ומיינקראפט STEM.\n🏆 מתנסים באתגרים ומגלים כמה רחוק אפשר להגיע.\n🎬 קבלו את הסרטון של מיקי:\nhttps://asherna1810.github.io/south-code-week/assets/mickey.mp4\n🎬 פרומו עולם ״קודרום״:\nhttps://asherna1810.github.io/south-code-week/assets/promo.mp4\n🌍 כניסה לעולם ״קודרום״:\nhttps://codarom.com\nבהצלחה לכולם",
+  "teacherMsg": "שבוע קודרום – 20–25.12\n\nשלום לכולם,\nמצורפים שני סרטונים קצרים שמסבירים את שבוע קודרום: סרטון לילדים על מיקי המיקרוביט, וסרטון סקירה של השבוע.\n\n🎬 סרטון לילדים: https://asherna1810.github.io/south-code-week/assets/mickey.mp4\n🎬 סרטון השבוע: https://asherna1810.github.io/south-code-week/assets/promo.mp4\n🌍 עולם קודרום: https://codarom.com\n\nלהרשמה:\n🏫 הרשמת בית ספר: https://asherna1810.github.io/south-code-week/register.html\n🎟️ הרשמה לסדנאות: https://asherna1810.github.io/south-code-week/codarom.html\n\nנתראה בשבוע קודרום!"
+ },
+ "ar": {
+  "lang": "ar",
+  "font": "'Cairo','Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif",
+  "title": "عالم كودروم – أسبوع كودروم 20–25.12",
+  "kicker": "🚀 أسبوع كودروم · لواء الجنوب",
+  "h1": "عالم <span>كودروم</span>",
+  "lead": "بيئة ثلاثية الأبعاد لمحطات تعلّم وتحديات برمجة وروبوتيكا. هنا تشاهدون الفيديوهات، تسجّلون في الأسبوع وتحصلون على رسالة جاهزة لـClassroom.",
+  "logoAlt": "عالم كودروم",
+  "posterAlt": "نفتح أسبوع كودروم · 20–25.12",
+  "hMickey": "ميكي الميكروبيت",
+  "hPromo": "فيديو كودروم",
+  "hReg": "التسجيل",
+  "hWorld": "عالم كودروم",
+  "hClass": "Classroom",
+  "capMickey": "فيديو للأطفال · ميكي الميكروبيت",
+  "capPromo": "فيديو أسبوع كودروم",
+  "btnReg": "🏫 تسجيل مدرسة",
+  "btnWork": "🎟️ التسجيل في الورشات",
+  "wTitle": "🌍 الدخول إلى عالم كودروم",
+  "wNote": "التحميل الأول قد يستغرق حتى دقيقة.",
+  "wCta": "الدخول إلى العالم ←",
+  "warn": "<b>مهم قبل الإرسال</b>سجّلوا الدخول إلى Classroom بحساب وزارة التربية – لواء الجنوب. الحساب الشخصي لا يعمل.",
+  "subStudents": "🎉 رسالة مشوّقة للتلاميذ",
+  "subTeachers": "👩‍🏫 رسالة للمعلمين",
+  "copyStudents": "📋 نسخ الرسالة للتلاميذ",
+  "copyTeachers": "📋 نسخ الرسالة للمعلمين",
+  "noteTeacher": "تلصقونها كإعلان أو مهمة في Classroom.",
+  "assign": "🎒 إسناد مباشرة إلى Classroom",
+  "noteAssign": "تُفتح بطاقة جديدة في Classroom مع الرسالة والرابط. تختارون الصف، إعلانًا أو مهمة، وتنشرون.",
+  "foot": "أُنشئ بواسطة آشر نحماني · مرشد التفكير الحاسوبي والروبوتيكا ومرشد التكنولوجيا في لواء الجنوب",
+  "assignTitle": "أسبوع كودروم 20–25.12 – هيا ندخل عالم كودروم!",
+  "copied": "✓ تم نسخ الرسالة",
+  "studentMsg": "🎉 أسبوع كودروم ينطلق! 20–25 ديسمبر\nكل تلاميذ المدارس الابتدائية في لواء الجنوب يبرمجون ويلعبون.\nمرحبًا تلاميذ وتلميذات 👋\nينتظرنا أسبوع كامل من البرمجة والروبوتيكا والإبداع – بأجمل صورة:\n🌍 ندخل إلى عالم كودروم – بيئة ثلاثية الأبعاد يلتقي فيها الجميع، مع محطات تعلّم، ألعاب برمجة، ميكروبيت، روبوتيكا وماينكرافت STEM.\n🏆 نجرّب التحديات ونكتشف إلى أي مدى يمكننا الوصول.\n🎬 شاهدوا فيديو ميكي:\nhttps://asherna1810.github.io/south-code-week/assets/mickey.mp4\n🎬 فيلم عالم كودروم:\nhttps://asherna1810.github.io/south-code-week/assets/promo.mp4\n🌍 الدخول إلى عالم كودروم:\nhttps://codarom.com\nبالتوفيق للجميع",
+  "teacherMsg": "أسبوع كودروم – 20–25.12\n\nمرحبًا جميعًا،\nمرفق فيديوهان قصيران يشرحان أسبوع كودروم: فيديو للأطفال عن ميكي الميكروبيت، وفيديو استعراض للأسبوع.\n\n🎬 فيديو للأطفال: https://asherna1810.github.io/south-code-week/assets/mickey.mp4\n🎬 فيديو الأسبوع: https://asherna1810.github.io/south-code-week/assets/promo.mp4\n🌍 عالم كودروم: https://codarom.com\n\nللتسجيل:\n🏫 تسجيل مدرسة: https://asherna1810.github.io/south-code-week/register.html\n🎟️ التسجيل في الورشات: https://asherna1810.github.io/south-code-week/codarom.html\n\nنراكم في أسبوع كودروم!"
+ }
+};
+function setTxt(id,v){var e=document.getElementById(id); if(e) e.textContent=v;}
+function setHtml(id,v){var e=document.getElementById(id); if(e) e.innerHTML=v;}
+function updateAssign(){
+  var t=I18N[document.documentElement.lang]||I18N.he;
+  var base="https://asherna1810.github.io/south-code-week/world.html";
+  document.getElementById("assignBtn").href="https://classroom.google.com/share?url="+encodeURIComponent(base)+"&title="+encodeURIComponent(t.assignTitle)+"&body="+encodeURIComponent(t.studentMsg);
+}
+function applyLang(lang){
+  var t=I18N[lang]||I18N.he;
+  document.documentElement.lang=lang;
+  document.title=t.title;
+  document.body.style.fontFamily=t.font;
+  setTxt("tKicker",t.kicker);
+  setHtml("tTitle",t.h1);
+  setTxt("tLead",t.lead);
+  document.getElementById("logoImg").alt=t.logoAlt;
+  document.getElementById("posterImg").alt=t.posterAlt;
+  setHtml("hMickey",'<span class="dot"></span>'+t.hMickey);
+  setHtml("hPromo",'<span class="dot"></span>'+t.hPromo);
+  setHtml("hReg",'<span class="dot"></span>'+t.hReg);
+  setHtml("hWorld",'<span class="dot"></span>'+t.hWorld);
+  setHtml("hClass",'<span class="dot"></span>'+t.hClass);
+  setTxt("capMickey",t.capMickey); setTxt("capPromo",t.capPromo);
+  setTxt("btnReg",t.btnReg); setTxt("btnWork",t.btnWork);
+  setTxt("wTitle",t.wTitle); setTxt("wNote",t.wNote); setTxt("wCta",t.wCta);
+  setHtml("warnBox",t.warn);
+  setTxt("subStudents",t.subStudents); setTxt("subTeachers",t.subTeachers);
+  setTxt("copyStudents",t.copyStudents); setTxt("copyBtn",t.copyTeachers);
+  setTxt("noteTeacher",t.noteTeacher); setTxt("noteAssign",t.noteAssign);
+  setTxt("assignBtn",t.assign); setTxt("footTxt",t.foot);
+  document.getElementById("msgStudents").textContent=t.studentMsg;
+  document.getElementById("msg").textContent=t.teacherMsg;
+  updateAssign();
+  var bs=document.querySelectorAll(".langbar button");
+  for(var i=0;i<bs.length;i++){ bs[i].className=(bs[i].getAttribute("data-lang")===lang)?"on":""; }
+  try{ localStorage.setItem("codaromLang",lang); }catch(e){}
+}
+function copyFrom(id,btn){
+  var text=document.getElementById(id).textContent;
+  var t=I18N[document.documentElement.lang]||I18N.he;
+  var done=t.copied;
+  var p;
+  if(navigator.clipboard&&navigator.clipboard.writeText){ p=navigator.clipboard.writeText(text); }
+  else{ p=Promise.reject(); }
+  p.catch(function(){
+    var ta=document.createElement("textarea");
+    ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(_){}
     document.body.removeChild(ta);
   }).then(function(){
-    const old = btn.textContent;
-    btn.textContent = done;
-    setTimeout(function(){ btn.textContent = old; }, 2200);
+    var old=btn.textContent; btn.textContent=done;
+    setTimeout(function(){ btn.textContent=old; },2200);
   });
 }
-document.getElementById('copyBtn').addEventListener('click', function(){ copyFrom('msg', this, '✓ ההודעה הועתקה'); });
-document.getElementById('copyStudents').addEventListener('click', function(){ copyFrom('msgStudents', this, '✓ ההודעה הועתקה'); });
-var loc = 'https://asherna1810.github.io/south-code-week/world.html';
-var studentText = document.getElementById('msgStudents').textContent;
-document.getElementById('assignBtn').href = 'https://classroom.google.com/share?url=' + encodeURIComponent(loc) + '&title=' + encodeURIComponent('שבוע קודרום 20–25.12 – בואו נכנסים לעולם קודרום!') + '&body=' + encodeURIComponent(studentText);
+document.getElementById("copyBtn").addEventListener("click",function(){ copyFrom("msg",this); });
+document.getElementById("copyStudents").addEventListener("click",function(){ copyFrom("msgStudents",this); });
+var btns=document.querySelectorAll(".langbar button");
+for(var i=0;i<btns.length;i++){ btns[i].addEventListener("click",function(){ applyLang(this.getAttribute("data-lang")); }); }
+var saved="he";
+try{ saved=localStorage.getItem("codaromLang")||"he"; }catch(e){}
+applyLang(saved);
 </script>
 </body>
 </html>
