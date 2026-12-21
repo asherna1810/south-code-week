@@ -187,8 +187,8 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 
 /* ---------- setup ---------- */
 .setup{display:grid;grid-template-columns:1.07fr .93fr;gap:26px;align-items:center}
-.checklist{display:flex;flex-direction:column;gap:11px}
-.check-item{display:flex;gap:13px;align-items:flex-start;width:100%;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:12px 15px;cursor:pointer;color:#fff;font-family:inherit;font-size:clamp(15px,1.32vw,18.5px);font-weight:600;line-height:1.4;transition:.2s;user-select:none}
+.checklist{display:flex;flex-direction:column;gap:9px}
+.check-item{display:flex;gap:12px;align-items:flex-start;width:100%;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:16px;padding:10px 14px;cursor:pointer;color:#fff;font-family:inherit;font-size:clamp(14.5px,1.24vw,17.5px);font-weight:600;line-height:1.38;transition:.2s;user-select:none}
 .check-item:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.26)}
 .check-item .box{width:28px;height:28px;border-radius:9px;border:2px solid rgba(255,255,255,.35);flex:0 0 auto;display:grid;place-items:center;font-size:17px;font-weight:900;color:transparent;transition:.2s;margin-top:1px}
 .check-item.done{background:rgba(52,211,153,.11);border-color:rgba(52,211,153,.45)}
@@ -771,28 +771,32 @@ a.visually-table{display:none !important}
   <div class="wrap">
     <span class="kicker">שלב 2 מתוך 5 · 10 דקות</span>
     <h2 class="title">נכנסים לעבודה</h2>
-    <p class="lead" style="margin-bottom:14px">מפעילים את התוסף ורואים את המודל „קורא” את כף היד שלנו. <strong>סמנו כל שלב שאתם מסיימים.</strong></p>
+    <p class="lead" style="margin-bottom:14px"><strong>פרויקט זה מצריך מצלמת אינטרנט.</strong> עוברים את שלבי הכניסה ומפעילים את התוסף – ואז רואים את המודל „קורא” את כף היד. <strong>סמנו כל שלב שאתם מסיימים.</strong></p>
     <div class="setup">
       <div>
         <div class="checklist" id="setupList">
           <div class="check-item" role="button" tabindex="0">
             <span class="box" aria-hidden="true"></span>
-            <span class="ttl">פותחים את Chrome ונכנסים אל <a class="mini-link" href="https://champierre.github.io/handpose2scratch/" target="_blank" rel="noopener">Handpose2Scratch ↗</a> – לא סקראץ׳ הרגיל.</span>
+            <span class="ttl">נכנסים ל„בית הספר הווירטואלי” (רשמו בגוגל) ובוחרים את המקצוע „חשיבה מחשובית ורובוטיקה” → מרחב „קידוד בהנאה”.</span>
           </div>
           <div class="check-item" role="button" tabindex="0">
             <span class="box" aria-hidden="true"></span>
-            <span class="ttl">בפינה השמאלית התחתונה לוחצים על כפתור התוספים (Add extension) ובוחרים <span dir="ltr">Handpose2Scratch</span>.</span>
+            <span class="ttl">במרחב לוחצים „פרויקטים” → „ארגז החול” → „פרויקט חדש”. כותבים שם, בוחרים חותם ולוחצים „סיים” – ואז על המשולש כדי להיכנס לסקראץ׳.</span>
           </div>
           <div class="check-item" role="button" tabindex="0">
             <span class="box" aria-hidden="true"></span>
-            <span class="ttl">מאשרים את בקשת המצלמה. בטעינה הראשונה ממתינים כמה שניות – המודל יורד למחשב.</span>
+            <span class="ttl">בסקראץ׳ לוחצים על כפתור ההרחבות (בפינה השמאלית התחתונה) ובוחרים <span dir="ltr">Handpose2Scratch</span>.</span>
+          </div>
+          <div class="check-item" role="button" tabindex="0">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ttl">מאשרים לדפדפן להשתמש במצלמה. <strong>ללא אישור לא ניתן להשתמש במצלמה;</strong> בטעינה הראשונה ממתינים כמה שניות – המודל יורד למחשב.</span>
           </div>
           <div class="check-item" role="button" tabindex="0">
             <span class="box" aria-hidden="true"></span>
             <span class="ttl">גוררים לאזור הקוד את הבלוק <span class="rep" style="background:#4C97FF">turn video [on]</span> ולוחצים עליו – הופיעו נקודות על היד!</span>
           </div>
         </div>
-        <div class="setup-progress"><span>התקדמנו</span><span class="bar"><i id="setupBar"></i></span><b id="setupCount">0 מתוך 4</b></div>
+        <div class="setup-progress"><span>התקדמנו</span><span class="bar"><i id="setupBar"></i></span><b id="setupCount">0 מתוך 5</b></div>
       </div>
       <div>
         <div class="guide-card"><img src="https://asherna1810.github.io/south-code-week/assets/handpose/handpose-guide.jpg" alt="מדריך התוסף: תצוגת היד עם נקודות, ובלוק x of index finger (9) בתוך הבלוק קפוץ אל"></div>
@@ -800,7 +804,8 @@ a.visually-table{display:none !important}
       </div>
     </div>
   </div>
-  <div class="slide-note" hidden>ודאו שכל התלמידים ב-Chrome ובדף Handpose2Scratch – לא בסקראץ׳ הרגיל. אשרו מצלמות והזכירו שלוקח כמה שניות בטעינה הראשונה. קישור מהיר: champierre.github.io/handpose2scratch</div>
+  <!-- ENTRY VIDEO: insert the entry video here when supplied -->
+  <div class="slide-note" hidden>ודאו שכל התלמידים עברו דרך „בית הספר הווירטואלי” → „חשיבה מחשובית ורובוטיקה” → „קידוד בהנאה”, יצרו פרויקט חדש, הוסיפו את הרחבה Handpose2Scratch ואישרו מצלמה. אשרו מצלמות והזכירו שלוקח כמה שניות בטעינה הראשונה. נדרש מחשב עם מצלמת אינטרנט.</div>
 </section>
 
 <!-- 7 · HAND EXPLORER -->
