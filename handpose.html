@@ -1,0 +1,2286 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0A33">
+<title>היד שלי מפעילה את המכונה – מצגת אינטראקטיבית | שבוע קודרום</title>
+<meta name="description" content="מצגת אינטראקטיבית לשיעור למידת מכונה בכיתות ד׳–ו׳: מודל זיהוי כף יד בסקראץ׳, 21 נקודות, שלוש משימות קידוד ונספח למורה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== CoDarom · interactive lesson deck ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --navy:#0E0A33; --navy2:#160F4D;
+  --violet:#7C3AED; --pink:#EC4899; --cyan:#22C4DE; --gold:#FFD24A; --mint:#34D399; --orange:#FB923C;
+  --ink:#F8F6FF; --muted:#BDB7E3; --line:rgba(255,255,255,.14);
+  --card:rgba(255,255,255,.065); --card2:rgba(255,255,255,.10);
+  --ev:#FFBF00; --ct:#FFAB19; --mo:#4C97FF; --lo:#9966FF; --pen:#0FBD8C; --so:#CF63CF; --va:#F27D16; --op:#59C059; --se:#5CB1D6;
+  --hp1:#129C7C; --hp2:#2BD9A0;
+  --font:'Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--font); color:var(--ink); overflow:hidden; line-height:1.42;
+  background:
+    radial-gradient(1100px 700px at 88% -12%, rgba(124,58,237,.50), transparent 62%),
+    radial-gradient(900px 640px at -5% 105%, rgba(34,196,222,.24), transparent 62%),
+    radial-gradient(760px 560px at 62% 122%, rgba(236,72,153,.26), transparent 62%),
+    linear-gradient(160deg,#0E0A33 0%,#130C45 48%,#0A0624 100%);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.4px);background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 45%,#000 0%,transparent 78%);opacity:.55}
+.orb{position:fixed;border-radius:50%;filter:blur(10px);pointer-events:none;z-index:0;opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.orb.o1{width:280px;height:280px;right:-80px;top:14%;background:radial-gradient(circle at 35% 35%,rgba(255,210,74,.36),transparent 68%)}
+.orb.o2{width:360px;height:360px;left:-120px;bottom:-90px;background:radial-gradient(circle at 55% 45%,rgba(34,196,222,.28),transparent 68%);animation-duration:18s}
+.orb.o3{width:220px;height:220px;left:30%;top:-90px;background:radial-gradient(circle at 50% 50%,rgba(236,72,153,.30),transparent 68%);animation-duration:16s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(20px,-24px,0) scale(1.06)}}
+::selection{background:rgba(236,72,153,.45)}
+
+/* ---------- deck chrome ---------- */
+.progress-track{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.07);z-index:70}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink) 52%,var(--cyan));border-radius:0 99px 99px 0;transition:width .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(236,72,153,.55)}
+.topbar{position:fixed;top:0;left:0;right:0;height:68px;z-index:60;display:flex;align-items:center;gap:14px;padding:14px 30px 0;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 8px 22px -8px rgba(236,72,153,.8);font-size:18px}
+.brand .word{background:linear-gradient(90deg,#fff,#C9C2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-weight:600;font-size:12.5px;color:var(--muted);margin-inline-start:2px;letter-spacing:0}
+.stage-chip{margin:0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);backdrop-filter:blur(12px);font-size:13.5px;font-weight:700;color:#EDEAFF;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.stage-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--sc,#FFD24A);box-shadow:0 0 12px var(--sc,#FFD24A);flex:0 0 auto}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pillbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#EFEAFF;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(10px);transition:.18s;white-space:nowrap}
+.pillbtn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+.pillbtn svg{width:17px;height:17px;flex:0 0 auto}
+.pillbtn.icon{width:38px;padding:0}
+.timer{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px 0 6px;border-radius:12px;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.10);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;transition:.2s}
+.timer[hidden]{display:none}
+.timer .ticon{font-size:15px}
+.timer button{border:none;background:none;color:inherit;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:4px 6px;border-radius:8px;font-variant-numeric:tabular-nums}
+.timer button:hover{background:rgba(255,255,255,.12)}
+.timer .treset{font-size:17px;line-height:1;opacity:.75;padding:3px 7px}
+.timer.running{border-color:rgba(52,211,153,.8);background:rgba(52,211,153,.18);box-shadow:0 0 0 3px rgba(52,211,153,.08)}
+.timer.running .ticon{animation:pulse 1.2s ease-in-out infinite}
+.timer.done{border-color:rgba(248,113,113,.8);background:rgba(248,113,113,.2);color:#FFC9C9;animation:alarm 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes alarm{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.5)}50%{box-shadow:0 0 0 7px rgba(248,113,113,0)}}
+.bottombar{position:fixed;bottom:0;left:0;right:0;height:68px;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:0 30px 10px;pointer-events:none}
+.bottombar>*{pointer-events:auto}
+.progress-info{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px;font-weight:600}
+.progress-info b{color:#fff;font-weight:800}
+.kbd-hint{font-size:12px;color:rgba(189,183,227,.75);letter-spacing:.01em}
+.nav-group{display:flex;align-items:center;gap:10px}
+.navbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);transition:.18s}
+.navbtn:hover:not(:disabled){background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.navbtn.primary{background:linear-gradient(135deg,var(--violet),var(--pink));border-color:transparent;box-shadow:0 12px 28px -12px rgba(236,72,153,.75)}
+.navbtn:disabled{opacity:.3;cursor:default}
+.navbtn .arr{font-size:18px;line-height:1}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);transition:.25s}
+.dots i.on{background:var(--gold);width:18px;border-radius:99px;box-shadow:0 0 10px rgba(255,210,74,.55)}
+.notes-panel{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(12,8,42,.97);border-top:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);padding:18px 32px 84px;transform:translateY(112%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -24px 60px -20px rgba(0,0,0,.7)}
+.notes-panel.open{transform:none}
+.notes-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.notes-head strong{font-size:14px;letter-spacing:.02em;color:var(--gold);font-weight:800}
+.notes-close{border:none;background:rgba(255,255,255,.09);color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:16px}
+.notes-body{font-size:clamp(16px,1.4vw,19px);color:#EDEAFF;line-height:1.55;max-width:1050px;white-space:pre-line}
+
+/* ---------- slides ---------- */
+#deck{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;padding:86px 54px 76px;display:none;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.slide.active{display:flex;animation:slideIn .5s cubic-bezier(.2,.8,.2,1)}
+.wrap{width:100%;max-width:1180px;margin:auto}
+@keyframes slideIn{from{opacity:0;transform:translateY(18px) scale(.995)}to{opacity:1;transform:none}}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:clamp(12.5px,1.08vw,15.5px);font-weight:800;letter-spacing:.015em;color:var(--sc,var(--gold));background:color-mix(in srgb,var(--sc,var(--gold)) 13%,transparent);border:1px solid color-mix(in srgb,var(--sc,var(--gold)) 32%,transparent);padding:6px 13px;border-radius:999px;margin-bottom:12px}
+h2.title{font-size:clamp(30px,3.35vw,50px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;color:#fff}
+h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4DE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.45vw,21px);color:var(--muted);max-width:960px;line-height:1.45;margin:0 0 22px}
+.lead strong{color:#fff;font-weight:800}
+.small{font-size:clamp(13px,1.1vw,15.5px);color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 24px;backdrop-filter:blur(12px);box-shadow:0 24px 54px -32px rgba(0,0,0,.75)}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:15px;padding:14px 24px;font-family:inherit;font-size:clamp(16px,1.35vw,18px);font-weight:800;color:#fff;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 16px 34px -16px rgba(192,38,211,.85);cursor:pointer;transition:.18s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#FFD24A,#FB923C);color:#2A1700;box-shadow:0 16px 30px -16px rgba(251,146,60,.8)}
+.btn.small{padding:10px 18px;font-size:15px;border-radius:12px}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--line);font-size:clamp(13px,1.15vw,16px);font-weight:700}
+
+/* ---------- cover ---------- */
+.cover .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center}
+.cover .kicker{margin-bottom:18px}
+.cover h1{font-size:clamp(46px,6.3vw,94px);line-height:1.02;font-weight:900;letter-spacing:-.035em;margin:0 0 16px;color:#fff}
+.cover h1 .l2{display:block;background:linear-gradient(95deg,#FFD24A 0%,#EC4899 52%,#22C4DE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(236,72,153,.28))}
+.cover .sub{font-size:clamp(18px,1.85vw,27px);color:#DAD5FA;line-height:1.35;margin:0 0 22px;font-weight:500;max-width:560px}
+.cover .meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+.cover .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.cover .hint{font-size:13.5px;color:rgba(189,183,227,.78)}
+.hero-hand{position:relative;display:flex;align-items:center;justify-content:center;min-height:min(64vh,540px)}
+.hero-ring{position:absolute;inset:6% 6%;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(124,58,237,.38),rgba(34,196,222,.12) 46%,transparent 70%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 70px rgba(124,58,237,.25)}
+.hero-ring.r2{inset:14% 14%;border-style:dashed;border-color:rgba(255,210,74,.25);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-hand svg{position:relative;z-index:2;height:min(60vh,520px);width:auto;max-width:100%;filter:drop-shadow(0 22px 45px rgba(0,0,0,.45))}
+.orbit-badge{position:absolute;z-index:3;padding:9px 15px;border-radius:999px;background:rgba(14,10,51,.78);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);font-weight:800;font-size:clamp(13px,1.2vw,17px);white-space:nowrap;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
+.orbit-badge.b1{top:8%;right:2%;color:#A7F3D0;border-color:rgba(52,211,153,.45);animation:bob 5s ease-in-out infinite}
+.orbit-badge.b2{bottom:11%;left:0%;color:#BAE6FD;border-color:rgba(34,196,222,.45);animation:bob 6s ease-in-out infinite reverse}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- map ---------- */
+.stage-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:6px}
+.stage-card{--c:#FFD24A;position:relative;text-align:right;font-family:inherit;color:inherit;border-radius:22px;padding:22px 18px 20px;background:linear-gradient(180deg,rgba(255,255,255,.095),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);cursor:pointer;overflow:hidden;transition:.22s;display:flex;flex-direction:column;gap:8px;min-height:225px}
+.stage-card::before{content:'';position:absolute;top:0;right:0;left:0;height:5px;background:var(--c)}
+.stage-card::after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;left:-50px;bottom:-70px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 35%,transparent),transparent 68%);opacity:.7}
+.stage-card:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 24px 44px -24px color-mix(in srgb,var(--c) 55%,transparent)}
+.sc-top{display:flex;align-items:center;justify-content:space-between}
+.sc-num{font-size:15px;font-weight:900;color:var(--c);letter-spacing:.06em}
+.sc-time{font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+.sc-ico{font-size:34px;line-height:1;margin-top:4px}
+.sc-title{font-size:clamp(17px,1.5vw,21px);font-weight:800;line-height:1.22;color:#fff}
+.sc-desc{font-size:clamp(12.5px,1.05vw,14.5px);color:var(--muted);line-height:1.35}
+.journey{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
+.jchip{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:clamp(13px,1.1vw,15.5px);font-weight:700;color:#E7E3FF}
+.jarrow{color:rgba(255,255,255,.35);font-weight:800}
+
+/* ---------- video ---------- */
+.video-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.video-header .lead{margin-bottom:4px}
+.video-shell{width:min(940px,100%);margin:0 auto;padding:7px;border-radius:26px;background:linear-gradient(135deg,rgba(255,210,74,.6),rgba(236,72,153,.6) 52%,rgba(34,196,222,.6));box-shadow:0 34px 80px -34px rgba(124,58,247,.9)}
+.video-shell video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#05031A;outline:none}
+.video-cap{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;color:var(--muted);font-size:14px;font-weight:600}
+
+/* ---------- flip cards ---------- */
+.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.flip{perspective:1400px;height:clamp(250px,31vh,310px);cursor:pointer;border:none;background:none;padding:0;font-family:inherit;color:inherit;text-align:right;display:block;width:100%}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.2,.8,.2,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:22px 22px 20px;display:flex;flex-direction:column;background:linear-gradient(175deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.16);box-shadow:0 26px 50px -32px rgba(0,0,0,.8);overflow:hidden}
+.flip-face.back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(124,58,237,.42),rgba(34,196,222,.20));border-color:rgba(255,255,255,.3)}
+.qbadge{align-self:flex-start;font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:5px 11px;border-radius:999px;background:rgba(255,210,74,.16);color:var(--gold);border:1px solid rgba(255,210,74,.32);margin-bottom:14px}
+.flip-face .q{font-size:clamp(18px,1.65vw,23px);font-weight:800;line-height:1.3;color:#fff;margin:auto 0}
+.flip-face .tap{margin-top:14px;font-size:13px;font-weight:700;color:rgba(222,218,255,.7);display:flex;align-items:center;gap:6px}
+.flip-face .ans-label{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#A7F3D0;margin-bottom:8px}
+.flip-face .a{font-size:clamp(16px,1.4vw,20px);font-weight:600;line-height:1.42;color:#fff;margin:auto 0}
+.flip-face .a b{color:var(--gold);font-weight:800}
+.flip:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:26px}
+
+/* ---------- message loop ---------- */
+.message-wrap{text-align:center}
+.big-quote{font-size:clamp(30px,3.55vw,55px);font-weight:900;line-height:1.16;letter-spacing:-.02em;margin:4px 0 6px;color:#fff}
+.loop{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:26px auto 10px;max-width:1000px}
+.loop-step{--c:#FFD24A;display:inline-flex;align-items:center;gap:9px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);border-radius:18px;padding:14px 18px;font-family:inherit;font-weight:800;font-size:clamp(16px,1.55vw,22px);color:#fff;cursor:pointer;transition:.2s}
+.loop-step .ico{font-size:1.15em}
+.loop-step:hover{border-color:var(--c);transform:translateY(-2px)}
+.loop-step.on{background:color-mix(in srgb,var(--c) 18%,rgba(14,10,51,.6));border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 15%,transparent),0 18px 34px -18px color-mix(in srgb,var(--c) 55%,transparent);transform:translateY(-3px)}
+.loop-arrow{font-size:22px;color:rgba(255,255,255,.35);font-weight:800}
+.loop-back{font-size:20px;color:var(--gold);margin-inline-start:4px;opacity:.9}
+.loop-desc{min-height:62px;max-width:760px;margin:6px auto 20px;font-size:clamp(18px,1.7vw,24px);font-weight:600;color:#EDEAFF;line-height:1.4;transition:opacity .2s}
+.loop-desc.flash{opacity:0}
+.today-line{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font-size:clamp(17px,1.55vw,22px);font-weight:800;background:linear-gradient(135deg,rgba(124,58,237,.38),rgba(236,72,153,.28));border:1px solid rgba(255,255,255,.24);box-shadow:0 18px 40px -22px rgba(236,72,153,.6)}
+
+/* ---------- setup ---------- */
+.setup{display:grid;grid-template-columns:1.07fr .93fr;gap:26px;align-items:center}
+.checklist{display:flex;flex-direction:column;gap:11px}
+.check-item{display:flex;gap:13px;align-items:flex-start;width:100%;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:12px 15px;cursor:pointer;color:#fff;font-family:inherit;font-size:clamp(15px,1.32vw,18.5px);font-weight:600;line-height:1.4;transition:.2s;user-select:none}
+.check-item:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.26)}
+.check-item .box{width:28px;height:28px;border-radius:9px;border:2px solid rgba(255,255,255,.35);flex:0 0 auto;display:grid;place-items:center;font-size:17px;font-weight:900;color:transparent;transition:.2s;margin-top:1px}
+.check-item.done{background:rgba(52,211,153,.11);border-color:rgba(52,211,153,.45)}
+.check-item.done .box{background:var(--mint);border-color:var(--mint);color:#053224}
+.check-item.done .box::after{content:'✓'}
+.check-item .ttl{flex:1}
+.mini-link{display:inline-flex;align-items:center;gap:5px;color:#67E8F9;font-weight:800;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;white-space:nowrap}
+.mini-link:hover{color:#A5F3FC}
+.setup-progress{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;font-weight:700;color:var(--muted)}
+.setup-progress .bar{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.setup-progress .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--mint));transition:width .3s}
+.setup-progress b{color:#fff;font-variant-numeric:tabular-nums}
+.guide-card{background:#fff;border-radius:22px;padding:10px;box-shadow:0 30px 60px -28px rgba(0,0,0,.75);transform:rotate(.7deg);margin:0 auto;max-width:440px}
+.guide-card img{display:block;width:100%;height:auto;max-height:min(45vh,390px);object-fit:contain;border-radius:14px}
+.caption{text-align:center;color:var(--muted);font-size:13px;margin-top:7px}
+
+/* ---------- hand explorer ---------- */
+.handlab{display:grid;grid-template-columns:minmax(300px,.92fr) minmax(0,1.08fr);gap:20px;align-items:stretch}
+.hand-stage{display:flex;align-items:center;justify-content:center;padding:6px 10px;min-height:360px;position:relative;overflow:hidden}
+.hand-stage::before{content:'';position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(34,196,222,.20),transparent 66%);pointer-events:none}
+.hands-svg{position:relative;height:min(46vh,400px);width:auto;max-width:100%;overflow:visible;touch-action:manipulation}
+.hands-svg .palm{fill:rgba(124,58,237,.22);stroke:rgba(203,190,255,.35);stroke-width:2}
+.hands-svg .finger{fill:none;stroke:#352A7E;stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
+.hands-svg .finger-hi{fill:none;stroke:rgba(160,144,255,.28);stroke-width:9;stroke-linecap:round}
+.hands-svg .bone{fill:none;stroke-width:2.6;stroke-linecap:round;opacity:.6;transition:.2s}
+.hands-svg .bone.dim{opacity:.12}
+.hands-svg .pt{cursor:pointer;outline:none;transition:opacity .2s}
+.hands-svg .pt .halo{opacity:.16;transition:.2s}
+.hands-svg .pt .core{stroke:rgba(255,255,255,.9);stroke-width:1.6;transition:.2s}
+.hands-svg .pt text{font-family:var(--font);font-weight:900;font-size:12px;fill:#0B0726;pointer-events:none;user-select:none}
+.hands-svg .pt:hover .halo,.hands-svg .pt:focus .halo{opacity:.5}
+.hands-svg .pt.sel .halo{opacity:.6;animation:haloPulse 1.6s ease-in-out infinite}
+.hands-svg .pt.sel .core{stroke:#fff;stroke-width:2.6}
+.hands-svg .pt.dim{opacity:.36}
+.hands-svg .pt.found .core{stroke:#fff;stroke-width:3}
+.hands-svg .pt.found .halo{opacity:.75;fill:#34D399}
+.hands-svg .pt.wrong .core{stroke:#FCA5A5;stroke-width:3}
+.hands-svg .pt.wrong{animation:shake .4s}
+@keyframes haloPulse{0%,100%{r:20}50%{r:26}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.hands-svg.quiz .pt text{display:none}
+.hand-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mode-switch{display:inline-flex;padding:4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);align-self:flex-start}
+.mode-switch button{border:none;background:none;font-family:inherit;font-weight:800;font-size:clamp(13.5px,1.15vw,16px);color:var(--muted);padding:8px 16px;border-radius:10px;cursor:pointer;transition:.18s}
+.mode-switch button.on{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;box-shadow:0 8px 18px -10px rgba(236,72,153,.8)}
+.hand-info{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:270px;padding:20px 24px}
+.point-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.point-num{--c:#22D3EE;width:62px;height:62px;border-radius:18px;flex:0 0 auto;display:grid;place-items:center;font-size:30px;font-weight:900;color:#0B0726;background:var(--c);box-shadow:0 12px 26px -12px var(--c);transition:.2s}
+.point-name{font-size:clamp(22px,2.1vw,31px);font-weight:900;line-height:1.15;color:#fff}
+.point-group{font-size:14.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.coords{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.coord{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center}
+.coord span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.05em}
+.coord b{display:block;font-size:clamp(20px,1.9vw,27px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;direction:ltr}
+.block-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;color:var(--muted);font-weight:600}
+.block-line[hidden]{display:none}
+.demo-note{font-size:13px;color:rgba(189,183,227,.78);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:7px 16px;justify-content:center;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.quiz-panel{display:none}
+.quiz-panel.on{display:block}
+.explore-panel.off{display:none}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.quiz-count{font-size:13.5px;font-weight:800;color:var(--gold);background:rgba(255,210,74,.12);border:1px solid rgba(255,210,74,.3);padding:5px 11px;border-radius:999px}
+.quiz-prompt{font-size:clamp(22px,2.05vw,30px);font-weight:900;line-height:1.22;margin:0 0 10px;color:#fff}
+.quiz-prompt .hl{color:var(--cyan)}
+.quiz-feedback{font-size:clamp(15px,1.32vw,18px);font-weight:600;color:var(--muted);line-height:1.4;margin:0;min-height:46px}
+.quiz-feedback.good{color:#86EFAC}
+.quiz-feedback.bad{color:#FCA5A5}
+.quiz-again{margin-top:12px}
+
+/* ---------- numbers slide ---------- */
+.numbers-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.equation{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-bottom:14px}
+.eq-term{border-radius:20px;padding:14px 8px;text-align:center;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.eq-term b{display:block;font-size:clamp(38px,4.4vw,66px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.eq-term span{display:block;font-size:clamp(12.5px,1.05vw,15px);font-weight:700;color:var(--muted);margin-top:5px}
+.eq-term.t1 b{color:var(--cyan)} .eq-term.t2 b{color:var(--gold)} .eq-term.t3 b{color:#F9A8D4}
+.eq-op{display:grid;place-items:center;font-size:clamp(26px,2.8vw,40px);font-weight:900;color:rgba(255,255,255,.5)}
+.axis-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.axis{border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:16px;padding:11px 10px;text-align:center}
+.axis b{display:block;font-size:25px;font-weight:900;line-height:1;margin-bottom:4px;color:var(--cyan)}
+.axis span{font-size:clamp(12.5px,1.08vw,15px);font-weight:600;color:#E7E3FF;line-height:1.3;display:block}
+.numbers-visual{text-align:center}
+.numbers-visual .guide-card{transform:rotate(-.6deg);max-width:400px}
+.privacy{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:10px 18px;border-radius:16px;background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.3);font-size:clamp(14px,1.22vw,17px);font-weight:600;color:#D1FAE5;text-align:center}
+.privacy b{font-weight:800;color:#fff}
+
+/* ---------- gesture scan ---------- */
+.gesture-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flip.gesture{height:clamp(270px,34vh,340px)}
+.gesture .flip-face{align-items:center;text-align:center;justify-content:center;padding:20px 16px}
+.gesture .emoji{font-size:clamp(58px,6vw,86px);line-height:1;margin-bottom:12px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.gesture .gname{font-size:clamp(20px,1.75vw,25px);font-weight:900;color:#fff;margin-bottom:6px}
+.gesture .ghint{font-size:13px;font-weight:700;color:rgba(222,218,255,.68)}
+.gesture .ans-label{color:#A7F3D0}
+.gesture .a{font-size:clamp(16px,1.32vw,19px)}
+.gesture .a .big{display:block;font-size:1.05em;font-weight:800;color:var(--gold);margin-bottom:6px}
+
+/* ---------- stage 3 overview ---------- */
+.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mission{--c:#4C97FF;position:relative;text-align:right;font-family:inherit;color:inherit;border-radius:24px;padding:22px 22px 20px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(175deg,rgba(255,255,255,.10),rgba(255,255,255,.035));cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:255px;overflow:hidden;transition:.22s}
+.mission::before{content:'';position:absolute;right:0;left:0;top:0;height:5px;background:var(--c)}
+.mission::after{content:'';position:absolute;width:170px;height:170px;left:-55px;bottom:-80px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 42%,transparent),transparent 68%);opacity:.75}
+.mission:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 24px 46px -24px color-mix(in srgb,var(--c) 60%,transparent)}
+.m-top{display:flex;align-items:center;justify-content:space-between}
+.m-tag{font-size:12.5px;font-weight:900;letter-spacing:.04em;color:var(--c)}
+.m-time{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.m-ico{font-size:36px;line-height:1;margin-top:3px}
+.m-title{font-size:clamp(21px,1.9vw,28px);font-weight:900;line-height:1.15;color:#fff}
+.m-desc{font-size:clamp(14px,1.18vw,16.5px);color:var(--muted);line-height:1.4;flex:1}
+.m-go{font-size:13.5px;font-weight:800;color:var(--c);display:flex;align-items:center;gap:5px}
+
+/* ---------- scratch blocks ---------- */
+.scratch{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.scratch.right{direction:rtl}
+.sb{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%;padding:7px 13px;border-radius:9px;font-family:var(--font);font-weight:700;font-size:clamp(13.5px,1.12vw,17.5px);line-height:1.22;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.26);white-space:normal;text-align:right}
+.sb.ev{background:var(--ev);color:#2B1D00}
+.sb.ct{background:var(--ct)}
+.sb.mo{background:var(--mo)}
+.sb.lo{background:var(--lo)}
+.sb.pen{background:var(--pen)}
+.sb.so{background:var(--so)}
+.sb.va{background:var(--va)}
+.sb.bo{background:var(--op)}
+.sb.hp{background:linear-gradient(135deg,var(--hp1),var(--hp2))}
+.sb .blk-ico{font-size:.95em}
+.sb .num{font-weight:800}
+.rep{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-weight:700;font-size:.9em;line-height:1.25;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 2px 0 rgba(0,0,0,.18);direction:ltr;unicode-bidi:isolate}
+.rep.hp{background:linear-gradient(135deg,#0F8F72,#22C99B)}
+.rep.hp::before{content:'✋';font-size:.86em;margin-inline-end:4px;filter:brightness(1.25)}
+.rep.va{background:#E87210;direction:rtl}
+.rep.op{background:var(--op)}
+.rep.se{background:var(--se)}
+.rep.bo{background:var(--op);direction:rtl}
+.rep.mo{background:var(--mo)}
+.swatch{display:inline-block;width:16px;height:16px;border-radius:50%;background:conic-gradient(#ef4444,#f59e0b,#fde047,#22c55e,#22d3ee,#6366f1,#ec4899,#ef4444);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.cblock{display:flex;flex-direction:column;align-items:flex-start;width:100%}
+.cb-head{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;font-weight:700;font-size:clamp(13.5px,1.12vw,17.5px);line-height:1.22;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.26);background:var(--ct);position:relative;z-index:1}
+.cb-body{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:-3px;margin-inline-start:12px;padding:7px 0 7px 12px;border-inline-start:11px solid var(--ct);border-bottom:11px solid var(--ct);border-end-start-radius:12px;position:relative}
+.cb-body>.sb,.cb-body>.cblock{margin-top:0}
+.cb-body .sb.va{background:var(--va)}
+.code-card{background:rgba(8,5,30,.55);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:18px 20px;backdrop-filter:blur(10px);box-shadow:0 26px 50px -30px rgba(0,0,0,.8);min-width:0}
+.code-title{display:flex;align-items:center;gap:9px;font-size:clamp(15px,1.3vw,19px);font-weight:900;color:#fff;margin-bottom:10px}
+.code-title .ctag{font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.11);color:var(--muted)}
+.code-note{font-size:clamp(13px,1.08vw,15px);color:var(--muted);line-height:1.4;margin-top:10px}
+
+/* ---------- task 1 puzzle ---------- */
+.task-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.task-head .lead{margin-bottom:14px}
+.puzzle{display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:start}
+.pz-panel{min-height:330px;display:flex;flex-direction:column;padding:16px 18px}
+.pz-label{font-size:13px;font-weight:800;letter-spacing:.03em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.pz-build{flex:1;display:flex;align-items:center;justify-content:flex-start;border:1.5px dashed rgba(255,255,255,.18);border-radius:16px;padding:14px;min-height:250px;background:rgba(8,5,30,.25);transition:.25s}
+.pz-build.has{border-style:solid;border-color:rgba(255,255,255,.12);align-items:flex-start}
+.pz-empty{color:rgba(189,183,227,.6);font-weight:600;font-size:15px;text-align:center;width:100%}
+.pz-bank{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.pz-block{cursor:pointer;border:none;font-family:inherit;text-align:right;transition:transform .15s,filter .15s;user-select:none}
+.pz-block:hover{transform:translateY(-2px) scale(1.015);filter:brightness(1.07)}
+.pz-block:active{transform:scale(.985)}
+.pz-block.shake{animation:shake .42s}
+.pz-block.used{display:none}
+.pz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.pz-hint{font-size:clamp(14.5px,1.25vw,17.5px);font-weight:700;color:#EDEAFF;line-height:1.4;flex:1;min-width:220px}
+.pz-hint.good{color:#86EFAC}
+.pz-reset{border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:11px;cursor:pointer;white-space:nowrap}
+.pz-reset:hover{background:rgba(255,255,255,.14)}
+.pz-done{display:none;width:100%;margin-top:10px;padding:10px 14px;border-radius:13px;background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.4);font-size:14.5px;font-weight:700;color:#D1FAE5}
+.pz-done.on{display:block}
+.pz-done .btn{margin-top:8px}
+
+/* ---------- task 2 / task 3 ---------- */
+.two-col{display:grid;grid-template-columns:1.06fr .94fr;gap:20px;align-items:start}
+.steps-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.step-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.075);border:1px solid var(--line);font-size:clamp(12.5px,1.05vw,15px);font-weight:700;color:#E7E3FF}
+.step-pill b{color:var(--gold);font-weight:900}
+.reveal-card{margin-top:12px;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:14px 18px;background:rgba(255,255,255,.055);transition:.25s}
+.reveal-card.open{background:rgba(34,196,222,.10);border-color:rgba(34,196,222,.45)}
+.reveal-q{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:none;background:none;color:#fff;font-family:inherit;font-size:clamp(16px,1.4vw,20px);font-weight:800;cursor:pointer;text-align:right;padding:0;line-height:1.35}
+.reveal-q .chev{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:15px;transition:.25s}
+.reveal-card.open .reveal-q .chev{transform:rotate(180deg);background:var(--cyan);color:#06222C}
+.reveal-a{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s,margin .3s;font-size:clamp(14.5px,1.26vw,17.5px);line-height:1.45;color:#DAD5FA;font-weight:500}
+.reveal-card.open .reveal-a{max-height:260px;opacity:1;margin-top:10px}
+.reveal-a b{color:var(--gold);font-weight:800}
+
+/* ---------- demo ---------- */
+.demo-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;align-items:center}
+.demo-points{display:flex;flex-direction:column;gap:10px}
+.demo-point{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:15px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:clamp(15px,1.28vw,18px);font-weight:600;line-height:1.35}
+.demo-point .di{font-size:22px;line-height:1.1;flex:0 0 auto}
+.demo-arena{position:relative;height:clamp(260px,39vh,350px);border-radius:24px;overflow:hidden;touch-action:none;border:1px solid rgba(255,255,255,.2);background:radial-gradient(circle at 20% 15%,rgba(124,58,237,.45),transparent 50%),radial-gradient(circle at 85% 80%,rgba(34,196,222,.3),transparent 50%),linear-gradient(160deg,#0B0830,#1B1156);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);cursor:crosshair;user-select:none}
+.demo-arena::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:70px 70px,110px 110px;background-position:10px 20px,40px 60px;opacity:.5}
+.demo-hud{position:absolute;top:12px;right:14px;left:14px;display:flex;justify-content:space-between;font-size:14.5px;font-weight:800;z-index:5;pointer-events:none}
+.demo-hud span{background:rgba(8,5,30,.6);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.demo-hud b{color:var(--gold);font-variant-numeric:tabular-nums}
+.demo-star{position:absolute;z-index:2;font-size:46px;line-height:1;color:var(--gold);text-shadow:0 0 18px rgba(255,210,74,.95),0 0 40px rgba(255,210,74,.55);transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease;pointer-events:none;will-change:left,top}
+.demo-finger{position:absolute;z-index:3;width:36px;height:36px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#A5F3FC,#22D3EE 55%,rgba(34,196,222,.1) 72%,transparent 74%);box-shadow:0 0 22px rgba(34,196,222,.9),0 0 44px rgba(34,196,222,.5);pointer-events:none;opacity:0;transition:opacity .2s;will-change:left,top}
+.demo-finger.on{opacity:1}
+.demo-overlay{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:22px;background:rgba(8,5,30,.58);backdrop-filter:blur(4px);transition:.25s}
+.demo-overlay.hide{opacity:0;pointer-events:none}
+.demo-overlay h3{font-size:clamp(20px,1.9vw,28px);font-weight:900;margin:0;color:#fff}
+.demo-overlay p{font-size:14.5px;color:var(--muted);margin:0;font-weight:600;max-width:360px}
+.demo-pop{position:absolute;z-index:4;font-weight:900;font-size:22px;color:#FFE58A;pointer-events:none;animation:popup .7s ease-out forwards}
+@keyframes popup{from{opacity:1;transform:translate(-50%,-50%) scale(.7)}to{opacity:0;transform:translate(-50%,-140%) scale(1.25)}}
+
+/* ---------- challenges ---------- */
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.challenge{border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:16px;padding:12px 14px;cursor:pointer;transition:.2s;font-family:inherit;color:inherit;text-align:right;display:block;width:100%}
+.challenge:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.25)}
+.challenge .ch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(15px,1.3vw,18px);font-weight:800;color:#fff}
+.challenge .stars{font-size:12px;color:var(--gold);letter-spacing:1px;white-space:nowrap}
+.challenge .ch-body{max-height:0;overflow:hidden;opacity:0;transition:.3s;font-size:clamp(13.5px,1.12vw,15.5px);color:var(--muted);line-height:1.4}
+.challenge.open{border-color:rgba(255,210,74,.5);background:rgba(255,210,74,.08)}
+.challenge.open .ch-body{max-height:120px;opacity:1;margin-top:6px}
+.challenge .ch-body b{color:#fff}
+
+/* ---------- stage 4 ---------- */
+.err-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.flip.err{height:clamp(280px,36vh,360px)}
+.flip.err .flip-face{padding:18px 16px}
+.err-scene{font-size:clamp(30px,3vw,42px);line-height:1;margin-bottom:10px}
+.err-title{font-size:clamp(18px,1.55vw,22px);font-weight:900;color:#fff;line-height:1.22;margin-bottom:6px}
+.err-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:auto}
+.flip.err .a{font-size:clamp(14.5px,1.18vw,17px);line-height:1.42}
+.flip.err .a .lbl{display:block;font-size:12px;font-weight:800;color:#A7F3D0;margin-bottom:2px}
+.flip.err .a + .a{margin-top:10px}
+.flip.err .a.block{margin-top:0}
+.rules-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.rule{border:1px solid var(--line);background:linear-gradient(175deg,rgba(255,255,255,.095),rgba(255,255,255,.03));border-radius:20px;padding:16px 15px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
+.rule .ri{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:29px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+.rule b{font-size:clamp(16px,1.35vw,19px);font-weight:800;line-height:1.3}
+.rule span{font-size:clamp(13px,1.08vw,15px);color:var(--muted);line-height:1.35}
+.rule.quote{padding:20px 22px;text-align:right;flex-direction:row;gap:14px;background:linear-gradient(135deg,rgba(124,58,237,.32),rgba(236,72,153,.22));border-color:rgba(255,255,255,.24);border-radius:22px}
+.rule.quote .ri{flex:0 0 auto;background:rgba(255,210,74,.18);border-color:rgba(255,210,74,.4)}
+.rule.quote p{margin:0;font-size:clamp(16px,1.45vw,21px);font-weight:600;line-height:1.42;color:#fff}
+.rule.quote b{color:var(--gold);font-weight:800}
+
+/* ---------- stage 5 ---------- */
+.share-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:20px;align-items:stretch}
+.share-card{display:flex;flex-direction:column;gap:10px;padding:22px 24px}
+.share-card h3{font-size:clamp(21px,1.9vw,28px);font-weight:900;margin:0 0 2px}
+.share-card p{margin:0;font-size:clamp(15px,1.3vw,19px);color:#E7E3FF;line-height:1.45}
+.share-num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--violet),var(--pink));font-size:16px;flex:0 0 auto}
+.share-row{display:flex;align-items:flex-start;gap:12px}
+.exit-mini{display:flex;flex-direction:column;gap:7px;font-size:clamp(15px,1.3vw,19px);font-weight:700;color:#fff}
+.exit-mini div{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.exit-mini i{font-style:normal;color:var(--gold);font-weight:900}
+
+/* ---------- exit ticket ---------- */
+.exit-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:stretch}
+.et-form{display:flex;flex-direction:column;gap:9px;padding:20px 22px}
+.et-field label{display:block;font-size:clamp(14px,1.2vw,17px);font-weight:800;margin-bottom:4px;color:#fff}
+.et-field textarea{width:100%;min-height:58px;resize:vertical;font-family:inherit;font-size:clamp(14.5px,1.2vw,17px);line-height:1.4;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:13px;padding:8px 12px;outline:none;transition:.2s}
+.et-field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,196,222,.14);background:rgba(255,255,255,.1)}
+.et-field textarea.err{border-color:#F87171;box-shadow:0 0 0 4px rgba(248,113,113,.15)}
+.et-name input{width:100%;font-family:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;outline:none}
+.et-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:4px}
+.et-msg{font-size:13.5px;font-weight:700;color:var(--muted);min-height:20px}
+.et-msg.good{color:#86EFAC}
+.et-msg.bad{color:#FCA5A5}
+.et-preview{border-radius:24px;padding:2px;background:linear-gradient(135deg,rgba(255,210,74,.85),rgba(236,72,153,.85),rgba(34,196,222,.85));display:flex}
+.et-card{flex:1;border-radius:22px;background:linear-gradient(165deg,#17104A,#0E0A33);padding:20px 24px;display:flex;flex-direction:column;min-height:330px}
+.et-card .et-kicker{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--gold);margin-bottom:4px}
+.et-card h3{font-size:clamp(23px,2.1vw,31px);font-weight:900;margin:0 0 2px;line-height:1.15}
+.et-card .et-sub{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:14px}
+.et-answers{display:flex;flex-direction:column;gap:10px;flex:1}
+.et-ans{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:9px 13px}
+.et-ans span{display:block;font-size:12px;font-weight:800;color:var(--cyan);margin-bottom:2px}
+.et-ans p{margin:0;font-size:clamp(14.5px,1.18vw,17px);line-height:1.4;color:#fff;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.et-placeholder{flex:1;display:grid;place-items:center;text-align:center;color:rgba(189,183,227,.65);font-weight:600;font-size:16px;border:1.5px dashed rgba(255,255,255,.16);border-radius:16px;padding:20px}
+.et-name-show{font-size:14px;font-weight:800;color:var(--gold);margin-bottom:8px}
+.et-date{font-size:12px;color:rgba(189,183,227,.65);margin-top:12px}
+
+/* ---------- closing ---------- */
+.closing{text-align:center}
+.closing h2.title{font-size:clamp(38px,4.6vw,72px);letter-spacing:-.03em;margin-bottom:12px}
+.closing .lead{margin:0 auto 22px;max-width:780px}
+.closing .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.closing .logos{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:10px}
+.closing .logos img{height:38px;width:auto;border-radius:8px;background:#fff;padding:3px 8px}
+.closing .credits{font-size:12.5px;color:rgba(189,183,227,.75);margin-top:12px;line-height:1.5}
+.closing .triple{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.tri{display:inline-flex;align-items:baseline;gap:7px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:800;font-size:clamp(16px,1.45vw,21px)}
+.tri b{font-size:1.25em;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- appendix table ---------- */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:clamp(13px,1.07vw,15.5px);line-height:1.35}
+.tbl th{text-align:right;font-weight:800;color:var(--gold);padding:9px 12px;background:rgba(255,255,255,.07);border-bottom:1px solid var(--line)}
+.tbl th:first-child{border-start-start-radius:12px}
+.tbl th:last-child{border-start-end-radius:12px}
+.tbl td{padding:7px 12px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.08);color:#E7E3FF}
+.tbl td:first-child{font-weight:800;color:#fff;width:23%}
+.tbl td:nth-child(2){width:27%;color:var(--muted)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:last-child{color:#D1FAE5}
+.short-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.short-steps{display:flex;flex-direction:column;gap:8px}
+.short-step{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 15px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:clamp(15px,1.28vw,18px);font-weight:700}
+.short-step b{color:var(--gold);font-weight:900;white-space:nowrap}
+.tips-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.tips-list li{position:relative;padding:10px 14px 10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:clamp(14px,1.18vw,16.5px);color:#E7E3FF;line-height:1.45}
+.tips-list li b{color:#fff}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,3,20,.82);backdrop-filter:blur(10px)}
+.overlay.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.map-card{width:min(1050px,96vw);max-height:88vh;overflow:auto;border-radius:26px;background:linear-gradient(170deg,#181050,#0C0832);border:1px solid rgba(255,255,255,.18);padding:24px 28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.map-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.map-head h3{font-size:clamp(22px,2.2vw,30px);font-weight:900;margin:0}
+.map-close{border:none;background:rgba(255,255,255,.09);color:#fff;width:36px;height:36px;border-radius:11px;font-size:19px;cursor:pointer}
+.map-stage{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--gold);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.map-stage::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}
+.map-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.map-item{display:flex;align-items:center;gap:10px;text-align:right;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:13px;padding:9px 11px;color:#EDEAFF;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:.16s;line-height:1.3}
+.map-item:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.map-item.cur{border-color:var(--gold);background:rgba(255,210,74,.12)}
+.mi-num{flex:0 0 auto;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.1);color:var(--gold)}
+.no-scroll{overflow:hidden}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .slide{padding:82px 30px 72px}
+  .brand small{display:none}
+  .kbd-hint{display:none}
+  .stage-grid{grid-template-columns:repeat(3,1fr)}
+  .stage-card{min-height:190px}
+  .err-grid{grid-template-columns:repeat(2,1fr)}
+  .flip.err{height:280px}
+  .rules-grid{grid-template-columns:repeat(2,1fr)}
+  .rule.quote{grid-column:1/-1}
+  .gesture-grid{grid-template-columns:repeat(2,1fr)}
+  .flip.gesture{height:240px}
+  .mission-grid{grid-template-columns:1fr}
+  .mission{min-height:0}
+  .two-col,.puzzle,.setup,.handlab,.numbers-grid,.demo-wrap,.share-grid,.exit-grid,.short-grid,.code-grid{grid-template-columns:1fr}
+  .cover .wrap{grid-template-columns:1fr}
+  .hero-hand{display:none}
+}
+@media (max-width:720px){
+  .slide{padding:78px 18px 74px}
+  .topbar{padding:10px 12px 0;gap:6px}
+  .brand .word{display:none}
+  .stage-chip{font-size:11.5px;padding:6px 10px;max-width:36vw}
+  .pillbtn span{display:none}
+  .pillbtn{padding:0 10px}
+  .bottombar{padding:0 12px 8px}
+  .navbtn{padding:0 13px}
+  .navbtn span{display:none}
+  .qa-grid,.gesture-grid,.err-grid,.rules-grid{grid-template-columns:1fr}
+  .stage-grid{grid-template-columns:1fr 1fr}
+  .equation{grid-template-columns:1fr auto 1fr auto 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+/* ---------- additions after layout pass ---------- */
+[hidden]{display:none !important}
+.explain-list{display:flex;flex-direction:column;gap:9px}
+.explain{padding:13px 17px}
+.explain h4{margin:0 0 4px;font-size:clamp(15.5px,1.32vw,19px);font-weight:900;color:#fff;line-height:1.3}
+.explain p{margin:0;font-size:clamp(14px,1.18vw,16.5px);color:#DAD5FA;line-height:1.42}
+.explain .ans{color:var(--gold);font-weight:800}
+.cover-svg{pointer-events:none}
+.cover-svg .pt text{display:none}
+.cover-svg .pt .halo{opacity:.22;animation:haloPulse 3.4s ease-in-out infinite}
+.cover-svg .pt:nth-child(2n) .halo{animation-delay:.8s}
+.cover-svg .pt:nth-child(3n) .halo{animation-delay:1.5s}
+.flip.err .flip-face.back{justify-content:center}
+.flip.err .a{margin:0}
+.flip.err .a + .a{margin-top:10px}
+.gesture .a{margin:0}
+.rep.va{background:#FF9B3D}
+.slide-note{display:none}
+a.visually-table{display:none !important}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<header class="topbar">
+  <div class="brand"><span class="mark">✦</span><span class="word">CoDarom</span><small>שבוע קודרום</small></div>
+  <div class="stage-chip" id="stageChip"><span class="dot"></span><span id="stageChipText">שיעור אינטראקטיבי</span></div>
+  <div class="top-actions">
+    <div class="timer" id="timerChip" hidden>
+      <span class="ticon">⏱</span>
+      <button id="timerToggle" type="button" aria-label="הפעלה או עצירה של הטיימר" title="הפעלת הטיימר">10:00</button>
+      <button class="treset" id="timerReset" type="button" title="איפוס הטיימר" aria-label="איפוס הטיימר">↺</button>
+    </div>
+    <button class="pillbtn" id="notesBtn" type="button" title="הערות למורה (N)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9l-5 3.6z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>הערות</span>
+    </button>
+    <button class="pillbtn" id="mapBtn" type="button" title="מפת השיעור (M)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.2l6-2.2 6 2.2 6-2.2v14l-6 2.2-6-2.2-6 2.2z"/><path d="M9 4v14M15 6.2v14"/></svg><span>מפה</span>
+    </button>
+    <button class="pillbtn icon" id="fsBtn" type="button" title="מסך מלא (F)" aria-label="מסך מלא">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="deck">
+
+<!-- 1 · COVER -->
+<section class="slide cover active" data-stage="0" data-chip="שיעור אינטראקטיבי · קידוד AI בסקראץ׳" data-title="שער: היד שלי מפעילה את המכונה" style="--sc:#FFD24A">
+  <div class="wrap">
+    <div class="cover-text">
+      <span class="kicker">✦ שבוע קודרום · קידוד AI</span>
+      <h1>היד שלי<span class="l2">מפעילה את המכונה</span></h1>
+      <p class="sub">למידת מכונה בסקראץ׳ עם מודל זיהוי כף יד – שיעור אינטראקטיבי</p>
+      <div class="meta">
+        <span class="chip">🏫 כיתות ד׳–ו׳</span>
+        <span class="chip">⏱ 90 דקות</span>
+        <span class="chip">💻 מחשב עם מצלמה</span>
+        <span class="chip">🧩 5 שלבים</span>
+      </div>
+      <div class="cta">
+        <button class="btn" id="startBtn" type="button">מתחילים <span aria-hidden="true">←</span></button>
+        <button class="btn ghost" id="coverMapBtn" type="button">מפת השיעור</button>
+      </div>
+      <div class="hint">מקלדת: <bdi>←</bdi> הבא · <bdi>→</bdi> הקודם · M מפת השיעור · F מסך מלא</div>
+    </div>
+    <div class="hero-hand" aria-hidden="true">
+      <div class="hero-ring"></div>
+      <div class="hero-ring r2"></div>
+      <svg id="coverHand" class="hands-svg cover-svg" viewBox="0 0 400 470"></svg>
+      <div class="orbit-badge b1">21 נקודות על היד</div>
+      <div class="orbit-badge b2">63 מספרים בכל פריים</div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>פתחו את המצגת במסך מלא (F או כפתור המסך המלא). שאלו שאלת פתיחה קצרה: "איזו יד שלכם יודעת לזוז מהר?" – ואז עברו למפה.</div>
+</section>
+
+<!-- 2 · MAP -->
+<section class="slide" data-stage="0" data-chip="מפת השיעור · חמישה שלבים" data-title="מפת השיעור – חמישה שלבים" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">מפת השיעור</span>
+    <h2 class="title">איך נראה היום שלנו?</h2>
+    <p class="lead">חמישה שלבים, 90 דקות – <strong>לוחצים על שלב כדי לקפוץ אליו</strong>.</p>
+    <div class="stage-grid">
+      <button class="stage-card" type="button" data-goto="2" style="--c:#FFD24A">
+        <div class="sc-top"><span class="sc-num">שלב 1</span><span class="sc-time">10 דק׳</span></div>
+        <div class="sc-ico">🎬</div>
+        <div class="sc-title">מהי למידת מכונה?</div>
+        <div class="sc-desc">סרטון פתיחה ושלוש שאלות במליאה.</div>
+      </button>
+      <button class="stage-card" type="button" data-goto="5" style="--c:#22C4DE">
+        <div class="sc-top"><span class="sc-num">שלב 2</span><span class="sc-time">10 דק׳</span></div>
+        <div class="sc-ico">🖐️</div>
+        <div class="sc-title">פוגשים את המודל</div>
+        <div class="sc-desc">21 נקודות, 63 מספרים – ורואים את זה על היד.</div>
+      </button>
+      <button class="stage-card" type="button" data-goto="9" style="--c:#34D399">
+        <div class="sc-top"><span class="sc-num">שלב 3</span><span class="sc-time">50 דק׳</span></div>
+        <div class="sc-ico">💻</div>
+        <div class="sc-title">שלוש משימות קידוד</div>
+        <div class="sc-desc">האצבע · ציור באוויר · לוכד הכוכבים.</div>
+      </button>
+      <button class="stage-card" type="button" data-goto="17" style="--c:#EC4899">
+        <div class="sc-top"><span class="sc-num">שלב 4</span><span class="sc-time">10 דק׳</span></div>
+        <div class="sc-ico">🧪</div>
+        <div class="sc-title">טעויות הן חלק מהלמידה</div>
+        <div class="sc-desc">מנסים להקשות על המודל ומנסחים כללי זהב.</div>
+      </button>
+      <button class="stage-card" type="button" data-goto="19" style="--c:#A78BFA">
+        <div class="sc-top"><span class="sc-num">שלב 5</span><span class="sc-time">10 דק׳</span></div>
+        <div class="sc-ico">🏆</div>
+        <div class="sc-title">משתפים וסוגרים</div>
+        <div class="sc-desc">מציגים משחקים וממלאים כרטיס יציאה.</div>
+      </button>
+    </div>
+    <div class="journey" aria-label="מסע הלמידה">
+      <span class="jchip">👀 צופים</span><span class="jarrow">←</span>
+      <span class="jchip">🔍 חוקרים</span><span class="jarrow">←</span>
+      <span class="jchip">💻 מתכנתים</span><span class="jarrow">←</span>
+      <span class="jchip">🧪 בודקים</span><span class="jarrow">←</span>
+      <span class="jchip">🗣️ משתפים</span>
+    </div>
+  </div>
+  <div class="slide-note" hidden>הציגו את חמשת השלבים במהירות. אפשר לחזור למפה בכל רגע עם M או כפתור "מפה". השתמשו בכרטיסים כדי לקפוץ לשלב.</div>
+</section>
+
+<!-- 3 · VIDEO -->
+<section class="slide video-slide" data-stage="1" data-chip="שלב 1 מתוך 5 · מהי למידת מכונה?" data-timer="s1" data-minutes="10" data-title="סרטון הפתיחה: מהי למידת מכונה?" style="--sc:#FFD24A">
+  <div class="wrap">
+    <div class="video-header">
+      <div>
+        <span class="kicker">שלב 1 מתוך 5 · 10 דקות</span>
+        <h2 class="title">מהי למידת מכונה?</h2>
+        <p class="lead">צופים יחד בסרטון הפתיחה – ואחר כך יוצאים לשלוש שאלות.</p>
+      </div>
+    </div>
+    <div class="video-shell">
+      <video id="lessonVideo" controls preload="metadata" playsinline poster="https://asherna1810.github.io/south-code-week/assets/handpose/popi-poster.jpg">
+        <source src="https://asherna1810.github.io/south-code-week/assets/handpose/popi.mp4" type="video/mp4">
+        הדפדפן שלכם לא תומך בהצגת וידאו.
+      </video>
+    </div>
+    <div class="video-cap"><span>🎬</span><span>„מהי למידת מכונה?” – מעבדת הרעיונות של פופי · 2:24</span></div>
+  </div>
+  <div class="slide-note" hidden>הפעילו את הסרטון (2:24). בסיומו עברו מיד לשלוש השאלות – ואל תשיבו במקום התלמידים. אם הסרטון לא נטען, בדקו חיבור לאינטרנט ורעננו את הדף.</div>
+</section>
+
+<!-- 4 · THREE QUESTIONS -->
+<section class="slide" data-stage="1" data-chip="שלב 1 מתוך 5 · שלוש שאלות" data-timer="s1" data-minutes="10" data-title="שלוש שאלות במליאה" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">שלב 1 · שואלים וחושבים</span>
+    <h2 class="title">שלוש שאלות במליאה</h2>
+    <p class="lead">דנים יחד, ורק אחרי ששמעו רעיונות – <strong>לוחצים על הכרטיס ומגלים</strong>.</p>
+    <div class="qa-grid">
+      <button class="flip" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <span class="qbadge">שאלה 1</span>
+            <div class="q">איך לימדו את המכונה לזהות כלב?</div>
+            <div class="tap">לחצו לגילוי התשובה ↺</div>
+          </div>
+          <div class="flip-face back">
+            <span class="ans-label">הרעיון</span>
+            <div class="a">הראו למכונה <b>הרבה דוגמאות</b> של כלבים – מכל הצבעים, הגדלים והזוויות.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <span class="qbadge">שאלה 2</span>
+            <div class="q">למה טעות היא חלק מהלמידה?</div>
+            <div class="tap">לחצו לגילוי התשובה ↺</div>
+          </div>
+          <div class="flip-face back">
+            <span class="ans-label">הרעיון</span>
+            <div class="a">כשהמכונה טעתה <b>תיקנו אותה</b> – והיא שיפרה את החיזויים שלה.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <span class="qbadge">שאלה 3</span>
+            <div class="q">מה המכונה בעצם „רואה” בתמונה?</div>
+            <div class="tap">לחצו לגילוי התשובה ↺</div>
+          </div>
+          <div class="flip-face back">
+            <span class="ans-label">הרעיון</span>
+            <div class="a">לא „כלב” ולא צבע – אלא <b>נקודות, קווים וצבעים</b> שהיא הופכת למספרים.</div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="slide-note" hidden>עודדו ניחושים לפני שחושפים. אחרי כל חשיפה שאלו: "מי יכול להסביר את זה במילים שלו?" – המטרה היא לחשוב יחד, לא לתת תשובה מושלמת.</div>
+</section>
+
+<!-- 5 · BIG MESSAGE -->
+<section class="slide" data-stage="1" data-chip="שלב 1 מתוך 5 · המסר המרכזי" data-timer="s1" data-minutes="10" data-title="המסר המרכזי: מכונה למדה מדוגמאות" style="--sc:#FFD24A">
+  <div class="wrap message-wrap">
+    <span class="kicker">המסר המרכזי</span>
+    <div class="big-quote">מכונה לא „יודעת” –<br><span class="grad">היא למדה מדוגמאות.</span></div>
+    <div class="loop" id="loopSteps">
+      <button class="loop-step on" type="button" data-key="examples" style="--c:#FFD24A"><span class="ico">📚</span> דוגמאות</button>
+      <span class="loop-arrow">←</span>
+      <button class="loop-step" type="button" data-key="model" style="--c:#22C4DE"><span class="ico">🧠</span> מודל</button>
+      <span class="loop-arrow">←</span>
+      <button class="loop-step" type="button" data-key="predict" style="--c:#A78BFA"><span class="ico">🔮</span> חיזוי</button>
+      <span class="loop-arrow">←</span>
+      <button class="loop-step" type="button" data-key="fix" style="--c:#34D399"><span class="ico">🛠️</span> תיקון טעויות</button>
+      <span class="loop-back" title="וחוזרים לדוגמאות">↺</span>
+    </div>
+    <div class="loop-desc" id="loopDesc" aria-live="polite">מראים למכונה הרבה דוגמאות – כלבים מכל הצבעים והגדלים, ידיים בתנוחות שונות.</div>
+    <div class="today-line">🧑‍🏫 היום אנחנו המורים של המכונה.</div>
+  </div>
+  <div class="slide-note" hidden>לחצו על כל שלב בתורו כדי להסביר את המחזור: דוגמאות ← מודל ← חיזוי ← תיקון טעות ← ושוב. שאלו: "מתי המכונה משתפרת?" – כשמתקנים אותה.</div>
+</section>
+<!-- 6 · SETUP -->
+<section class="slide" data-stage="2" data-chip="שלב 2 מתוך 5 · פוגשים את המודל" data-timer="s2" data-minutes="10" data-title="נכנסים לעבודה – כבר עם נקודות על היד" style="--sc:#22C4DE">
+  <div class="wrap">
+    <span class="kicker">שלב 2 מתוך 5 · 10 דקות</span>
+    <h2 class="title">נכנסים לעבודה</h2>
+    <p class="lead" style="margin-bottom:14px">מפעילים את התוסף ורואים את המודל „קורא” את כף היד שלנו. <strong>סמנו כל שלב שאתם מסיימים.</strong></p>
+    <div class="setup">
+      <div>
+        <div class="checklist" id="setupList">
+          <div class="check-item" role="button" tabindex="0">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ttl">פותחים את Chrome ונכנסים אל <a class="mini-link" href="https://champierre.github.io/handpose2scratch/" target="_blank" rel="noopener">Handpose2Scratch ↗</a> – לא סקראץ׳ הרגיל.</span>
+          </div>
+          <div class="check-item" role="button" tabindex="0">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ttl">בפינה השמאלית התחתונה לוחצים על כפתור התוספים (Add extension) ובוחרים <span dir="ltr">Handpose2Scratch</span>.</span>
+          </div>
+          <div class="check-item" role="button" tabindex="0">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ttl">מאשרים את בקשת המצלמה. בטעינה הראשונה ממתינים כמה שניות – המודל יורד למחשב.</span>
+          </div>
+          <div class="check-item" role="button" tabindex="0">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ttl">גוררים לאזור הקוד את הבלוק <span class="rep" style="background:#4C97FF">turn video [on]</span> ולוחצים עליו – הופיעו נקודות על היד!</span>
+          </div>
+        </div>
+        <div class="setup-progress"><span>התקדמנו</span><span class="bar"><i id="setupBar"></i></span><b id="setupCount">0 / 4</b></div>
+      </div>
+      <div>
+        <div class="guide-card"><img src="https://asherna1810.github.io/south-code-week/assets/handpose/handpose-guide.jpg" alt="מדריך התוסף: תצוגת היד עם נקודות, ובלוק x of index finger (9) בתוך הבלוק קפוץ אל"></div>
+        <div class="caption">מתוך המדריך של Handpose2Scratch: סורקים את היד, ואז הבלוקים מחזירים את הנקודות לסקראץ׳.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>ודאו שכל התלמידים ב-Chrome ובדף Handpose2Scratch – לא בסקראץ׳ הרגיל. אשרו מצלמות והזכירו שלוקח כמה שניות בטעינה הראשונה. קישור מהיר: champierre.github.io/handpose2scratch</div>
+</section>
+
+<!-- 7 · HAND EXPLORER -->
+<section class="slide" data-stage="2" data-chip="שלב 2 מתוך 5 · 21 נקודות על היד" data-timer="s2" data-minutes="10" data-title="21 נקודות על היד – חוקרים במצגת" style="--sc:#22C4DE">
+  <div class="wrap">
+    <span class="kicker">שלב 2 · פוגשים את המודל</span>
+    <h2 class="title">21 נקודות על היד</h2>
+    <p class="lead" style="margin-bottom:12px">המודל „מצייר שלד” על היד בכל פריים. <strong>רחפו או הקישו על נקודה</strong> – או נסו את אתגר „מצאו אותי”.</p>
+    <div class="handlab">
+      <div class="hand-stage card" style="padding:4px 8px">
+        <svg id="handSvg" class="hands-svg" viewBox="0 0 400 470" role="img" aria-label="מודל כף יד עם 21 נקודות ציון"></svg>
+      </div>
+      <div class="hand-side">
+        <div class="mode-switch" role="tablist" aria-label="מצב פעילות">
+          <button type="button" class="on" data-mode="explore">🔎 חוקרים</button>
+          <button type="button" data-mode="quiz">🎯 מצאו אותי · אתגר</button>
+        </div>
+        <div class="card hand-info">
+          <div class="explore-panel" id="explorePanel">
+            <div class="point-head">
+              <div class="point-num" id="ptNum">9</div>
+              <div>
+                <div class="point-name" id="ptName">קצה האצבע המורה</div>
+                <div class="point-group" id="ptGroup">אצבע מורה · נקודות 6–9</div>
+              </div>
+            </div>
+            <div class="coords">
+              <div class="coord"><span dir="ltr">x</span><b id="ptX">-69</b></div>
+              <div class="coord"><span dir="ltr">y</span><b id="ptY">97</b></div>
+              <div class="coord"><span dir="ltr">z</span><b id="ptZ">-8</b></div>
+            </div>
+            <div class="block-line" id="ptBlocks">בסקראץ׳: <span class="rep hp">x of index finger (9)</span><span class="rep hp">y of index finger (9)</span></div>
+            <p class="demo-note">המספרים הם הדגמה – בכל פריים המודל מודד את כל 21 הנקודות מחדש.</p>
+          </div>
+          <div class="quiz-panel" id="quizPanel">
+            <div class="quiz-top"><span class="quiz-count" id="quizCount">נמצאו 0 מתוך 6</span></div>
+            <div class="quiz-prompt" id="quizPrompt">מצאו את נקודה <span class="hl">9</span> – קצה האצבע המורה</div>
+            <p class="quiz-feedback" id="quizFeedback">הקישו על הנקודה המתאימה על היד שמולך.</p>
+            <button class="btn small gold quiz-again" id="quizAgain" type="button" hidden>סיבוב נוסף 🔁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="legend" aria-label="קבוצות הנקודות">
+      <span><i style="background:#FFD24A"></i> פרק כף היד · 1</span>
+      <span><i style="background:#FF8FB1"></i> אגודל · 2–5</span>
+      <span><i style="background:#22D3EE"></i> אצבע מורה · 6–9</span>
+      <span><i style="background:#A78BFA"></i> אצבע אמצעית · 10–13</span>
+      <span><i style="background:#34D399"></i> קמיצה · 14–17</span>
+      <span><i style="background:#FB923C"></i> זרת · 18–21</span>
+    </div>
+  </div>
+  <div class="slide-note" hidden>התחילו בנקודה 9 – קצה האצבע המורה – כי היא הכוכבת של משימה 1. לחצו על נקודות נוספות והראו שלכל נקודה יש שם ומספר. במצב "מצאו אותי" התלמידים קוראים את שם הנקודה ובוחרים אותה על היד.</div>
+</section>
+
+<!-- 8 · NUMBERS -->
+<section class="slide" data-stage="2" data-chip="שלב 2 מתוך 5 · מה המודל מחזיר" data-timer="s2" data-minutes="10" data-title="מ־21 נקודות ל־63 מספרים" style="--sc:#22C4DE">
+  <div class="wrap">
+    <span class="kicker">שלב 2 · מה המודל מחזיר</span>
+    <h2 class="title">מ־21 נקודות ל־63 מספרים</h2>
+    <p class="lead" style="margin-bottom:14px">בכל פריים המודל מודד מחדש כל נקודה, ומוסר עליה <strong>שלושה מספרים</strong>.</p>
+    <div class="numbers-grid">
+      <div>
+        <div class="equation">
+          <div class="eq-term t1"><b>21</b><span>נקודות על היד</span></div>
+          <div class="eq-op">×</div>
+          <div class="eq-term t2"><b>3</b><span>מספרים לכל נקודה</span></div>
+          <div class="eq-op">=</div>
+          <div class="eq-term t3"><b>63</b><span>מספרים בכל פריים</span></div>
+        </div>
+        <div class="axis-row">
+          <div class="axis"><b dir="ltr">x</b><span>ימין – שמאל</span></div>
+          <div class="axis"><b dir="ltr">y</b><span>למעלה – למטה</span></div>
+          <div class="axis"><b dir="ltr">z</b><span>קרוב – רחוק מהמצלמה</span></div>
+        </div>
+      </div>
+      <div class="numbers-visual">
+        <div class="guide-card"><img src="https://asherna1810.github.io/south-code-week/assets/handpose/handpose-guide.jpg" alt="מדריך התוסף: תצוגת היד עם נקודות, והבלוקים x of index finger (9) ו־y of index finger (9) בתוך קפוץ אל"></div>
+        <div class="caption">הבלוקים הירוקים־כחולים של Handpose2Scratch בתוך סקראץ׳</div>
+      </div>
+    </div>
+    <div class="privacy">🔒 <span><b>הכל קורה במחשב:</b> המודל פועל בתוך הדפדפן, והתמונה מהמצלמה משמשת רק לחישוב הנקודות.</span></div>
+  </div>
+  <div class="slide-note" hidden>הדגישו את החשבון: 21 נקודות × 3 מספרים (x, y, z) = 63 מספרים בכל פריים. אלה בדיוק המספרים שהסקריפט שלנו בסקראץ׳ יקרא. הראו בבלוקים שכל נקודה מחזירה x או y.</div>
+</section>
+
+<!-- 9 · GESTURES -->
+<section class="slide" data-stage="2" data-chip="שלב 2 מתוך 5 · סורקים את היד" data-timer="s2" data-minutes="10" data-title="נסו עכשיו: ארבע תנוחות יד" style="--sc:#22C4DE">
+  <div class="wrap">
+    <span class="kicker">שלב 2 · סורקים את היד</span>
+    <h2 class="title">נסו עכשיו: מה קורה לנקודות?</h2>
+    <p class="lead" style="margin-bottom:16px">הראו כל תנוחה מול המצלמה, הסתכלו על הנקודות – <strong>ואז קישו על הכרטיס לגילוי.</strong></p>
+    <div class="gesture-grid">
+      <button class="flip gesture" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="emoji">✋</div>
+            <div class="gname">יד פתוחה</div>
+            <div class="ghint">לחצו לגילוי ↺</div>
+          </div>
+          <div class="flip-face back">
+            <span class="ans-label">מה ראינו?</span>
+            <div class="a"><span class="big">כל 21 הנקודות נראות.</span>השלד פרוס במלואו על כף היד.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip gesture" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="emoji">✊</div>
+            <div class="gname">אגרוף</div>
+            <div class="ghint">לחצו לגילוי ↺</div>
+          </div>
+          <div class="flip-face back">
+            <span class="ans-label">מה ראינו?</span>
+            <div class="a"><span class="big">האצבעות מתקפלות.</span>חלק מהנקודות נעלמות או מתבלבלות.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip gesture" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="emoji">✌️</div>
+            <div class="gname">סימן ניצחון</div>
+            <div class="ghint">לחצו לגילוי ↺</div>
+          </div>
+          <div class="flip-face back">
+            <span class="ans-label">מה ראינו?</span>
+            <div class="a"><span class="big">שתי אצבעות נפרשות.</span>הנקודות שנותרות זזות לבד אחת ביחס לשנייה.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip gesture" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="emoji">☝️</div>
+            <div class="gname">אצבע מורה</div>
+            <div class="ghint">לחצו לגילוי ↺</div>
+          </div>
+          <div class="flip-face back">
+            <span class="ans-label">מה ראינו?</span>
+            <div class="a"><span class="big">נקודה 9 בולטת למעלה.</span>איתה נזיז את הספרייט במשימה הבאה.</div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="slide-note" hidden>הפעילו – כל תלמיד מול המצלמה שלו. אם תנוחה מסוימת לא מזוהה, זה טבעי לגמרי; רשמו זאת וחזרו לכך בשלב 4 (חקר טעויות). אחרי כל כרטיס אפשר להמשיך מיד לשלב הבא.</div>
+</section>
+<!-- 10 · STAGE 3 OVERVIEW -->
+<section class="slide" data-stage="3" data-chip="שלב 3 מתוך 5 · שלוש משימות קידוד" data-timer="s3" data-minutes="50" data-title="שלב 3: מפת הדרכים – שלוש משימות קידוד" style="--sc:#34D399">
+  <div class="wrap">
+    <span class="kicker">שלב 3 מתוך 5 · 50 דקות</span>
+    <h2 class="title">שלוש משימות קידוד</h2>
+    <p class="lead">מתחילים בתנועה פשוטה, מוסיפים צבע – ומסיימים במשחק שלם. <strong>לוחצים על משימה למעבר.</strong></p>
+    <div class="mission-grid">
+      <button class="mission" type="button" data-goto="10" style="--c:#4C97FF">
+        <div class="m-top"><span class="m-tag">משימה 1</span><span class="m-time">10 דקות</span></div>
+        <div class="m-ico">☝️</div>
+        <div class="m-title">האצבע שמזיזה ספרייט</div>
+        <div class="m-desc">ספרייט קטן שעוקב אחרי קצה האצבע המורה – כאילו האצבע היא העכבר.</div>
+        <div class="m-go">לבנות את הבלוקים ←</div>
+      </button>
+      <button class="mission" type="button" data-goto="12" style="--c:#0FBD8C">
+        <div class="m-top"><span class="m-tag">משימה 2</span><span class="m-time">15 דקות</span></div>
+        <div class="m-ico">🖌️</div>
+        <div class="m-title">מציירים באוויר</div>
+        <div class="m-desc">האצבע המורה הופכת למכחול שמשרטט קווים על הבמה.</div>
+        <div class="m-go">ליצור ציור ←</div>
+      </button>
+      <button class="mission" type="button" data-goto="13" style="--c:#FFD24A">
+        <div class="m-top"><span class="m-tag">משימה 3</span><span class="m-time">25 דקות</span></div>
+        <div class="m-ico">⭐</div>
+        <div class="m-title">לוכד הכוכבים</div>
+        <div class="m-desc">השרביט – האצבע שלכם – צריך לגעת בכוכב לפני שהזמן נגמר.</div>
+        <div class="m-go">המשימה הגדולה ←</div>
+      </button>
+    </div>
+  </div>
+  <div class="slide-note" hidden>משימה 1 = 10 דקות, משימה 2 = 15 דקות, משימה 3 = 25 דקות (המשימה הגדולה). אפשר להתחיל יחד את משימה 1, ואחריה לשחרר את התלמידים לקצב אישי.</div>
+</section>
+
+<!-- 11 · TASK 1 PUZZLE -->
+<section class="slide" data-stage="3" data-chip="שלב 3 · משימה 1 מתוך 3 · 10 דקות" data-timer="t1" data-minutes="10" data-title="משימה 1: מסדרים בלוקים – האצבע שמזיזה ספרייט" style="--sc:#4C97FF">
+  <div class="wrap">
+    <span class="kicker">שלב 3 · משימה 1 מתוך 3 · 10 דקות</span>
+    <h2 class="title">האצבע שמזיזה ספרייט</h2>
+    <p class="lead" style="margin-bottom:12px"><strong>מה בונים:</strong> ספרייט קטן שעוקב אחרי קצה האצבע המורה. <strong>איך מתחילים?</strong> מסדרים את הבלוקים לפי הסדר– לוחצים עליהם כאן.</p>
+    <div class="puzzle">
+      <div class="card pz-panel">
+        <div class="pz-label">🧱 הסקריפט נבנה כאן</div>
+        <div class="pz-build" id="pzBuild"><div class="pz-empty">לחצו על הבלוקים והם יסתדרו כאן לפי הסדר הנכון.</div></div>
+        <div class="pz-done" id="pzDone">🎉 <b>מעולה!</b> הספרייט יוצג, יוקטן, ובכל פריים יקפוץ לנקודת הקצה של האצבע המורה.<br><button class="btn small gold" type="button" data-goto="11">ממשיכים להסבר ←</button></div>
+      </div>
+      <div class="card pz-panel">
+        <div class="pz-label">🧩 הבלוקים – באיזה סדר?</div>
+        <div class="pz-bank" id="pzBank"></div>
+        <div class="pz-foot"><div class="pz-hint" id="pzHint" aria-live="polite">מה קורה ראשון? לחצו על הבלוק הראשון.</div><button class="pz-reset" id="pzReset" type="button">↺ סידור מחדש</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>אל תסבירו את הפתרון מראש. הקישו יחד על הבלוקים לפי הסדר; אם טעות – שאלו "מה צריך לקרות ראשון כשהדגל נלחץ?" שימו לב שאפשר להחליף בין "הצג" ל"קבע גודל".</div>
+</section>
+
+<!-- 12 · TASK 1 FULL SCRIPT -->
+<section class="slide" data-stage="3" data-chip="שלב 3 · משימה 1 מתוך 3 · הסקריפט המלא" data-timer="t1" data-minutes="10" data-title="משימה 1: הסקריפט המלא ומה קורה בו" style="--sc:#4C97FF">
+  <div class="wrap">
+    <span class="kicker">שלב 3 · משימה 1 · קוראים את הקוד יחד</span>
+    <h2 class="title">הסקריפט המלא – מה קורה בכל פריים?</h2>
+    <p class="lead" style="margin-bottom:14px">החלקים מחוברים זה לזה – ועכשיו קוראים יחד מה קורה בכל פריים.</p>
+    <div class="two-col">
+      <div class="code-card">
+        <div class="code-title">🧱 הסקריפט של הספרייט <span class="ctag">3 בלוקים + לולאה</span></div>
+        <div class="scratch">
+          <div class="sb ev"><span class="blk-ico">⚑</span> כשעל הדגל נלחץ</div>
+          <div class="sb lo">הצג</div>
+          <div class="sb lo">קבע גודל ל- (30)</div>
+          <div class="cblock">
+            <div class="cb-head">לעולמים</div>
+            <div class="cb-body">
+              <div class="sb mo">קפוץ אל x: <span class="rep hp">x of index finger (9)</span> y: <span class="rep hp">y of index finger (9)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="code-note">💡 אפשר להציג את הסקריפט על הספרייט שבחרתם – פרפר, כדור או דמות מוכנה של סקראץ׳.</div>
+      </div>
+      <div class="explain-list">
+        <div class="card explain">
+          <h4>❓ מי מייצר את המספרים שמגיעים אל „קפוץ אל”?</h4>
+          <p><span class="ans">המודל.</span> בכל פריים הוא מודד מחדש איפה נמצאת נקודה 9 – ואלה שתי התנועות שמזיזות את הספרייט.</p>
+        </div>
+        <div class="card explain">
+          <h4>❓ למה צריך „לעולמים”?</h4>
+          <p>כדי לבדוק את המיקום <span class="ans">שוב ושוב, בלי הפסקה</span>. בלי הלולאה הספרייט היה קופץ רק פעם אחת.</p>
+        </div>
+        <div class="card explain">
+          <h4>❓ מה עושים „הצג” ו„קבע גודל ל־30”?</h4>
+          <p>הספרייט מופיע על הבמה מוכן לפעולה – קטן, מהיר וקל לתזוזה.</p>
+        </div>
+        <div class="card" style="padding:13px 18px;border-color:rgba(255,210,74,.35);background:rgba(255,210,74,.08)">
+          <p style="margin:0;font-size:clamp(13.5px,1.15vw,16px);font-weight:700;color:#FFEAA8">🛠️ הספרייט לא זז? בודקים: היד בפריים? יש לולאת „לעולמים”? הדגל נלחץ?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>הקריאו את הבלוקים בקול ביחד. שאלו: "מי מייצר את המספרים?" – המודל. "אנחנו רק מחברים אותם לבלוק של תנועה." עבדו יחד על כך שאפשר להחליף ספרייט.</div>
+</section>
+
+<!-- 13 · TASK 2 DRAW IN AIR -->
+<section class="slide" data-stage="3" data-chip="שלב 3 · משימה 2 מתוך 3 · 15 דקות" data-timer="t2" data-minutes="15" data-title="משימה 2: מציירים באוויר עם עט" style="--sc:#0FBD8C">
+  <div class="wrap">
+    <span class="kicker">שלב 3 · משימה 2 מתוך 3 · 15 דקות</span>
+    <h2 class="title">מציירים באוויר</h2>
+    <p class="lead" style="margin-bottom:12px">האצבע המורה הופכת למכחול שמשרטט קווים על הבמה.</p>
+    <div class="two-col">
+      <div class="code-card">
+        <div class="code-title">🖌️ סקריפט הציור <span class="ctag">הסתר ואז צייר</span></div>
+        <div class="scratch">
+          <div class="sb ev"><span class="blk-ico">⚑</span> כשעל הדגל נלחץ</div>
+          <div class="sb lo">הסתר</div>
+          <div class="sb pen">מחק הכל</div>
+          <div class="sb pen">קבע צבע עט ל- <span class="swatch"></span></div>
+          <div class="sb pen">קבע גודל עט ל- (4)</div>
+          <div class="cblock">
+            <div class="cb-head">לעולמים</div>
+            <div class="cb-body">
+              <div class="sb mo">קפוץ אל x: <span class="rep hp">x of index finger (9)</span> y: <span class="rep hp">y of index finger (9)</span></div>
+              <div class="sb pen">עט למטה</div>
+            </div>
+          </div>
+        </div>
+        <div class="code-note">➕ סקריפט ניקוי שני: <span class="sb ev" style="padding:3px 9px;font-size:.9em"><span class="blk-ico">⌨</span> כשמקש רווח נלחץ</span> → <span class="sb pen" style="padding:3px 9px;font-size:.9em">מחק הכל</span></div>
+      </div>
+      <div>
+        <div class="card" style="padding:14px 16px;margin-bottom:12px">
+          <div class="steps-row" style="margin-bottom:0;flex-direction:column;align-items:flex-start;gap:7px">
+            <span class="step-pill"><b>1</b> מוסיפים את תוסף „עט” (Pen) מכפתור התוספים.</span>
+            <span class="step-pill"><b>2</b> בוחרים ספרייט – אפשר להמשיך עם זה של משימה 1.</span>
+            <span class="step-pill"><b>3</b> מרכיבים את הסקריפט וקובעים צבע וגודל עט.</span>
+            <span class="step-pill"><b>4</b> לוחצים על הדגל – ומציירים באוויר.</span>
+            <span class="step-pill"><b>5</b> מקש הרווח מנקה את הציור.</span>
+          </div>
+        </div>
+        <div class="reveal-card" id="handOutReveal">
+          <button class="reveal-q" type="button" aria-expanded="false"><span>🤔 מה קורה כשהאצבע יוצאת מהפריים?</span><span class="chev">▾</span></button>
+          <div class="reveal-a">המודל מחזיר <b>ערך ריק</b>, והספרייט קופץ למרכז – ומושך לשם קו. <b>מה עושים?</b> מחזירים את היד לפריים, ולוחצים רווח לניקוי.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>התלמידים מוסיפים את תוסף העט ובונים. לפני הלחיצה על "מה קורה כשהאצבע יוצאת מהפריים?" בקשו מהם לנחש.</div>
+</section>
+<!-- 14 · TASK 3 DEMO -->
+<section class="slide" data-stage="3" data-chip="שלב 3 · משימה 3 מתוך 3 · 25 דקות" data-timer="t3" data-minutes="25" data-title="משימה 3: לוכד הכוכבים – מתחממים בדמו" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">שלב 3 · משימה 3 מתוך 3 · 25 דקות</span>
+    <h2 class="title">לוכד הכוכבים</h2>
+    <p class="lead" style="margin-bottom:14px">השרביט הוא האצבע שלכם. הזיזו אותו כדי לגעת בכוכב – לפני שהזמן נגמר. <strong>קודם מתחממים בדמו קטן.</strong></p>
+    <div class="demo-wrap">
+      <div class="demo-points">
+        <div class="demo-point"><span class="di">🪄</span><span><b>השרביט</b> עוקב אחרי נקודה 9 – בדיוק כמו הספרייט במשימה 1.</span></div>
+        <div class="demo-point"><span class="di">⭐</span><span>הכוכב <b>קופץ למקום אקראי</b> אחרי כל נגיעה.</span></div>
+        <div class="demo-point"><span class="di">➕</span><span>נגיעה = <b>נקודה אחת</b> וצליל Pop.</span></div>
+        <div class="demo-point"><span class="di">⏱</span><span><b>30 שניות</b> – ואז הזמן נגמר ומכריזים על הניקוד.</span></div>
+        <button class="btn small ghost" type="button" data-goto="14" style="align-self:flex-start;margin-top:2px">עוברים לבנייה ←</button>
+      </div>
+      <div>
+        <div class="demo-arena" id="demoArena" aria-label="דמו אינטראקטיבי למשחק לוכד הכוכבים">
+          <div class="demo-hud"><span>⭐ ניקוד: <b id="demoScore">0</b></span><span>⏱ זמן: <b id="demoTime">30</b></span></div>
+          <div class="demo-star" id="demoStar">★</div>
+          <div class="demo-finger" id="demoFinger"></div>
+          <div class="demo-overlay" id="demoOverlay">
+            <h3 id="demoTitle">מוכנים?</h3>
+            <p id="demoSub">הזיזו את הסמן או האצבע על המסך. כאן העכבר ממלא את תפקיד האצבע – בכיתה זה יהיה השרביט שלכם.</p>
+            <button class="btn gold small" id="demoStart" type="button">▶ הפעילו את הדמו</button>
+          </div>
+        </div>
+        <div class="caption">דמו חימום קצר · בכיתה בונים את המשחק בסקראץ׳</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>זה דמו חימום בלבד – שחקו דקה, שאלו אילו ספרייטים ומשתנים נצטרך (שרביט, כוכב, ניקוד, זמן), ועברו לבנייה. הדמו עובד עם העכבר או נגיעה במסך.</div>
+</section>
+
+<!-- 15 · TASK 3A -->
+<section class="slide" data-stage="3" data-chip="שלב 3 · משימה 3 · השרביט והכוכב" data-timer="t3" data-minutes="25" data-title="משימה 3: הקוד של השרביט והכוכב" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">שלב 3 · משימה 3 · בונים את המשחק</span>
+    <h2 class="title">השרביט והכוכב – מתחילים</h2>
+    <p class="lead" style="margin-bottom:12px">צריך שני ספרייטים – <strong>שרביט</strong> (עיגול או צורה זוהרת) ו<strong>כוכב</strong> – ושני משתנים: <strong>ניקוד</strong> ו<strong>זמן</strong>.</p>
+    <div class="two-col">
+      <div class="code-card">
+        <div class="code-title">🪄 הקוד של השרביט <span class="ctag">ספרייט 1</span></div>
+        <div class="scratch">
+          <div class="sb ev"><span class="blk-ico">⚑</span> כשעל הדגל נלחץ</div>
+          <div class="sb lo">הצג</div>
+          <div class="sb lo">קבע גודל ל- (40)</div>
+          <div class="cblock">
+            <div class="cb-head">לעולמים</div>
+            <div class="cb-body">
+              <div class="sb mo">קפוץ אל x: <span class="rep hp">x of index finger (9)</span> y: <span class="rep hp">y of index finger (9)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="code-note">💡 השרביט הוא „האצבע” של המשחק – אפשר לעצב אותו כעיגול זוהר, כוכב קטן או שרביט קסמים.</div>
+      </div>
+      <div class="code-card">
+        <div class="code-title">⭐ הקוד של הכוכב – התחלה <span class="ctag">ספרייט 2</span></div>
+        <div class="scratch">
+          <div class="sb ev"><span class="blk-ico">⚑</span> כשעל הדגל נלחץ</div>
+          <div class="sb va">קבע <span class="rep va">ניקוד</span> ל- (0)</div>
+          <div class="sb va">קבע <span class="rep va">זמן</span> ל- (30)</div>
+          <div class="sb lo">הצג</div>
+          <div class="sb mo">קפוץ אל x: <span class="rep op">בחר מספר אקראי מ- (-210) עד (210)</span> y: <span class="rep op">בחר מספר אקראי מ- (-140) עד (140)</span></div>
+        </div>
+        <div class="code-note">📍 בכל הפעלה הכוכב מקבל מיקום אקראי חדש על הבמה. המשתנים נוצרים בקטגוריית „משתנים”.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>ספרייט "שרביט" – עיגול או צורה זוהרת. הכוכב מקבל מיקום אקראי בתחילת המשחק. ודאו שכולם יצרו את המשתנים ניקוד וזמן.</div>
+</section>
+
+<!-- 16 · TASK 3B -->
+<section class="slide" data-stage="3" data-chip="שלב 3 · משימה 3 · לוכדים כוכבים בלולאה" data-timer="t3" data-minutes="25" data-title="משימה 3: הלולאה של הכוכב – בודקים נגיעה" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">שלב 3 · משימה 3 · לוכדים כוכבים</span>
+    <h2 class="title">הכוכב בודק: „האם השרביט נוגע בי?”</h2>
+    <p class="lead" style="margin-bottom:12px">מוסיפים לכוכב לולאת <strong>„לעולמים”</strong> ובתוכה תנאי <strong>„אם נוגע ב־שרביט”</strong> – זה הלב של המשחק.</p>
+    <div class="two-col">
+      <div class="code-card">
+        <div class="code-title">⭐ המשך הקוד של הכוכב <span class="ctag">לולאה + תנאי</span></div>
+        <div class="scratch">
+          <div class="cblock">
+            <div class="cb-head">לעולמים</div>
+            <div class="cb-body">
+              <div class="cblock">
+                <div class="cb-head">אם <span class="rep bo">נוגע ב- <span class="rep mo">שרביט</span>?</span> אז</div>
+                <div class="cb-body">
+                  <div class="sb va">שנה <span class="rep va">ניקוד</span> ב- (1)</div>
+                  <div class="sb so">נגן צליל (Pop)</div>
+                  <div class="sb mo">קפוץ אל x: <span class="rep op">בחר מספר אקראי מ- (-210) עד (210)</span> y: <span class="rep op">בחר מספר אקראי מ- (-140) עד (140)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="code-note">🧩 את הלולאה בונים בתוך סקריפט ההפעלה של הכוכב – אחרי „הצג” והקפיצה הראשונה.</div>
+      </div>
+      <div class="explain-list">
+        <div class="card explain">
+          <h4>🔍 מה בודקים בכל פריים?</h4>
+          <p>האם השרביט נוגע בכוכב. <span class="ans">אם כן:</span> הניקוד עולה ב־1, נשמע צליל – והכוכב עובר למקום חדש.</p>
+        </div>
+        <div class="card explain">
+          <h4>⭐ למה הכוכב „בורח” אחרי כל נגיעה?</h4>
+          <p>אחרת היינו צוברים נקודות בלי סוף. הקפיצה למקום אקראי <span class="ans">הופכת כל נגיעה לאתגר חדש.</span></p>
+        </div>
+        <div class="card explain">
+          <h4>🛠️ הכוכב לא זז אחרי נגיעה?</h4>
+          <p>ודאו שבלוק <span class="ans">„קפוץ אל”</span> נמצא בתוך ה„אם”, ושה„אם” נמצא בתוך ה„לעולמים”.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>הלולאה בודקת נגיעה בכל פריים. אם הכוכב לא זז אחרי נגיעה – בדקו שיש "קפוץ אל" בתוך ה"אם". שימו לב שהתנאי "נוגע ב-" נבחר עם הספרייט "שרביט".</div>
+</section>
+
+<!-- 17 · TASK 3C -->
+<section class="slide" data-stage="3" data-chip="שלב 3 · משימה 3 · הטיימר והאתגרים" data-timer="t3" data-minutes="25" data-title="משימה 3: הטיימר ואתגרי בונוס" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">שלב 3 · משימה 3 · הזמן והבונוסים</span>
+    <h2 class="title">הטיימר – ואתגרים למי שסיים</h2>
+    <p class="lead" style="margin-bottom:12px">סקריפט נוסף על הכוכב מוריד את הזמן בכל שנייה. כשהזמן נגמר – <strong>מכריזים על הניקוד.</strong></p>
+    <div class="two-col">
+      <div class="code-card">
+        <div class="code-title">⏱ הטיימר <span class="ctag">סקריפט נוסף על הכוכב</span></div>
+        <div class="scratch">
+          <div class="sb ev"><span class="blk-ico">⚑</span> כשעל הדגל נלחץ</div>
+          <div class="cblock">
+            <div class="cb-head">חזור עד <span class="rep bo"><span class="rep va">זמן</span> = (0)</span></div>
+            <div class="cb-body">
+              <div class="sb ct">המתן (1) שניות</div>
+              <div class="sb va">שנה <span class="rep va">זמן</span> ב- (-1)</div>
+            </div>
+          </div>
+          <div class="sb lo">אמור (הזמן נגמר! הניקוד שלך: <span class="rep va">ניקוד</span>)</div>
+        </div>
+        <div class="code-note">⏳ „חזור עד” = עשה את הפעולה שוב ושוב, עד שהתנאי מתקיים. כאן: עד שהזמן מגיע ל־0.</div>
+      </div>
+      <div>
+        <div class="small" style="font-weight:800;color:#EDEAFF;margin-bottom:8px;font-size:14.5px">🎁 אתגרים למי שסיים את המשחק – לחצו על כרטיס לפתיחה</div>
+        <div class="ch-grid">
+          <button class="challenge" type="button">
+            <span class="ch-head"><span>🌈 כוכב בורח</span><span class="stars">★</span></span>
+            <span class="ch-body">אחרי כל נגיעה הכוכב מחליף צבע או תחפושת. נסו להוסיף <b>„קבע אפקט צבע”</b> בתוך ה„אם”.</span>
+          </button>
+          <button class="challenge" type="button">
+            <span class="ch-head"><span>⭐⭐ שני כוכבים</span><span class="stars">★★</span></span>
+            <span class="ch-body">הוסיפו כוכב נוסף שמקבל הוראות דומות – ותפסו כמה שיותר לפני שהזמן נגמר.</span>
+          </button>
+          <button class="challenge" type="button">
+            <span class="ch-head"><span>🖐️ יד שנייה</span><span class="stars">★</span></span>
+            <span class="ch-body">החליפו את הנקודה <b>9</b> בנקודה <b>13</b> (קצה האצבע האמצעית). אחרי מי עוקב הספרייט עכשיו?</span>
+          </button>
+          <button class="challenge" type="button">
+            <span class="ch-head"><span>🏅 שומר על ההישג</span><span class="stars">★★</span></span>
+            <span class="ch-body">אם הניקוד מגיע ל־<b>10</b> – הכוכב אומר <b>„אלוף!”</b>. הוסיפו תנאי בתוך הלולאה.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>הטיימר הוא סקריפט נוסף על הכוכב. אחרי שהטיימר עובד, שחררו את התלמידים לאתגרי הבונוס לפי הקצב שלהם. אפשר לחלק "כוכבי מומחה" על אתגרים.</div>
+</section>
+<!-- 18 · ERROR LAB -->
+<section class="slide" data-stage="4" data-chip="שלב 4 מתוך 5 · טעויות הן חלק מהלמידה" data-timer="s4" data-minutes="10" data-title="חקר טעויות: בואו נשבור את המודל" style="--sc:#EC4899">
+  <div class="wrap">
+    <span class="kicker">שלב 4 מתוך 5 · 10 דקות</span>
+    <h2 class="title">בואו נשבור את המודל!</h2>
+    <p class="lead" style="margin-bottom:14px">נסו להקשות עליו בכוונה. <strong>מה קרה לנקודות?</strong> קודם מנסים בכיתה – ואז קישו על הכרטיס לגילוי.</p>
+    <div class="err-grid">
+      <button class="flip err" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="err-scene">📏</div>
+            <div class="err-title">יד רחוקה מהמצלמה</div>
+            <div class="err-sub">נסו קודם · לחצו לגילוי ↺</div>
+          </div>
+          <div class="flip-face back">
+            <div class="a"><span class="lbl">מה קרה למודל?</span>היד נראית קטנה, והנקודות קופצות או נעלמות.</div>
+            <div class="a"><span class="lbl">מה למדנו</span>כדאי לשמור על מרחק של כ־40–60 ס״מ מהמצלמה.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip err" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="err-scene">🙌</div>
+            <div class="err-title">שתי ידיים או יד מאחורי הראש</div>
+            <div class="err-sub">נסו קודם · לחצו לגילוי ↺</div>
+          </div>
+          <div class="flip-face back">
+            <div class="a"><span class="lbl">מה קרה למודל?</span>המודל מנסה להתאים שלד אחד לשתי ידיים – ומתבלבל.</div>
+            <div class="a"><span class="lbl">מה למדנו</span>עובדים עם יד אחת, פתוחה, במרכז הפריים.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip err" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="err-scene">🌑</div>
+            <div class="err-title">חדר חשוך או אור מאחורי הגב</div>
+            <div class="err-sub">נסו קודם · לחצו לגילוי ↺</div>
+          </div>
+          <div class="flip-face back">
+            <div class="a"><span class="lbl">מה קרה למודל?</span>הצילום חשוך או בוהק, והמודל מתקשה למצוא את היד.</div>
+            <div class="a"><span class="lbl">מה למדנו</span>תאורה טובה, בלי מקור אור מאחורי הגב.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip err" type="button" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <div class="err-scene">🧥</div>
+            <div class="err-title">כף היד מכוסה בשרוול או בשיער</div>
+            <div class="err-sub">נסו קודם · לחצו לגילוי ↺</div>
+          </div>
+          <div class="flip-face back">
+            <div class="a"><span class="lbl">מה קרה למודל?</span>חלק מהאצבעות מוסתרות, והנקודות ממוקמות במקום הלא נכון.</div>
+            <div class="a"><span class="lbl">מה למדנו</span>היד לא מכוסה: בלי שרוול ארוך, שיער או חפץ שמסתיר את האצבעות.</div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="slide-note" hidden>התלמידים מנסים להקשות על המודל מול המצלמה ומתעדים – ואז חושפים את הכרטיס. סכמו: המודל לא "מתעצל"; חסרו לו דוגמאות או שהתנאים היו קשים.</div>
+</section>
+
+<!-- 19 · GOLDEN RULES -->
+<section class="slide" data-stage="4" data-chip="שלב 4 מתוך 5 · כללי הזהב שלנו" data-timer="s4" data-minutes="10" data-title="כללי הזהב לעבודה עם המודל" style="--sc:#EC4899">
+  <div class="wrap">
+    <span class="kicker">שלב 4 · טעויות הן חלק מהלמידה</span>
+    <h2 class="title">כללי הזהב שלנו</h2>
+    <p class="lead" style="margin-bottom:14px">ארבעה כללים פשוטים – כדי שהמודל יראה אותנו טוב, וגם כדי שנלמד איך ללמד אותו.</p>
+    <div class="rules-grid">
+      <div class="rule"><div class="ri">📏</div><b>מרחק נכון</b><span>כ־40–60 ס״מ מהמצלמה</span></div>
+      <div class="rule"><div class="ri">🖐️</div><b>יד אחת</b><span>פתוחה, במרכז הפריים</span></div>
+      <div class="rule"><div class="ri">💡</div><b>תאורה טובה</b><span>בלי מקור אור מאחורי הגב</span></div>
+      <div class="rule"><div class="ri">✨</div><b>יד לא מכוסה</b><span>בלי שרוול ארוך, שיער או חפץ שמסתיר את האצבעות</span></div>
+    </div>
+    <div class="rule quote">
+      <div class="ri">💡</div>
+      <p><b>וכשהמודל טועה – הוא לא „התעצל”:</b> חסרו לו דוגמאות או שהתנאים היו קשים. טעות היא הזדמנות לתקן ולשפר.</p>
+    </div>
+  </div>
+  <div class="slide-note" hidden>סכמו את כללי הזהב. אפשר לבקש מכל תלמיד לנסח כלל אחד בעצמו – או לבקש הצעה לכלל חמישי לכיתה.</div>
+</section>
+
+<!-- 20 · SHARE -->
+<section class="slide" data-stage="5" data-chip="שלב 5 מתוך 5 · משתפים וסוגרים" data-timer="s5" data-minutes="10" data-title="משתפים: מציגים משחקים וממלאים כרטיס יציאה" style="--sc:#A78BFA">
+  <div class="wrap">
+    <span class="kicker">שלב 5 מתוך 5 · 10 דקות</span>
+    <h2 class="title">משתפים וסוגרים</h2>
+    <p class="lead" style="margin-bottom:14px">מציגים את מה שיצרנו, ומסכמים את מה שלמדנו – <strong>כל תוצר הוא הישג.</strong></p>
+    <div class="share-grid">
+      <div class="card share-card">
+        <div class="share-row"><span class="share-num">1</span><h3>מציגים בכיתה</h3></div>
+        <p>שניים–שלושה מתנדבים מציגים את המשחק שלהם בהקרנה. <strong>מומלץ:</strong> מתחילים ממשחק אחד מוצלח, ואז שואלים „איך עשית את זה?”</p>
+        <p style="color:var(--muted);font-size:clamp(14px,1.15vw,16px)">👏 מחיאות כפיים לכל מי שהציג – וגם למי שעבד בקצב שלו.</p>
+      </div>
+      <div class="card share-card">
+        <div class="share-row"><span class="share-num">2</span><h3>כרטיס יציאה</h3></div>
+        <p>כל תלמיד ממלא שלושה משפטים קצרים – בצ׳אט הפעילות, על דף, או בכרטיס הדיגיטלי:</p>
+        <div class="exit-mini">
+          <div><i>1</i> למדתי ש…</div>
+          <div><i>2</i> הפתיע אותי ש…</div>
+          <div><i>3</i> עדיין שאלה לי…</div>
+        </div>
+        <button class="btn small" type="button" data-goto="20" style="align-self:flex-start;margin-top:2px">ממלאים כרטיס דיגיטלי ←</button>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>הציגו 2–3 משחקים בהקרנה. אחר כך כל תלמיד ממלא כרטיס יציאה – אפשר גם פיזית על דף. הכרטיס בשקף הבא הוא כלי דיגיטלי נלווה.</div>
+</section>
+
+<!-- 21 · EXIT TICKET -->
+<section class="slide" data-stage="5" data-chip="שלב 5 מתוך 5 · כרטיס יציאה דיגיטלי" data-timer="s5" data-minutes="10" data-title="כרטיס יציאה דיגיטלי – ממלאים ומעתיקים" style="--sc:#A78BFA">
+  <div class="wrap">
+    <span class="kicker">שלב 5 · כרטיס יציאה</span>
+    <h2 class="title">כרטיס יציאה</h2>
+    <p class="lead" style="margin-bottom:14px">שלושה משפטים קצרים בסוף השיעור: <strong>ממלאים, יוצרים כרטיס – ומעתיקים או מורידים.</strong></p>
+    <div class="exit-grid">
+      <div class="card et-form">
+        <div class="et-field"><label for="et1"><i style="color:var(--gold);font-style:normal">1.</i> למדתי ש…</label><textarea id="et1" placeholder="היום גיליתי ש…"></textarea></div>
+        <div class="et-field"><label for="et2"><i style="color:var(--gold);font-style:normal">2.</i> הפתיע אותי ש…</label><textarea id="et2" placeholder="לא ציפיתי ש…"></textarea></div>
+        <div class="et-field"><label for="et3"><i style="color:var(--gold);font-style:normal">3.</i> עדיין שאלה לי…</label><textarea id="et3" placeholder="אני עדיין תוהה…"></textarea></div>
+        <div class="et-field et-name"><label for="etName">השם שלי (לא חובה)</label><input id="etName" type="text" maxlength="40" placeholder="כתבו כאן את שמכם"></div>
+        <div class="et-actions">
+          <button class="btn small" id="etBuild" type="button">✨ צרו את הכרטיס</button>
+          <button class="btn small ghost" id="etCopy" type="button" disabled>📋 העתיקו</button>
+          <button class="btn small ghost" id="etDownload" type="button" disabled>⬇ הורידו קובץ</button>
+        </div>
+        <div class="et-msg" id="etMsg" aria-live="polite"></div>
+      </div>
+      <div class="et-preview">
+        <div class="et-card" id="etCard">
+          <div class="et-kicker">שבוע קודרום · קידוד AI</div>
+          <h3>כרטיס יציאה</h3>
+          <div class="et-sub">היד שלי מפעילה את המכונה · כיתות ד׳–ו׳</div>
+          <div class="et-placeholder" id="etPlaceholder">הכרטיס שלכם יופיע כאן ✨</div>
+          <div class="et-answers" id="etAnswers" hidden>
+            <div class="et-name-show" id="etNameShow" hidden></div>
+            <div class="et-ans"><span>למדתי ש…</span><p id="etA1"></p></div>
+            <div class="et-ans"><span>הפתיע אותי ש…</span><p id="etA2"></p></div>
+            <div class="et-ans"><span>עדיין שאלה לי…</span><p id="etA3"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>אם משתמשים בכרטיס הדיגיטלי: כל תלמיד ממלא בשלושת המשפטים, לוחץ "צרו את הכרטיס", ואז "העתיקו" כדי להדביק בצ׳אט או לשלוח למורה – או "הורידו קובץ". הכרטיס נשמר גם אם עוברים שקף וחוזרים.</div>
+</section>
+
+<!-- 22 · CLOSING -->
+<section class="slide closing" data-stage="5" data-chip="תודה שהצטרפתם · ממשיכים לקודד" data-title="סיום: עכשיו אתם המורים של המכונה" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">תודה שהצטרפתם</span>
+    <h2 class="title">המכונה למדה מכם –<br><span class="grad">ועכשיו אתם המורים שלה.</span></h2>
+    <p class="lead">למדתם מהי למידת מכונה, פגשתם מודל זיהוי כף יד, כתבתם סקריפטים בסקראץ׳ – ואפילו גיליתם מתי המודל טועה. המשיכו לחקור, לנסות ולתקן.</p>
+    <div class="triple">
+      <span class="tri"><b>21</b> נקודות על היד</span>
+      <span class="tri"><b>63</b> מספרים בכל פריים</span>
+      <span class="tri"><b>∞</b> אפשרויות ליצור</span>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://champierre.github.io/handpose2scratch/" target="_blank" rel="noopener">לסביבת העבודה ↗</a>
+      <a class="btn ghost" href="https://asherna1810.github.io/south-code-week/codarom.html" target="_blank" rel="noopener">לאתר שבוע קודרום ↗</a>
+      <button class="btn ghost" id="restartBtn" type="button">↺ מההתחלה</button>
+    </div>
+    <div class="logos">
+      <img src="https://asherna1810.github.io/south-code-week/assets/ministry-strip.png" alt="משרד החינוך – מחוז דרום, תקשוב דרום">
+    </div>
+    <div class="credits">Handpose2Scratch מאת champierre · קוד פתוח BSD · מבוסס על Handpose של MediaPipe ו־TensorFlow.js<br>מצגת אינטראקטיבית · שבוע קודרום · בהנחיית אשר נחמני</div>
+  </div>
+  <div class="slide-note" hidden>קישורים להמשך ולסביבת העבודה. תודה לתלמידים על ההשתתפות – ואפשר להציג את המשחקים גם אחרי השיעור.</div>
+</section>
+<!-- 23 · APPENDIX TROUBLESHOOTING -->
+<section class="slide" data-stage="a" data-chip="נספח למורה · טבלת תקלות" data-title="נספח למורה: טבלת תקלות מהירה" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">נספח למורה · עזרה מהירה</span>
+    <h2 class="title" style="font-size:clamp(28px,3vw,44px)">תקלות ופתרונות</h2>
+    <p class="lead" style="margin-bottom:10px;font-size:clamp(15px,1.28vw,18px)">משהו לא עובד? מצאו את התופעה – ונסו את הפתרון.</p>
+    <a class="visually-table" href="#" onclick="return false" style="display:none"></a>
+    <table class="tbl">
+      <thead><tr><th>התופעה</th><th>סיבה סבירה</th><th>הפתרון</th></tr></thead>
+      <tbody>
+        <tr><td>התוסף Handpose2Scratch לא מופיע ברשימה</td><td>פותחו את אתר סקראץ׳ הרגיל (scratch.mit.edu)</td><td>לפתוח ב-Chrome את champierre.github.io/handpose2scratch · חלופה: stretch3.github.io</td></tr>
+        <tr><td>לא מופיעה תמונת מצלמה</td><td>הרשאת מצלמה לא אושרה, או המצלמה תפוסה</td><td>לאשר את בקשת הדפדפן, לסגור תוכנות אחרות שמשתמשות במצלמה, לרענן</td></tr>
+        <tr><td>אין נקודות על היד</td><td>הווידאו כבוי</td><td>לגרור את הבלוק <span dir="ltr">turn video [on]</span> לאזור הקוד וללחוץ עליו</td></tr>
+        <tr><td>הספרייט לא זז</td><td>שכחו את הלולאה „לעולמים”, או היד מחוץ לפריים</td><td>להוסיף „לעולמים”, להחזיר את היד לפריים</td></tr>
+        <tr><td>הספרייט קופץ למרכז</td><td>היד לא זוהתה, והמודל מחזיר ערך ריק</td><td>להחזיר את היד לפריים; בציור – מקש רווח מנקה</td></tr>
+        <tr><td>הספרייט נע הפוך</td><td>הווידאו במצב מראה</td><td>לבדוק שהבלוק <span dir="ltr">turn video [on]</span> פעיל</td></tr>
+        <tr><td>הדפדפן איטי</td><td>הרבה לשוניות פתוחות או מחשב חלש</td><td>לסגור לשוניות מיותרות, להמתין לטעינה הראשונה</td></tr>
+        <tr><td>הטעינה הראשונה נתקעת</td><td>המודל יורד למחשב בפעם הראשונה</td><td>להמתין כמה שניות; לא ללחוץ שוב ושוב</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-note" hidden>נספח למורה בעת תקלה. אם התוסף לא מופיע – כמעט תמיד נפתח סקראץ׳ הרגיל במקום דף Handpose2Scratch.</div>
+</section>
+
+<!-- 24 · APPENDIX 45 MIN -->
+<section class="slide" data-stage="a" data-chip="נספח למורה · גרסה מקוצרת ל־45 דקות" data-title="נספח למורה: גרסה מקוצרת ל־45 דקות" style="--sc:#FFD24A">
+  <div class="wrap">
+    <span class="kicker">נספח למורה · אופציה לשעה</span>
+    <h2 class="title" style="font-size:clamp(28px,3vw,44px)">גרסה מקוצרת: 45 דקות</h2>
+    <p class="lead" style="margin-bottom:14px;font-size:clamp(15px,1.28vw,18px)">כשאין 90 דקות – מוותרים על משימה 2 (ציור באוויר) וממשיכים ישר ללוכד הכוכבים.</p>
+    <div class="short-grid">
+      <div class="short-steps">
+        <div class="short-step"><span>🎬 צפייה בסרטון ודיון קצר</span><b>5 דק׳</b></div>
+        <div class="short-step"><span>🖐️ היכרות עם התוסף ו־21 הנקודות</span><b>8 דק׳</b></div>
+        <div class="short-step"><span>☝️ משימה 1 – האצבע שמזיזה ספרייט</span><b>8 דק׳</b></div>
+        <div class="short-step"><span>⭐ משימה 3 – לוכד הכוכבים</span><b>18 דק׳</b></div>
+        <div class="short-step"><span>🏆 שיתוף וכרטיס יציאה</span><b>6 דק׳</b></div>
+      </div>
+      <ul class="tips-list">
+        <li><b>🖥️ בדיקה מראש:</b> פותחים את הדף והתוסף 5 דקות לפני השיעור ומאשרים מצלמה.</li>
+        <li><b>🎥 הקרנה:</b> מקרינים קודם את התוצאה – ואז בונים יחד את הסקריפט צעד אחר צעד.</li>
+        <li><b>⏱️ זמן עבודה עצמית:</b> אחרי משימה 1 משחררים לקצב אישי; משימה 3 היא העיקרית.</li>
+        <li><b>🙌 קרדיט:</b> Handpose2Scratch פותח על ידי champierre (קוד פתוח BSD), ומבוסס על Handpose של MediaPipe ו־TensorFlow.js.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-note" hidden>נספח: גרסה מקוצרת ל־45 דקות, אם נדרש קיצור. אפשר לשלב את משימה 2 כאתגר רשות למי שסיים מוקדם.</div>
+</section>
+
+</div><!-- /#deck -->
+
+<footer class="bottombar">
+  <div class="progress-info">
+    <span id="slideCounter">שקופית <b>1</b> מתוך 24</span>
+    <span class="kbd-hint"><bdi>←</bdi> הבא · <bdi>→</bdi> הקודם · M מפה · N הערות · F מסך מלא</span>
+  </div>
+  <div class="nav-group">
+    <button class="navbtn" id="prevBtn" type="button" title="הקודם (חץ ימינה)"><span class="arr">→</span><span>הקודם</span></button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="navbtn primary" id="nextBtn" type="button" title="הבא (חץ שמאלה)"><span>הבא</span><span class="arr">←</span></button>
+  </div>
+</footer>
+
+<aside class="notes-panel" id="notesPanel" aria-hidden="true">
+  <div class="notes-head">
+    <strong id="notesTitle">הערות למורה</strong>
+    <button class="notes-close" id="notesClose" type="button" aria-label="סגירת ההערות">×</button>
+  </div>
+  <div class="notes-body" id="notesBody"></div>
+</aside>
+
+<div class="overlay" id="mapOverlay" role="dialog" aria-modal="true" aria-label="מפת השיעור">
+  <div class="map-card">
+    <div class="map-head">
+      <h3>מפת השיעור</h3>
+      <button class="map-close" id="mapClose" type="button" aria-label="סגירת המפה">×</button>
+    </div>
+    <div id="mapList"></div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var slides = $$('.slide');
+  var total = slides.length;
+  var cur = 0;
+  var progressFill = $('#progressFill');
+  var stageChip = $('#stageChip');
+  var stageChipText = $('#stageChipText');
+  var slideCounter = $('#slideCounter');
+  var dots = $('#dots');
+  var prevBtn = $('#prevBtn');
+  var nextBtn = $('#nextBtn');
+  var notesPanel = $('#notesPanel');
+  var notesBody = $('#notesBody');
+  var notesTitle = $('#notesTitle');
+  var notesBtn = $('#notesBtn');
+  var notesClose = $('#notesClose');
+  var mapOverlay = $('#mapOverlay');
+  var mapList = $('#mapList');
+  var mapBtn = $('#mapBtn');
+  var mapClose = $('#mapClose');
+  var fsBtn = $('#fsBtn');
+  var timerChip = $('#timerChip');
+  var timerToggle = $('#timerToggle');
+  var timerReset = $('#timerReset');
+
+  var notesOpen = false;
+  var mapOpen = false;
+  var demoSlide = null;
+
+  /* ---------- build progress dots ---------- */
+  for (var di = 0; di < total; di++) {
+    var dot = document.createElement('i');
+    dots.appendChild(dot);
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtTime(s) { s = Math.max(0, s); return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60); }
+
+  /* ---------- timers ---------- */
+  var timers = {};
+  var activeTimerGroup = null;
+
+  function renderTimer() {
+    if (!activeTimerGroup) return;
+    var st = timers[activeTimerGroup];
+    timerToggle.textContent = fmtTime(st.remaining);
+    timerChip.classList.toggle('running', !!st.running);
+    timerChip.classList.toggle('done', st.remaining <= 0);
+    timerToggle.title = st.running ? 'להפסיק את הטיימר' : 'להפעיל את הטיימר';
+    timerToggle.setAttribute('aria-label', st.running ? 'עצירת הטיימר' : 'הפעלת הטיימר');
+  }
+  function stopTimer(g) {
+    var st = timers[g];
+    if (!st) return;
+    if (st.int) { clearInterval(st.int); st.int = null; }
+    st.running = false;
+  }
+  function startTimer(g) {
+    var st = timers[g];
+    if (!st) return;
+    if (st.remaining <= 0) st.remaining = st.total;
+    st.running = true;
+    if (st.int) clearInterval(st.int);
+    st.int = setInterval(function () {
+      st.remaining -= 1;
+      if (st.remaining <= 0) {
+        st.remaining = 0;
+        stopTimer(g);
+      }
+      renderTimer();
+    }, 1000);
+    renderTimer();
+  }
+  function enterTimer(el) {
+    var g = el.getAttribute('data-timer');
+    if (!g) { activeTimerGroup = null; timerChip.hidden = true; return; }
+    if (!timers[g]) {
+      var mins = parseFloat(el.getAttribute('data-minutes') || '10');
+      timers[g] = { total: Math.round(mins * 60), remaining: Math.round(mins * 60), running: false, int: null };
+    }
+    Object.keys(timers).forEach(function (k) { if (k !== g && timers[k].running) stopTimer(k); });
+    activeTimerGroup = g;
+    timerChip.hidden = false;
+    renderTimer();
+  }
+  timerToggle.addEventListener('click', function () {
+    if (!activeTimerGroup) return;
+    var st = timers[activeTimerGroup];
+    if (st.running) stopTimer(activeTimerGroup); else startTimer(activeTimerGroup);
+    renderTimer();
+  });
+  timerReset.addEventListener('click', function () {
+    if (!activeTimerGroup) return;
+    stopTimer(activeTimerGroup);
+    var st = timers[activeTimerGroup];
+    st.remaining = st.total;
+    renderTimer();
+  });
+
+  /* ---------- notes ---------- */
+  function setNotes(v) {
+    notesOpen = !!v;
+    notesPanel.classList.toggle('open', notesOpen);
+    notesPanel.setAttribute('aria-hidden', notesOpen ? 'false' : 'true');
+  }
+  notesBtn.addEventListener('click', function () { setNotes(!notesOpen); });
+  notesClose.addEventListener('click', function () { setNotes(false); });
+
+  /* ---------- map ---------- */
+  var STAGE_LABELS = {
+    '0': 'פתיחה ומפת השיעור',
+    '1': 'שלב 1 · מהי למידת מכונה?',
+    '2': 'שלב 2 · פוגשים את המודל',
+    '3': 'שלב 3 · שלוש משימות קידוד',
+    '4': 'שלב 4 · טעויות הן חלק מהלמידה',
+    '5': 'שלב 5 · משתפים וסוגרים',
+    'a': 'נספח למורה'
+  };
+  function buildMap() {
+    var groups = {}, order = [];
+    slides.forEach(function (s, i) {
+      var st = s.getAttribute('data-stage') || '0';
+      if (!groups[st]) { groups[st] = []; order.push(st); }
+      groups[st].push({ i: i, title: s.getAttribute('data-title') || ('שקופית ' + (i + 1)) });
+    });
+    var html = '';
+    order.forEach(function (st) {
+      html += '<div class="map-stage">' + (STAGE_LABELS[st] || st) + '</div><div class="map-items">';
+      groups[st].forEach(function (x) {
+        html += '<button type="button" class="map-item' + (x.i === cur ? ' cur' : '') + '" data-goto="' + x.i + '"><span class="mi-num">' + (x.i + 1) + '</span><span dir="auto">' + x.title + '</span></button>';
+      });
+      html += '</div>';
+    });
+    mapList.innerHTML = html;
+  }
+  function openMap() { mapOpen = true; buildMap(); mapOverlay.classList.add('open'); }
+  function closeMap() { mapOpen = false; mapOverlay.classList.remove('open'); }
+  mapBtn.addEventListener('click', openMap);
+  mapClose.addEventListener('click', closeMap);
+  mapOverlay.addEventListener('click', function (e) { if (e.target === mapOverlay) closeMap(); });
+  mapList.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-goto]');
+    if (!b) return;
+    closeMap();
+    goTo(parseInt(b.getAttribute('data-goto'), 10));
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-goto]');
+    if (!b || b.closest('#mapList')) return;
+    goTo(parseInt(b.getAttribute('data-goto'), 10));
+  });
+
+  /* ---------- fullscreen ---------- */
+  function toggleFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      } else if (document.exitFullscreen) document.exitFullscreen();
+    } catch (err) {}
+  }
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  /* ---------- navigation ---------- */
+  function updateUI() {
+    var el = slides[cur];
+    if (!el) return;
+    var sc = el.style.getPropertyValue('--sc') || '#FFD24A';
+    stageChip.style.setProperty('--sc', sc);
+    stageChipText.textContent = el.getAttribute('data-chip') || '';
+    progressFill.style.width = (((cur + 1) / total) * 100) + '%';
+    slideCounter.innerHTML = 'שקופית <b>' + (cur + 1) + '</b> מתוך ' + total;
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === total - 1;
+    Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === cur); });
+    var n = el.querySelector('.slide-note');
+    notesTitle.textContent = 'הערות למורה · שקופית ' + (cur + 1);
+    notesBody.textContent = n ? n.textContent.trim() : '';
+    enterTimer(el);
+    if (mapOpen) buildMap();
+  }
+
+  function goTo(i, fromHash) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === cur && !fromHash) return;
+    var prevEl = slides[cur];
+    if (prevEl) {
+      if (prevEl === demoSlide && window.__resetDemo) window.__resetDemo();
+      prevEl.querySelectorAll('video').forEach(function (v) { try { v.pause(); } catch (e) {} });
+      prevEl.classList.remove('active');
+    }
+    cur = i;
+    var el = slides[cur];
+    el.classList.add('active');
+    el.scrollTop = 0;
+    updateUI();
+    try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+  }
+  prevBtn.addEventListener('click', function () { goTo(cur - 1); });
+  nextBtn.addEventListener('click', function () { goTo(cur + 1); });
+  var startBtn = $('#startBtn');
+  if (startBtn) startBtn.addEventListener('click', function () { goTo(cur + 1); });
+  var coverMapBtn = $('#coverMapBtn');
+  if (coverMapBtn) coverMapBtn.addEventListener('click', openMap);
+  var restartBtn = $('#restartBtn');
+  if (restartBtn) restartBtn.addEventListener('click', function () { goTo(0); });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    var typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    if (typing) { if (e.key === 'Escape') t.blur(); return; }
+    if (e.key === 'Escape') {
+      if (mapOpen) { closeMap(); e.preventDefault(); }
+      else if (notesOpen) { setNotes(false); e.preventDefault(); }
+      return;
+    }
+    if (mapOpen) { if (e.key === 'm' || e.key === 'M') { closeMap(); e.preventDefault(); } return; }
+    if (e.key === 'm' || e.key === 'M') { e.preventDefault(); openMap(); return; }
+    if (e.key === 'n' || e.key === 'N') { e.preventDefault(); setNotes(!notesOpen); return; }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); return; }
+    var interactive = t && t.closest && t.closest('button,a,[role="button"],.pt');
+    var isSpace = e.key === ' ' || e.key === 'Spacebar';
+    if (isSpace && interactive) return;
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown' || (isSpace && !e.shiftKey)) { e.preventDefault(); goTo(cur + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp' || (isSpace && e.shiftKey) || e.key === 'Backspace') { e.preventDefault(); goTo(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+  });
+
+  window.addEventListener('hashchange', function () {
+    var h = parseInt((location.hash || '').replace('#', ''), 10);
+    if (h >= 1 && h <= total && h - 1 !== cur) goTo(h - 1, true);
+  });
+
+  /* ---------- flip cards ---------- */
+  $$('.flip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var on = btn.classList.toggle('flipped');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- big message loop ---------- */
+  var LOOP_TEXT = {
+    examples: 'מראים למכונה הרבה דוגמאות – כלבים מכל הצבעים והגדלים, ידיים בתנוחות שונות.',
+    model: 'המודל מחפש דפוסים בדוגמאות: מה משותף לכל הדוגמאות האלה?',
+    predict: 'הוא מנחש: „זה כלב” או „זו אצבע מורה”. לפעמים צודק, לפעמים טועה.',
+    fix: 'טעה? מתקנים – והמודל משפר את החיזויים שלו. ואז חוזרים לדוגמאות.'
+  };
+  var loopSteps = $$('.loop-step');
+  var loopDesc = $('#loopDesc');
+  loopSteps.forEach(function (b) {
+    b.addEventListener('click', function () {
+      loopSteps.forEach(function (x) { x.classList.toggle('on', x === b); });
+      loopDesc.classList.add('flash');
+      setTimeout(function () { loopDesc.textContent = LOOP_TEXT[b.getAttribute('data-key')] || ''; loopDesc.classList.remove('flash'); }, 120);
+    });
+  });
+
+  /* ---------- setup checklist ---------- */
+  (function initSetup() {
+    var items = $$('#setupList .check-item');
+    var count = $('#setupCount');
+    var bar = $('#setupBar');
+    if (!items.length) return;
+    function update() {
+      var done = items.filter(function (x) { return x.classList.contains('done'); }).length;
+      count.textContent = done + ' / ' + items.length + (done === items.length ? ' · מוכנים!' : '');
+      bar.style.width = ((done / items.length) * 100) + '%';
+    }
+    items.forEach(function (item) {
+      function toggle() { item.classList.toggle('done'); update(); }
+      item.addEventListener('click', function (e) { if (e.target.closest('a')) return; toggle(); });
+      item.addEventListener('keydown', function (e) {
+        if (e.target !== item) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); }
+      });
+      var a = item.querySelector('a');
+      if (a) a.addEventListener('click', function (e) { e.stopPropagation(); });
+    });
+    update();
+  })();
+
+  /* ---------- hand explorer ---------- */
+  var GROUPS = {
+    wrist: { name: 'פרק כף היד', range: '1', color: '#FFD24A' },
+    thumb: { name: 'אגודל', range: '2–5', color: '#FF8FB1' },
+    index: { name: 'אצבע מורה', range: '6–9', color: '#22D3EE' },
+    middle: { name: 'אצבע אמצעית', range: '10–13', color: '#A78BFA' },
+    ring: { name: 'קמיצה', range: '14–17', color: '#34D399' },
+    pinky: { name: 'זרת', range: '18–21', color: '#FB923C' }
+  };
+  var LM = [
+    { id: 1, x: 200, y: 420, g: 'wrist', name: 'פרק כף היד' },
+    { id: 2, x: 150, y: 382, g: 'thumb', name: 'בסיס האגודל' },
+    { id: 3, x: 112, y: 352, g: 'thumb', name: 'מפרק האגודל' },
+    { id: 4, x: 82, y: 318, g: 'thumb', name: 'מפרק עליון באגודל' },
+    { id: 5, x: 60, y: 282, g: 'thumb', name: 'קצה האגודל' },
+    { id: 6, x: 152, y: 312, g: 'index', name: 'בסיס האצבע המורה' },
+    { id: 7, x: 146, y: 252, g: 'index', name: 'מפרק אמצעי – אצבע מורה' },
+    { id: 8, x: 141, y: 206, g: 'index', name: 'מפרק עליון – אצבע מורה' },
+    { id: 9, x: 137, y: 166, g: 'index', name: 'קצה האצבע המורה' },
+    { id: 10, x: 196, y: 302, g: 'middle', name: 'בסיס האצבע האמצעית' },
+    { id: 11, x: 197, y: 232, g: 'middle', name: 'מפרק אמצעי – אצבע אמצעית' },
+    { id: 12, x: 198, y: 184, g: 'middle', name: 'מפרק עליון – אצבע אמצעית' },
+    { id: 13, x: 199, y: 136, g: 'middle', name: 'קצה האצבע האמצעית' },
+    { id: 14, x: 240, y: 310, g: 'ring', name: 'בסיס הקמיצה' },
+    { id: 15, x: 247, y: 240, g: 'ring', name: 'מפרק אמצעי – קמיצה' },
+    { id: 16, x: 252, y: 192, g: 'ring', name: 'מפרק עליון – קמיצה' },
+    { id: 17, x: 257, y: 152, g: 'ring', name: 'קצה הקמיצה' },
+    { id: 18, x: 284, y: 332, g: 'pinky', name: 'בסיס הזרת' },
+    { id: 19, x: 300, y: 272, g: 'pinky', name: 'מפרק אמצעי – זרת' },
+    { id: 20, x: 310, y: 230, g: 'pinky', name: 'מפרק עליון – זרת' },
+    { id: 21, x: 319, y: 194, g: 'pinky', name: 'קצה הזרת' }
+  ];
+  var BONES = [[1, 2], [2, 3], [3, 4], [4, 5], [1, 6], [6, 7], [7, 8], [8, 9], [6, 10], [10, 11], [11, 12], [12, 13], [10, 14], [14, 15], [15, 16], [16, 17], [14, 18], [18, 19], [19, 20], [20, 21], [1, 18]];
+  var FINGERS = [[2, 3, 4, 5], [6, 7, 8, 9], [10, 11, 12, 13], [14, 15, 16, 17], [18, 19, 20, 21]];
+
+  function renderHand(svg, isStatic) {
+    var parts = [];
+    parts.push('<path class="palm" d="M150 410 C126 378 128 330 152 305 C185 275 250 275 284 305 C304 332 300 382 268 410 C238 429 182 431 150 410 Z"/>');
+    FINGERS.forEach(function (chain) {
+      var pts = chain.map(function (id) { var l = LM[id - 1]; return l.x + ',' + l.y; }).join(' ');
+      parts.push('<polyline class="finger" points="' + pts + '"/>');
+      parts.push('<polyline class="finger-hi" points="' + pts + '"/>');
+    });
+    BONES.forEach(function (pair) {
+      var A = LM[pair[0] - 1], B = LM[pair[1] - 1];
+      parts.push('<line class="bone" data-g="' + A.g + '" x1="' + A.x + '" y1="' + A.y + '" x2="' + B.x + '" y2="' + B.y + '" stroke="' + GROUPS[A.g].color + '"/>');
+    });
+    LM.forEach(function (l) {
+      var c = GROUPS[l.g].color;
+      var interact = isStatic ? '' : ' tabindex="0" role="button" aria-label="נקודה ' + l.id + ': ' + l.name + '"';
+      parts.push('<g class="pt" data-id="' + l.id + '"' + interact + '><circle class="halo" cx="' + l.x + '" cy="' + l.y + '" r="20" fill="' + c + '"/><circle class="core" cx="' + l.x + '" cy="' + l.y + '" r="12" fill="' + c + '"/><text x="' + l.x + '" y="' + (l.y + 1) + '" text-anchor="middle" dominant-baseline="central">' + l.id + '</text></g>');
+    });
+    svg.innerHTML = parts.join('');
+  }
+
+  (function initHandLab() {
+    var coverSvg = $('#coverHand');
+    if (coverSvg) renderHand(coverSvg, true);
+    var svg = $('#handSvg');
+    if (!svg) return;
+    renderHand(svg, false);
+    var pts = $$('.pt', svg);
+    var bones = $$('.bone', svg);
+    var explorePanel = $('#explorePanel');
+    var quizPanel = $('#quizPanel');
+    var ptNum = $('#ptNum'), ptName = $('#ptName'), ptGroup = $('#ptGroup');
+    var ptX = $('#ptX'), ptY = $('#ptY'), ptZ = $('#ptZ'), ptBlocks = $('#ptBlocks');
+    var quizCount = $('#quizCount'), quizPrompt = $('#quizPrompt'), quizFeedback = $('#quizFeedback'), quizAgain = $('#quizAgain');
+    var modeBtns = $$('.mode-switch button');
+    var mode = 'explore';
+    var quizTargets = [9, 1, 17, 5, 13, 21];
+    var quizIdx = 0;
+    var quizLocked = false;
+
+    function byId(id) { return pts.filter(function (p) { return parseInt(p.getAttribute('data-id'), 10) === id; })[0]; }
+
+    function paint(id) {
+      pts.forEach(function (p) {
+        var on = parseInt(p.getAttribute('data-id'), 10) === id;
+        p.classList.toggle('sel', on);
+        p.classList.toggle('dim', id !== null && !on);
+      });
+      bones.forEach(function (b) {
+        b.classList.toggle('dim', id !== null && b.getAttribute('data-g') !== LM[id - 1].g);
+      });
+    }
+    function showInfo(id) {
+      var l = LM[id - 1], g = GROUPS[l.g];
+      ptNum.textContent = l.id;
+      ptNum.style.setProperty('--c', g.color);
+      ptName.textContent = l.name;
+      ptGroup.textContent = g.name + ' · נקודות ' + g.range;
+      var x = Math.round((l.x - 200) * 1.08);
+      var y = Math.round((300 - l.y) * 0.72);
+      var z = Math.round(25 - (l.id % 5) * 7 + (l.g === 'thumb' ? 12 : 0));
+      ptX.textContent = String(x);
+      ptY.textContent = String(y);
+      ptZ.textContent = String(z);
+      if (id === 9) {
+        ptBlocks.innerHTML = 'בסקראץ׳: <span class="rep hp">x of index finger (9)</span><span class="rep hp">y of index finger (9)</span>';
+      } else {
+        ptBlocks.innerHTML = 'בסקראץ׳: לכל נקודה חוזרים שלושה מספרים – <span class="rep" style="background:#F27D16">x</span> <span class="rep" style="background:#F27D16">y</span> <span class="rep" style="background:#F27D16">z</span>';
+      }
+    }
+
+    function updateQuiz() {
+      if (quizIdx >= quizTargets.length) {
+        quizCount.textContent = 'נמצאו ' + quizTargets.length + ' מתוך ' + quizTargets.length;
+        quizPrompt.innerHTML = '<span class="hl">כל הכבוד!</span> מצאתם את כל 6 הנקודות.';
+        quizFeedback.textContent = 'אלופי הנקודות! 🏆 אפשר לשחק שוב או לחזור למצב „חוקרים”.';
+        quizFeedback.className = 'quiz-feedback good';
+        quizAgain.hidden = false;
+        return;
+      }
+      var id = quizTargets[quizIdx];
+      quizCount.textContent = 'נמצאו ' + quizIdx + ' מתוך ' + quizTargets.length;
+      quizPrompt.innerHTML = 'מצאו את נקודה <span class="hl">' + id + '</span> – ' + LM[id - 1].name;
+      quizFeedback.textContent = 'הקישו על הנקודה המתאימה על היד שמולך.';
+      quizFeedback.className = 'quiz-feedback';
+    }
+
+    function startQuiz() {
+      quizIdx = 0;
+      quizLocked = false;
+      pts.forEach(function (p) { p.classList.remove('found', 'wrong', 'sel', 'dim'); });
+      bones.forEach(function (b) { b.classList.remove('dim'); });
+      quizAgain.hidden = true;
+      updateQuiz();
+    }
+
+    function quizClick(id) {
+      if (quizLocked || quizIdx >= quizTargets.length) return;
+      var target = quizTargets[quizIdx];
+      var p = byId(id);
+      if (id === target) {
+        quizLocked = true;
+        p.classList.add('found');
+        quizFeedback.textContent = 'מצאת! זו נקודה ' + id + ' – ' + LM[id - 1].name + '.';
+        quizFeedback.className = 'quiz-feedback good';
+        quizIdx += 1;
+        setTimeout(function () { quizLocked = false; updateQuiz(); }, 900);
+      } else {
+        p.classList.add('wrong');
+        quizFeedback.textContent = 'כמעט! זו נקודה ' + id + ' – ' + LM[id - 1].name + '. נסו שוב.';
+        quizFeedback.className = 'quiz-feedback bad';
+        setTimeout(function () { p.classList.remove('wrong'); }, 450);
+      }
+    }
+
+    function setMode(m) {
+      mode = m;
+      modeBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === m); });
+      var quiz = (m === 'quiz');
+      explorePanel.classList.toggle('off', quiz);
+      quizPanel.classList.toggle('on', quiz);
+      svg.classList.toggle('quiz', quiz);
+      if (quiz) {
+        paint(null);
+        startQuiz();
+      } else {
+        quizAgain.hidden = true;
+        pts.forEach(function (p) { p.classList.remove('found', 'wrong'); });
+        paint(9);
+        showInfo(9);
+      }
+    }
+
+    pts.forEach(function (p) {
+      var id = parseInt(p.getAttribute('data-id'), 10);
+      p.addEventListener('mouseenter', function () {
+        if (mode === 'explore') { paint(id); showInfo(id); }
+      });
+      p.addEventListener('focus', function () {
+        if (mode === 'explore') { paint(id); showInfo(id); }
+      });
+      p.addEventListener('click', function () {
+        if (mode === 'explore') { paint(id); showInfo(id); } else { quizClick(id); }
+      });
+      p.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); e.stopPropagation();
+          if (mode === 'explore') { paint(id); showInfo(id); } else { quizClick(id); }
+        }
+      });
+    });
+    modeBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+    });
+    quizAgain.addEventListener('click', function () { startQuiz(); });
+    paint(9);
+    showInfo(9);
+  })();
+
+  /* ---------- reveal cards & challenges ---------- */
+  $$('.reveal-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var c = btn.closest('.reveal-card');
+      var open = c.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  $$('.challenge').forEach(function (b) {
+    b.addEventListener('click', function () { b.classList.toggle('open'); });
+  });
+
+  /* ---------- block puzzle ---------- */
+  (function initPuzzle() {
+    var build = $('#pzBuild');
+    var bankEl = $('#pzBank');
+    var hint = $('#pzHint');
+    var done = $('#pzDone');
+    var resetBtn = $('#pzReset');
+    if (!build || !bankEl) return;
+    var BLOCKS = {
+      flag: { cls: 'ev', html: '<span class="blk-ico">⚑</span> כשעל הדגל נלחץ' },
+      show: { cls: 'lo', html: 'הצג' },
+      size: { cls: 'lo', html: 'קבע גודל ל- (30)' },
+      forever: { cls: 'ct', html: 'לעולמים' },
+      goto: { cls: 'mo', html: 'קפוץ אל x: <span class="rep hp">x of index finger (9)</span> y: <span class="rep hp">y of index finger (9)</span>' }
+    };
+    var EMPTY = '<div class="pz-empty">לחצו על הבלוקים והם יסתדרו כאן לפי הסדר הנכון.</div>';
+    var placed = [];
+    var bank = [];
+
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function allowedNext() {
+      if (placed.indexOf('flag') === -1) return ['flag'];
+      var looks = ['show', 'size'].filter(function (k) { return placed.indexOf(k) !== -1; });
+      if (looks.length < 2) return ['show', 'size'].filter(function (k) { return placed.indexOf(k) === -1; });
+      if (placed.indexOf('forever') === -1) return ['forever'];
+      if (placed.indexOf('goto') === -1) return ['goto'];
+      return [];
+    }
+
+    function stackHTML() {
+      var html = '', inLoop = false;
+      placed.forEach(function (k) {
+        if (k === 'forever') {
+          html += '<div class="cblock"><div class="cb-head">לעולמים</div><div class="cb-body">';
+          inLoop = true;
+        } else {
+          html += '<div class="sb ' + BLOCKS[k].cls + '">' + BLOCKS[k].html + '</div>';
+        }
+      });
+      if (inLoop) html += '</div></div>';
+      return html;
+    }
+
+    function render() {
+      if (placed.length === 0) {
+        build.classList.remove('has');
+        build.innerHTML = EMPTY;
+      } else {
+        build.classList.add('has');
+        build.innerHTML = '<div class="scratch">' + stackHTML() + '</div>';
+      }
+      bankEl.innerHTML = bank.map(function (k) {
+        return '<button type="button" class="pz-block sb ' + BLOCKS[k].cls + '" data-key="' + k + '">' + BLOCKS[k].html + '</button>';
+      }).join('');
+      updateHint();
+    }
+
+    function updateHint() {
+      hint.classList.remove('good');
+      done.classList.remove('on');
+      if (placed.indexOf('flag') === -1) {
+        hint.textContent = 'מה קורה ראשון? לחצו על הבלוק הראשון.';
+      } else if (placed.length === 1) {
+        hint.textContent = 'מצוין! מה צריך לקרות לפני הלולאה? יש כאן שני בלוקים.';
+      } else {
+        var looks = ['show', 'size'].filter(function (k) { return placed.indexOf(k) !== -1; }).length;
+        if (looks < 2) hint.textContent = 'עוד בלוק אחד מהצמד הזה.';
+        else if (placed.indexOf('forever') === -1) hint.textContent = 'עכשיו – מה חוזר שוב ושוב?';
+        else if (placed.indexOf('goto') === -1) hint.textContent = 'ואיזה בלוק נכנס בפנים?';
+        else {
+          hint.textContent = 'מעולה! הספרייט יוצג, יוקטן, ובכל פריים יקפוץ לנקודת הקצה של האצבע.';
+          hint.classList.add('good');
+          done.classList.add('on');
+        }
+      }
+    }
+
+    function wrongHint(k) {
+      if ((k === 'show' || k === 'size' || k === 'forever' || k === 'goto') && placed.indexOf('flag') === -1) return 'קודם צריך להתחיל את הסקריפט: איזה בלוק מפעיל הכול?';
+      if (k === 'goto' && placed.indexOf('forever') === -1) return 'כמעט! „קפוץ אל” נכנס רק אחרי שהלולאה מתחילה.';
+      if (k === 'forever' && placed.length < 3) return 'עוד לא – קודם הספרייט צריך להופיע ולהיות בגודל המתאים.';
+      return 'עוד לא – נסו שוב לפי הסדר.';
+    }
+
+    bankEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pz-block');
+      if (!btn) return;
+      var k = btn.getAttribute('data-key');
+      if (allowedNext().indexOf(k) !== -1) {
+        placed.push(k);
+        bank = bank.filter(function (x) { return x !== k; });
+        render();
+      } else {
+        btn.classList.remove('shake');
+        void btn.offsetWidth;
+        btn.classList.add('shake');
+        setTimeout(function () { btn.classList.remove('shake'); }, 460);
+        hint.textContent = wrongHint(k);
+        hint.classList.remove('good');
+      }
+    });
+
+    resetBtn.addEventListener('click', function () {
+      placed = [];
+      bank = shuffle(['flag', 'show', 'size', 'forever', 'goto']);
+      done.classList.remove('on');
+      render();
+    });
+
+    bank = shuffle(['flag', 'show', 'size', 'forever', 'goto']);
+    render();
+  })();
+
+  /* ---------- star-catcher demo ---------- */
+  (function initDemo() {
+    var arena = $('#demoArena');
+    if (!arena) return;
+    demoSlide = arena.closest('.slide');
+    var star = $('#demoStar'), finger = $('#demoFinger');
+    var scoreEl = $('#demoScore'), timeEl = $('#demoTime');
+    var overlay = $('#demoOverlay'), title = $('#demoTitle'), sub = $('#demoSub'), startBtn = $('#demoStart');
+    var running = false, score = 0, timeLeft = 30, tick = null, starX = 0, starY = 0, lastHit = 0;
+    var DURATION = 30;
+
+    function randStar() {
+      var w = arena.clientWidth, h = arena.clientHeight;
+      var m = 46;
+      starX = m + Math.random() * Math.max(10, w - 2 * m);
+      starY = m + 16 + Math.random() * Math.max(10, h - 2 * m - 16);
+      star.style.left = starX + 'px';
+      star.style.top = starY + 'px';
+    }
+    function setFinger(x, y) {
+      finger.style.left = x + 'px';
+      finger.style.top = y + 'px';
+      finger.classList.add('on');
+    }
+    function pop(txt, x, y) {
+      var p = document.createElement('div');
+      p.className = 'demo-pop'; p.textContent = txt;
+      p.style.left = x + 'px'; p.style.top = y + 'px';
+      arena.appendChild(p);
+      setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 760);
+    }
+    function hit() {
+      score += 1; scoreEl.textContent = String(score);
+      pop('+1', starX, starY);
+      randStar();
+    }
+    function onMove(e) {
+      if (!running) return;
+      var r = arena.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      setFinger(x, y);
+      var dx = x - starX, dy = y - starY;
+      var now = Date.now();
+      if (dx * dx + dy * dy < 46 * 46 && now - lastHit > 180) { lastHit = now; hit(); }
+    }
+    arena.addEventListener('pointermove', onMove);
+    arena.addEventListener('pointerdown', onMove);
+
+    function finish() {
+      running = false;
+      if (tick) { clearInterval(tick); tick = null; }
+      title.textContent = 'הזמן נגמר!';
+      sub.innerHTML = 'הניקוד שלכם: <b style="color:#FFD24A;font-size:1.35em">' + score + '</b> נקודות. נסו שוב – או עברו לבנות את המשחק בסקראץ׳.';
+      startBtn.textContent = '🔁 שחקו שוב';
+      overlay.classList.remove('hide');
+    }
+    function start() {
+      score = 0; timeLeft = DURATION; lastHit = 0;
+      scoreEl.textContent = '0'; timeEl.textContent = String(timeLeft);
+      overlay.classList.add('hide');
+      running = true;
+      randStar();
+      var r = arena.getBoundingClientRect();
+      setFinger(r.width / 2, r.height / 2);
+      if (tick) clearInterval(tick);
+      tick = setInterval(function () {
+        if (!running) return;
+        timeLeft -= 1;
+        timeEl.textContent = String(Math.max(0, timeLeft));
+        if (timeLeft <= 0) finish();
+      }, 1000);
+    }
+    startBtn.addEventListener('click', start);
+
+    window.__resetDemo = function () {
+      running = false;
+      if (tick) { clearInterval(tick); tick = null; }
+      score = 0; timeLeft = DURATION;
+      scoreEl.textContent = '0'; timeEl.textContent = String(DURATION);
+      finger.classList.remove('on');
+      overlay.classList.remove('hide');
+      title.textContent = 'מוכנים?';
+      sub.textContent = 'הזיזו את הסמן או האצבע על המסך. כאן העכבר ממלא את תפקיד האצבע – בכיתה זה יהיה השרביט שלכם.';
+      startBtn.textContent = '▶ הפעילו את הדמו';
+      randStar();
+    };
+    window.addEventListener('resize', function () { if (!running) randStar(); });
+    randStar();
+  })();
+
+  /* ---------- exit ticket ---------- */
+  (function initExit() {
+    var e1 = $('#et1'), e2 = $('#et2'), e3 = $('#et3'), nameInput = $('#etName');
+    var build = $('#etBuild'), copyBtn = $('#etCopy'), dl = $('#etDownload');
+    var msg = $('#etMsg'), placeholder = $('#etPlaceholder'), answers = $('#etAnswers');
+    var a1 = $('#etA1'), a2 = $('#etA2'), a3 = $('#etA3'), nameShow = $('#etNameShow');
+    if (!build) return;
+    var ready = false, plain = '';
+    function setMsg(t, cls) { msg.textContent = t; msg.className = 'et-msg' + (cls ? ' ' + cls : ''); }
+    [e1, e2, e3].forEach(function (t) { t.addEventListener('input', function () { t.classList.remove('err'); }); });
+
+    build.addEventListener('click', function () {
+      var v1 = e1.value.trim(), v2 = e2.value.trim(), v3 = e3.value.trim();
+      [e1, e2, e3].forEach(function (t) { t.classList.remove('err'); });
+      if (!v1 && !v2 && !v3) {
+        [e1, e2, e3].forEach(function (t) { t.classList.add('err'); });
+        setMsg('כתבו לפחות משפט אחד בכרטיס – ואז לחצו שוב.', 'bad');
+        e1.focus();
+        return;
+      }
+      var nm = nameInput.value.trim();
+      a1.textContent = v1 || '—'; a2.textContent = v2 || '—'; a3.textContent = v3 || '—';
+      if (nm) { nameShow.hidden = false; nameShow.textContent = 'שלום, ' + nm + '!'; } else { nameShow.hidden = true; }
+      placeholder.hidden = true;
+      answers.hidden = false;
+      ready = true;
+      copyBtn.disabled = false; dl.disabled = false;
+      plain = 'כרטיס יציאה – היד שלי מפעילה את המכונה\n' + (nm ? 'שם: ' + nm + '\n' : '') + '\n1. למדתי ש… ' + (v1 || '—') + '\n2. הפתיע אותי ש… ' + (v2 || '—') + '\n3. עדיין שאלה לי… ' + (v3 || '—');
+      setMsg('הכרטיס מוכן! אפשר להעתיק או להוריד קובץ.', 'good');
+    });
+
+    copyBtn.addEventListener('click', function () {
+      if (!ready) return;
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = plain;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      function done(ok) { setMsg(ok ? 'הכרטיס הועתק! אפשר להדביק אותו בצ׳אט או במייל.' : 'לא הצלחנו להעתיק אוטומטית – אפשר לסמן את הטקסט ידנית.', ok ? 'good' : 'bad'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plain).then(function () { done(true); }, function () { done(fallbackCopy()); });
+      } else { done(fallbackCopy()); }
+    });
+
+    dl.addEventListener('click', function () {
+      if (!ready) return;
+      var blob = new Blob([plain], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'כרטיס-יציאה-היד-שלי-מפעילה-את-המכונה.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+      setMsg('הקובץ הורד!', 'good');
+    });
+  })();
+
+  /* ---------- start ---------- */
+  var startIndex = 0;
+  var h0 = parseInt((location.hash || '').replace('#', ''), 10);
+  if (h0 >= 1 && h0 <= total) {
+    startIndex = h0 - 1;
+    if (startIndex !== 0) {
+      slides[0].classList.remove('active');
+      slides[startIndex].classList.add('active');
+    }
+  }
+  cur = startIndex;
+  updateUI();
+})();
+</script>
+</body>
+</html>
