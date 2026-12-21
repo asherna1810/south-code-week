@@ -438,7 +438,105 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 .exit-mini div{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .exit-mini i{font-style:normal;color:var(--gold);font-weight:900}
 
-/* ---------- finger names in English ---------- */
+/* ---------- x-y simulator ---------- */
+  (function initXYSimulator() {
+    var svg = $('#xyStage');
+    if (!svg) return;
+    var W = 480, H = 360, CX = 240, CY = 180;
+    var state = { x: 90, y: 120 }, dragging = false;
+    var outX = $('#xyOutX'), outY = $('#xyOutY'), outX2 = $('#xyOutX2'), outY2 = $('#xyOutY2');
+    var hintX = $('#xyHintX'), hintY = $('#xyHintY'), blockX = $('#xyBlockX'), blockY = $('#xyBlockY');
+    var sliderX = $('#xySliderX'), sliderY = $('#xySliderY');
+    var presets = $$('.xy-preset');
+    var parts = [], i;
+    parts.push('<defs>'
+      + '<marker id="xyArrowX" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#22C4DE"/></marker>'
+      + '<marker id="xyArrowY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FFD24A"/></marker>'
+      + '</defs>');
+    for (i = 0; i <= 8; i++) { var gx = i * 60; parts.push('<line class="xy-gridline' + (gx === CX ? ' major' : '') + '" x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '"/>'); }
+    for (i = 0; i <= 6; i++) { var gy = i * 60; parts.push('<line class="xy-gridline' + (gy === CY ? ' major' : '') + '" x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '"/>'); }
+    parts.push('<line class="xy-axis-line x" x1="10" y1="180" x2="465" y2="180" marker-end="url(#xyArrowX)"/>');
+    parts.push('<line class="xy-axis-line y" x1="240" y1="350" x2="240" y2="15" marker-end="url(#xyArrowY)"/>');
+    parts.push('<text class="xy-axis-name x" x="462" y="167" text-anchor="end">x</text>');
+    parts.push('<text class="xy-axis-name y" x="251" y="27">y</text>');
+    for (i = -240; i <= 240; i += 60) {
+      if (i === 0) continue;
+      var tx = i + CX, anchor = i === -240 ? 'start' : i === 240 ? 'end' : 'middle', lx = i === -240 ? 5 : i === 240 ? 475 : tx;
+      parts.push('<text class="xy-tick" x="' + lx + '" y="198" text-anchor="' + anchor + '">' + i + '</text>');
+    }
+    for (i = -180; i <= 180; i += 60) {
+      if (i === 0) continue;
+      var ty = CY - i, ly = i === 180 ? 14 : i === -180 ? 352 : ty + 4;
+      parts.push('<text class="xy-tick" x="232" y="' + ly + '" text-anchor="end">' + i + '</text>');
+    }
+    parts.push('<text class="xy-tick origin" x="232" y="172" text-anchor="end">0</text>');
+    parts.push('<g id="xyGuides">'
+      + '<line id="xyGuideX" class="xy-guide x"/><line id="xyGuideY" class="xy-guide y"/>'
+      + '<circle id="xyFootX" class="xy-guide-dot x" r="4.5"/><circle id="xyFootY" class="xy-guide-dot y" r="4.5"/>'
+      + '</g>');
+    parts.push('<g id="xyTagX" class="xy-tag x"><rect x="-46" y="-12" width="92" height="24" rx="9"/><text id="xyTagXt" y="1">x = 90</text></g>');
+    parts.push('<g id="xyTagY" class="xy-tag y"><rect x="-46" y="-12" width="92" height="24" rx="9"/><text id="xyTagYt" y="1">y = 120</text></g>');
+    parts.push('<g id="xyPoint" class="xy-point"><circle class="halo" r="25"/><circle class="core" r="15"/><text y="0">9</text></g>');
+    svg.innerHTML = parts.join('');
+
+    var point = $('#xyPoint', svg), guideX = $('#xyGuideX', svg), guideY = $('#xyGuideY', svg);
+    var footX = $('#xyFootX', svg), footY = $('#xyFootY', svg), tagX = $('#xyTagX', svg), tagY = $('#xyTagY', svg);
+    var tagXt = $('#xyTagXt', svg), tagYt = $('#xyTagYt', svg);
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function dirX(v) { return v > 0 ? 'חיובי · ימינה מהמרכז' : v < 0 ? 'שלילי · שמאלה מהמרכז' : 'במרכז'; }
+    function dirY(v) { return v > 0 ? 'חיובי · למעלה מהמרכז' : v < 0 ? 'שלילי · למטה מהמרכז' : 'במרכז'; }
+    function setXY(nx, ny) {
+      state.x = clamp(Math.round(nx), -240, 240);
+      state.y = clamp(Math.round(ny), -180, 180);
+      var px = state.x + CX, py = CY - state.y;
+      point.setAttribute('transform', 'translate(' + px + ',' + py + ')');
+      guideX.setAttribute('x1', px); guideX.setAttribute('y1', py); guideX.setAttribute('x2', px); guideX.setAttribute('y2', CY);
+      guideY.setAttribute('x1', px); guideY.setAttribute('y1', py); guideY.setAttribute('x2', CX); guideY.setAttribute('y2', py);
+      footX.setAttribute('cx', px); footX.setAttribute('cy', CY);
+      footY.setAttribute('cx', CX); footY.setAttribute('cy', py);
+      tagX.setAttribute('transform', 'translate(' + clamp(px, 48, W - 48) + ',' + (state.y >= 0 ? CY + 24 : CY - 24) + ')');
+      tagY.setAttribute('transform', 'translate(' + (state.x >= 0 ? CX - 56 : CX + 56) + ',' + clamp(py, 18, H - 18) + ')');
+      tagXt.textContent = 'x = ' + state.x; tagYt.textContent = 'y = ' + state.y;
+      outX.textContent = state.x; outY.textContent = state.y;
+      outX2.textContent = state.x; outY2.textContent = state.y;
+      hintX.textContent = dirX(state.x); hintY.textContent = dirY(state.y);
+      hintX.parentElement.classList.toggle('zero', state.x === 0);
+      hintY.parentElement.classList.toggle('zero', state.y === 0);
+      blockX.textContent = state.x; blockY.textContent = state.y;
+      sliderX.value = state.x; sliderY.value = state.y;
+      Array.prototype.forEach.call(presets, function (b) {
+        b.classList.toggle('on', b.getAttribute('data-xy') === state.x + ',' + state.y);
+      });
+    }
+    function fromEvent(e) {
+      var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      var q = p.matrixTransform(svg.getScreenCTM().inverse());
+      setXY(q.x - CX, CY - q.y);
+    }
+    svg.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true; point.classList.add('drag');
+      if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (err) {} }
+      fromEvent(e); e.preventDefault();
+    });
+    svg.addEventListener('pointermove', function (e) { if (dragging) { fromEvent(e); e.preventDefault(); } });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false; point.classList.remove('drag');
+      if (svg.releasePointerCapture) { try { svg.releasePointerCapture(e.pointerId); } catch (err) {} }
+    }
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+    sliderX.addEventListener('input', function () { setXY(parseInt(sliderX.value, 10), state.y); });
+    sliderY.addEventListener('input', function () { setXY(state.x, parseInt(sliderY.value, 10)); });
+    Array.prototype.forEach.call(presets, function (b) {
+      b.addEventListener('click', function () { var a = b.getAttribute('data-xy').split(','); setXY(parseInt(a[0], 10), parseInt(a[1], 10)); });
+    });
+    setXY(state.x, state.y);
+  })();
+
+  /* ---------- finger names in English ---------- */
   (function initFingerNames() {
     var root = $('.fingerlab');
     if (!root) return;
@@ -554,6 +652,70 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 .fi-tip{font-size:12.7px;line-height:1.38;font-weight:600;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:6px 10px}
 .fi-tip strong{color:#EDE9FE}
 @media (max-width:1100px){.fingerlab{grid-template-columns:1fr}.finger-figure{width:min(100%,290px)}.finger-info{min-height:0}}
+
+/* ---------- x-y simulator ---------- */
+.xy-sim{display:grid;grid-template-columns:minmax(320px,1.02fr) minmax(0,.98fr);gap:20px;align-items:stretch}
+.xy-stage-card{padding:12px 12px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:360px;position:relative;overflow:hidden}
+.xy-stage-card::before{content:'';position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(34,196,222,.15),transparent 66%);pointer-events:none}
+.xy-svg{position:relative;z-index:1;width:100%;max-width:480px;height:auto;aspect-ratio:4/3;max-height:min(44vh,360px);border-radius:18px;touch-action:none;cursor:crosshair;user-select:none;display:block;background:radial-gradient(circle at 20% 15%,#241A69,#100B3E 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px -20px rgba(0,0,0,.6)}
+.xy-gridline{stroke:rgba(255,255,255,.075);stroke-width:1}
+.xy-gridline.major{stroke:rgba(255,255,255,.11)}
+.xy-axis-line{stroke-width:2.2;stroke-linecap:round}
+.xy-axis-line.x{stroke:#22C4DE}
+.xy-axis-line.y{stroke:#FFD24A}
+.xy-axis-name{font-weight:900;font-size:18px;font-family:Heebo,Arial,sans-serif}
+.xy-axis-name.x{fill:#22C4DE}
+.xy-axis-name.y{fill:#FFD24A}
+.xy-tick{fill:rgba(226,222,255,.65);font-size:11.5px;font-weight:700;font-family:Heebo,Arial,sans-serif}
+.xy-tick.origin{fill:#fff;font-weight:900}
+.xy-guide{stroke-width:1.6;stroke-dasharray:5 5;opacity:.9}
+.xy-guide.x{stroke:#22C4DE}
+.xy-guide.y{stroke:#FFD24A}
+.xy-guide-dot.x{fill:#22C4DE}
+.xy-guide-dot.y{fill:#FFD24A}
+.xy-point .halo{fill:rgba(34,196,222,.22);stroke:rgba(34,196,222,.55);stroke-width:1.5}
+.xy-point .core{fill:#22D3EE;stroke:#0B0726;stroke-width:2}
+.xy-point text{fill:#0B0726;font-weight:900;font-size:14px;text-anchor:middle;dominant-baseline:central;font-family:Heebo,Arial,sans-serif;pointer-events:none}
+.xy-point{cursor:grab}
+.xy-point.drag{cursor:grabbing}
+.xy-tag rect{fill:#0E0A33;stroke-width:1.4;rx:9;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.xy-tag.x rect{stroke:#22C4DE}
+.xy-tag.y rect{stroke:#FFD24A}
+.xy-tag text{font-size:13px;font-weight:900;text-anchor:middle;dominant-baseline:central;font-family:Heebo,Arial,sans-serif}
+.xy-tag.x text{fill:#A5F3FC}
+.xy-tag.y text{fill:#FDE68A}
+.xy-caption{position:relative;z-index:1;font-size:12px;font-weight:600;color:var(--muted);text-align:center;line-height:1.35}
+.xy-side{display:flex;flex-direction:column;gap:9px}
+.xy-values{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xy-val{border-radius:18px;padding:10px 14px 9px;border:1.5px solid var(--line);background:rgba(255,255,255,.055);position:relative;overflow:hidden}
+.xy-val::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--ac)}
+.xy-val.x{--ac:#22C4DE}
+.xy-val.y{--ac:#FFD24A}
+.xy-val-label{display:block;font-size:13.5px;font-weight:800;color:var(--muted)}
+.xy-val-label b{font-size:15px;color:var(--ac)}
+.xy-val strong{display:block;font-size:clamp(34px,3.2vw,46px);font-weight:900;line-height:1.05;letter-spacing:-.02em;color:#fff;direction:ltr;text-align:right;margin-top:1px}
+.xy-val small{display:block;font-size:12.5px;font-weight:700;color:#D9D4FF;margin-top:1px}
+.xy-val.zero small{color:var(--muted)}
+.xy-controls{padding:11px 15px 12px;display:flex;flex-direction:column;gap:8px}
+.xy-slider-row{display:flex;align-items:center;gap:10px}
+.xy-slider-row label{display:flex;align-items:center;gap:6px;width:92px;flex:none;font-size:13px;font-weight:700;color:var(--muted)}
+.xy-slider-row label b{font-size:17px;font-weight:900;color:#fff}
+.xy-slider-row label span{white-space:nowrap}
+.xy-slider-row input[type=range]{flex:1;min-width:0;accent-color:#22C4DE;cursor:pointer;height:22px;direction:ltr}
+.xy-slider-row.y input[type=range]{accent-color:#FFD24A}
+.xy-slider-row output{width:46px;flex:none;text-align:center;font-weight:900;font-size:15px;color:#0B0726;background:#fff;border-radius:8px;padding:3px 4px;direction:ltr;font-family:Heebo,Arial,sans-serif}
+.xy-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.xy-preset{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:5px 11px;color:#EDE9FE;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s}
+.xy-preset:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.xy-preset.on{border-color:#22C4DE;color:#fff;background:rgba(34,196,222,.15)}
+.xy-block{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 10px;border-radius:16px;background:rgba(76,151,255,.10);border:1px solid rgba(76,151,255,.28)}
+.xy-bk-label{font-size:12.5px;font-weight:800;color:var(--muted)}
+.xy-bk{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#4C97FF,#3373CC);border-radius:10px;padding:6px 12px;color:#fff;font-size:clamp(14px,1.25vw,17px);font-weight:800;box-shadow:0 6px 16px -8px rgba(76,151,255,.8);white-space:nowrap}
+.xy-bk b{font-weight:900;color:#fff}
+.xy-rep{display:inline-block;min-width:52px;text-align:center;background:#fff;color:#0B0726;border-radius:999px;padding:2px 9px;font-weight:900;direction:ltr;font-size:15px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+.xy-tip{font-size:12.8px;line-height:1.4;font-weight:600;color:var(--muted);text-align:center}
+.xy-tip b{color:#EDE9FE}
+@media (max-width:1100px){.xy-sim{grid-template-columns:1fr}.xy-svg{max-height:300px}}
 
 /* ---------- closing ---------- */
 .closing{text-align:center}
@@ -736,19 +898,19 @@ a.visually-table{display:none !important}
         <div class="sc-title">פוגשים את המודל</div>
         <div class="sc-desc">21 נקודות, 63 מספרים – ורואים את זה על היד.</div>
       </button>
-      <button class="stage-card" type="button" data-goto="10" style="--c:#34D399">
+      <button class="stage-card" type="button" data-goto="11" style="--c:#34D399">
         <div class="sc-top"><span class="sc-num">שלב 3</span><span class="sc-time">25 דק׳</span></div>
         <div class="sc-ico">💻</div>
         <div class="sc-title">שלוש משימות קידוד</div>
         <div class="sc-desc">האצבע · לוכד הכוכבים (וציור באוויר – אתגר רשות).</div>
       </button>
-      <button class="stage-card" type="button" data-goto="18" style="--c:#EC4899">
+      <button class="stage-card" type="button" data-goto="19" style="--c:#EC4899">
         <div class="sc-top"><span class="sc-num">שלב 4</span><span class="sc-time">3 דק׳</span></div>
         <div class="sc-ico">🧪</div>
         <div class="sc-title">טעויות הן חלק מהלמידה</div>
         <div class="sc-desc">מנסים להקשות על המודל ומנסחים כללי זהב.</div>
       </button>
-      <button class="stage-card" type="button" data-goto="20" style="--c:#A78BFA">
+      <button class="stage-card" type="button" data-goto="21" style="--c:#A78BFA">
         <div class="sc-top"><span class="sc-num">שלב 5</span><span class="sc-time">4 דק׳</span></div>
         <div class="sc-ico">🏆</div>
         <div class="sc-title">משתפים וסוגרים</div>
@@ -1024,6 +1186,42 @@ a.visually-table{display:none !important}
   <div class="slide-note" hidden>הדגישו את החשבון: 21 נקודות × 3 מספרים (x, y, z) = 63 מספרים בכל פריים. אלה בדיוק המספרים שהסקריפט שלנו בסקראץ׳ יקרא. הראו בבלוקים שכל נקודה מחזירה x או y.</div>
 </section>
 
+<!-- 8B · XY SIMULATOR -->
+<section class="slide" data-stage="2" data-chip="שלב 2 מתוך 5 · סימולטור הצירים x ו־y" data-timer="s2" data-minutes="8" data-title="סימולטור הצירים: x ו־y – גררו את נקודת האצבע" style="--sc:#22C4DE">
+  <div class="wrap">
+    <span class="kicker">שלב 2 · מה המודל מחזיר</span>
+    <h2 class="title">איפה הנקודה? על צירי <span dir="ltr">x</span> ו־<span dir="ltr">y</span></h2>
+    <p class="lead" style="margin-bottom:12px"><strong>גררו את נקודת האצבע</strong> על הבמה – או הזיזו את המחוונים. שני המספרים משתנים ביחד: <span dir="ltr">x</span> אומר כמה ימינה או שמאלה, <span dir="ltr">y</span> אומר כמה למעלה או למטה.</p>
+    <div class="xy-sim">
+      <div class="card xy-stage-card">
+        <svg id="xyStage" class="xy-svg" viewBox="0 0 480 360" role="img" aria-label="מערכת צירים עם נקודת אצבע שאפשר לגרור"></svg>
+        <div class="xy-caption">המסגרת היא הבמה של סקראץ׳: <span dir="ltr">x</span> בין <span dir="ltr">-240</span> ל־<span dir="ltr">240</span>, <span dir="ltr">y</span> בין <span dir="ltr">-180</span> ל־<span dir="ltr">180</span>.</div>
+      </div>
+      <div class="xy-side">
+        <div class="xy-values" aria-live="polite">
+          <div class="xy-val x"><span class="xy-val-label">ציר <b dir="ltr">x</b></span><strong id="xyOutX">90</strong><small id="xyHintX">חיובי · ימינה מהמרכז</small></div>
+          <div class="xy-val y"><span class="xy-val-label">ציר <b dir="ltr">y</b></span><strong id="xyOutY">120</strong><small id="xyHintY">חיובי · למעלה מהמרכז</small></div>
+        </div>
+        <div class="card xy-controls">
+          <div class="xy-slider-row x"><label for="xySliderX"><b dir="ltr">x</b> <span>ימין – שמאל</span></label><input id="xySliderX" type="range" min="-240" max="240" step="1" value="90" dir="ltr" aria-label="ערך ציר x"><output id="xyOutX2" for="xySliderX">90</output></div>
+          <div class="xy-slider-row y"><label for="xySliderY"><b dir="ltr">y</b> <span>למעלה – למטה</span></label><input id="xySliderY" type="range" min="-180" max="180" step="1" value="120" dir="ltr" aria-label="ערך ציר y"><output id="xyOutY2" for="xySliderY">120</output></div>
+          <div class="xy-presets" role="group" aria-label="מיקומים לדוגמה">
+            <button class="xy-preset" type="button" data-xy="0,0">🏠 מרכז (0,0)</button>
+            <button class="xy-preset" type="button" data-xy="180,120">↗ ימין למעלה (180,120)</button>
+            <button class="xy-preset" type="button" data-xy="-180,-120">↙ שמאל למטה (‎-180,‎-120)</button>
+          </div>
+        </div>
+        <div class="xy-block" aria-live="polite">
+          <span class="xy-bk-label">בסקראץ׳:</span>
+          <span class="xy-bk">קפוץ אל <b dir="ltr">x:</b> <span class="xy-rep" id="xyBlockX">90</span> <b dir="ltr">y:</b> <span class="xy-rep" id="xyBlockY">120</span></span>
+        </div>
+        <div class="xy-tip">💡 המספר הראשון הוא תמיד <b dir="ltr">x</b> והשני הוא <b dir="ltr">y</b>. המרכז הוא <span dir="ltr">(0, 0)</span> – שם שני הצירים נפגשים.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>הדגימו את הנקודה על הבמה: קודם במרכז (0,0), אחר כך ימין־למעלה (x=180, y=120) ואז שמאל־למטה (x=-180, y=-120). שאלו: מה קרה לסימן של x כשהיא עברה את ציר y? ומה קרה ל־y כשירדה מתחת לציר x? הזכירו שהמודל מודד מחדש x ו־y בכל פריים, ולכן הספרייט „רודף” אחרי האצבע.</div>
+</section>
+
 <!-- 9 · GESTURES -->
 <section class="slide" data-stage="2" data-chip="שלב 2 מתוך 5 · סורקים את היד" data-timer="s2" data-minutes="8" data-title="נסו עכשיו: ארבע תנוחות יד" style="--sc:#22C4DE">
   <div class="wrap">
@@ -1094,21 +1292,21 @@ a.visually-table{display:none !important}
     <h2 class="title">שלוש משימות קידוד</h2>
     <p class="lead">מתחילים בתנועה פשוטה, מוסיפים צבע – ומסיימים במשחק שלם. <strong>לוחצים על משימה למעבר.</strong></p>
     <div class="mission-grid">
-      <button class="mission" type="button" data-goto="11" style="--c:#4C97FF">
+      <button class="mission" type="button" data-goto="12" style="--c:#4C97FF">
         <div class="m-top"><span class="m-tag">משימה 1</span><span class="m-time">7 דקות</span></div>
         <div class="m-ico">☝️</div>
         <div class="m-title">האצבע שמזיזה ספרייט</div>
         <div class="m-desc">ספרייט קטן שעוקב אחרי קצה האצבע המורה – כאילו האצבע היא העכבר.</div>
         <div class="m-go">לבנות את הבלוקים ←</div>
       </button>
-      <button class="mission" type="button" data-goto="13" style="--c:#0FBD8C">
+      <button class="mission" type="button" data-goto="14" style="--c:#0FBD8C">
         <div class="m-top"><span class="m-tag">משימה 2 · בונוס</span><span class="m-time">אתגר רשות</span></div>
         <div class="m-ico">🖌️</div>
         <div class="m-title">מציירים באוויר</div>
         <div class="m-desc">האצבע המורה הופכת למכחול שמשרטט קווים על הבמה – אתגר רשות למי שסיים מוקדם.</div>
         <div class="m-go">ליצור ציור ←</div>
       </button>
-      <button class="mission" type="button" data-goto="14" style="--c:#FFD24A">
+      <button class="mission" type="button" data-goto="15" style="--c:#FFD24A">
         <div class="m-top"><span class="m-tag">משימה 3</span><span class="m-time">18 דקות</span></div>
         <div class="m-ico">⭐</div>
         <div class="m-title">לוכד הכוכבים</div>
@@ -1130,7 +1328,7 @@ a.visually-table{display:none !important}
       <div class="card pz-panel">
         <div class="pz-label">🧱 הסקריפט נבנה כאן</div>
         <div class="pz-build" id="pzBuild"><div class="pz-empty">לחצו על הבלוקים והם יסתדרו כאן לפי הסדר הנכון.</div></div>
-        <div class="pz-done" id="pzDone">🎉 <b>מעולה!</b> הספרייט יוצג, יוקטן, ובכל פריים יקפוץ לנקודת הקצה של האצבע המורה.<br><button class="btn small gold" type="button" data-goto="12">ממשיכים להסבר ←</button></div>
+        <div class="pz-done" id="pzDone">🎉 <b>מעולה!</b> הספרייט יוצג, יוקטן, ובכל פריים יקפוץ לנקודת הקצה של האצבע המורה.<br><button class="btn small gold" type="button" data-goto="13">ממשיכים להסבר ←</button></div>
       </div>
       <div class="card pz-panel">
         <div class="pz-label">🧩 הבלוקים – באיזה סדר?</div>
@@ -1242,7 +1440,7 @@ a.visually-table{display:none !important}
         <div class="demo-point"><span class="di">⭐</span><span>הכוכב <b>קופץ למקום אקראי</b> אחרי כל נגיעה.</span></div>
         <div class="demo-point"><span class="di">➕</span><span>נגיעה = <b>נקודה אחת</b> וצליל Pop.</span></div>
         <div class="demo-point"><span class="di">⏱</span><span><b>30 שניות</b> – ואז הזמן נגמר ומכריזים על הניקוד.</span></div>
-        <button class="btn small ghost" type="button" data-goto="15" style="align-self:flex-start;margin-top:2px">עוברים לבנייה ←</button>
+        <button class="btn small ghost" type="button" data-goto="16" style="align-self:flex-start;margin-top:2px">עוברים לבנייה ←</button>
       </div>
       <div>
         <div class="demo-arena" id="demoArena" aria-label="דמו אינטראקטיבי למשחק לוכד הכוכבים">
@@ -1496,7 +1694,7 @@ a.visually-table{display:none !important}
           <div><i>2</i> המשחק שבניתי</div>
           <div><i>3</i> המשפט שלי על AI</div>
         </div>
-        <button class="btn small" type="button" data-goto="21" style="align-self:flex-start;margin-top:2px">יוצרים תעודה דיגיטלית ←</button>
+        <button class="btn small" type="button" data-goto="22" style="align-self:flex-start;margin-top:2px">יוצרים תעודה דיגיטלית ←</button>
       </div>
     </div>
   </div>
