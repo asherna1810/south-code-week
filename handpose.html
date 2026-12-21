@@ -47,6 +47,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .topbar{position:fixed;top:0;left:0;right:0;height:68px;z-index:60;display:flex;align-items:center;gap:14px;padding:14px 30px 0;pointer-events:none}
 .topbar>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.brand .brand-gov{height:44px;width:auto;display:block;border-radius:9px;background:#fff;box-shadow:0 8px 20px -12px rgba(0,0,0,.65);flex:0 0 auto}
+.brand .brand-name{display:flex;align-items:center;gap:10px}
 .brand .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 8px 22px -8px rgba(236,72,153,.8);font-size:18px}
 .brand .word{background:linear-gradient(90deg,#fff,#C9C2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{font-weight:600;font-size:12.5px;color:var(--muted);margin-inline-start:2px;letter-spacing:0}
@@ -512,6 +514,7 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 @media (max-width:1100px){
   .slide{padding:82px 30px 72px}
   .brand small{display:none}
+  .brand .brand-gov{height:38px}
   .kbd-hint{display:none}
   .stage-grid{grid-template-columns:repeat(3,1fr)}
   .stage-card{min-height:190px}
@@ -530,7 +533,7 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 @media (max-width:720px){
   .slide{padding:78px 18px 74px}
   .topbar{padding:10px 12px 0;gap:6px}
-  .brand .word{display:none}
+  .brand .brand-name{display:none}
   .stage-chip{font-size:11.5px;padding:6px 10px;max-width:36vw}
   .pillbtn span{display:none}
   .pillbtn{padding:0 10px}
@@ -570,7 +573,7 @@ a.visually-table{display:none !important}
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
 <header class="topbar">
-  <div class="brand"><span class="mark">✦</span><span class="word">CoDarom</span><small>שבוע קודרום</small></div>
+  <div class="brand"><img class="brand-gov" src="https://asherna1810.github.io/south-code-week/assets/logo-ministry.webp" alt="משרד החינוך · מחוז דרום · תקשוב דרום"><span class="brand-name"><span class="mark">✦</span><span class="word">CoDarom</span><small>שבוע קודרום</small></span></div>
   <div class="stage-chip" id="stageChip"><span class="dot"></span><span id="stageChipText">שיעור אינטראקטיבי</span></div>
   <div class="top-actions">
     <div class="timer" id="timerChip" hidden>
