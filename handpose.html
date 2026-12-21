@@ -438,30 +438,49 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 .exit-mini div{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .exit-mini i{font-style:normal;color:var(--gold);font-weight:900}
 
-/* ---------- exit ticket ---------- */
+/* ---------- AI programmer certificate ---------- */
 .exit-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:stretch}
-.et-form{display:flex;flex-direction:column;gap:9px;padding:20px 22px}
+.et-form{display:flex;flex-direction:column;gap:8px;padding:18px 22px}
 .et-field label{display:block;font-size:clamp(14px,1.2vw,17px);font-weight:800;margin-bottom:4px;color:#fff}
-.et-field textarea{width:100%;min-height:58px;resize:vertical;font-family:inherit;font-size:clamp(14.5px,1.2vw,17px);line-height:1.4;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:13px;padding:8px 12px;outline:none;transition:.2s}
-.et-field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,196,222,.14);background:rgba(255,255,255,.1)}
-.et-field textarea.err{border-color:#F87171;box-shadow:0 0 0 4px rgba(248,113,113,.15)}
-.et-name input{width:100%;font-family:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;outline:none}
+.et-field .opt{font-weight:600;color:var(--muted);font-size:.82em}
+.et-field input{width:100%;font-family:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;outline:none;transition:.2s}
+.et-field textarea{width:100%;min-height:50px;resize:vertical;font-family:inherit;font-size:clamp(14.5px,1.2vw,17px);line-height:1.4;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:13px;padding:8px 12px;outline:none;transition:.2s}
+.et-field input:focus,.et-field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,196,222,.14);background:rgba(255,255,255,.1)}
+.et-field input.err,.et-field textarea.err{border-color:#F87171;box-shadow:0 0 0 4px rgba(248,113,113,.15)}
 .et-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:4px}
 .et-msg{font-size:13.5px;font-weight:700;color:var(--muted);min-height:20px}
 .et-msg.good{color:#86EFAC}
 .et-msg.bad{color:#FCA5A5}
-.et-preview{border-radius:24px;padding:2px;background:linear-gradient(135deg,rgba(255,210,74,.85),rgba(236,72,153,.85),rgba(34,196,222,.85));display:flex}
-.et-card{flex:1;border-radius:22px;background:linear-gradient(165deg,#17104A,#0E0A33);padding:20px 24px;display:flex;flex-direction:column;min-height:330px}
-.et-card .et-kicker{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--gold);margin-bottom:4px}
-.et-card h3{font-size:clamp(23px,2.1vw,31px);font-weight:900;margin:0 0 2px;line-height:1.15}
-.et-card .et-sub{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:14px}
-.et-answers{display:flex;flex-direction:column;gap:10px;flex:1}
-.et-ans{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:9px 13px}
-.et-ans span{display:block;font-size:12px;font-weight:800;color:var(--cyan);margin-bottom:2px}
-.et-ans p{margin:0;font-size:clamp(14.5px,1.18vw,17px);line-height:1.4;color:#fff;font-weight:600;white-space:pre-wrap;word-break:break-word}
-.et-placeholder{flex:1;display:grid;place-items:center;text-align:center;color:rgba(189,183,227,.65);font-weight:600;font-size:16px;border:1.5px dashed rgba(255,255,255,.16);border-radius:16px;padding:20px}
-.et-name-show{font-size:14px;font-weight:800;color:var(--gold);margin-bottom:8px}
-.et-date{font-size:12px;color:rgba(189,183,227,.65);margin-top:12px}
+.et-preview{border-radius:24px;padding:2px;background:linear-gradient(135deg,rgba(255,210,74,.9),rgba(236,72,153,.85),rgba(34,196,222,.9));display:flex;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.et-card.cert-card{position:relative;overflow:hidden;flex:1;border-radius:22px;background:radial-gradient(circle at 100% 0%,rgba(124,58,237,.42),transparent 48%),linear-gradient(165deg,#1B1356,#0E0A33 72%);padding:19px 25px 16px;display:flex;flex-direction:column;min-height:330px}
+.et-card.cert-card::before{content:"";position:absolute;inset:9px;border:1.5px solid rgba(255,210,74,.42);border-radius:15px;pointer-events:none}
+.et-card.cert-card::after{content:"";position:absolute;width:180px;height:180px;left:-55px;bottom:-70px;border-radius:50%;background:radial-gradient(circle,rgba(34,196,222,.22),transparent 68%);pointer-events:none}
+.cert-placeholder{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;color:rgba(189,183,227,.72);font-weight:600;font-size:15px;border:1.5px dashed rgba(255,255,255,.15);border-radius:16px;padding:18px}
+.cert-placeholder strong{font-size:clamp(24px,2.1vw,32px);font-weight:900;color:#fff;line-height:1.15}
+.cert-placeholder small{font-size:12.5px;color:var(--muted)}
+.cert-placeholder[hidden],.cert-body[hidden],.cert-class[hidden],.cert-extra[hidden]{display:none!important}
+.cert-body{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+.cert-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:800;color:rgba(255,210,74,.92);letter-spacing:.01em;padding-bottom:7px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cert-title-row{display:flex;align-items:center;gap:12px}
+.cert-seal{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:29px;background:linear-gradient(140deg,#FFE58A,#FFD24A 45%,#F59E0B);box-shadow:0 0 0 4px rgba(255,210,74,.15),0 8px 20px rgba(0,0,0,.35)}
+.cert-seal.big{width:72px;height:72px;font-size:38px;margin-bottom:2px}
+.cert-card .et-kicker{font-size:11.5px;font-weight:800;letter-spacing:.05em;color:var(--gold);margin-bottom:2px}
+.cert-card h3{font-size:clamp(25px,2.35vw,35px);font-weight:900;margin:0;line-height:1.08;letter-spacing:-.01em;color:#FFE28A;background:linear-gradient(90deg,#FFD24A,#FFE9A8 35%,#FFFFFF 62%,#F9A8D4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cert-present{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:9px}
+.cert-name{font-size:clamp(25px,2.35vw,35px);font-weight:900;color:#fff;line-height:1.2;padding:0 0 4px;border-bottom:2px dashed rgba(255,210,74,.45);margin:0 0 7px;text-shadow:0 0 22px rgba(255,210,74,.22);word-break:break-word}
+.cert-class{font-size:12.5px;font-weight:800;color:var(--cyan);margin:-4px 0 5px}
+.cert-line{font-size:clamp(13.2px,1.05vw,15px);line-height:1.42;color:#EDE9FE;font-weight:600;margin-bottom:6px}
+.cert-line strong{color:#fff;font-weight:800}
+.cert-extra{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:11px;padding:5px 11px;font-size:clamp(12.5px,1vw,14px);line-height:1.38;color:#fff;margin-bottom:5px;word-break:break-word}
+.cert-extra b{color:var(--cyan);font-weight:800}
+.cert-extra.quote{color:#DDD6FE;font-weight:600}
+.cert-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 7px}
+.cert-badges span{background:rgba(124,58,237,.24);border:1px solid rgba(167,139,250,.38);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;color:#DDD6FE;white-space:nowrap}
+.cert-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:auto;padding-top:7px;border-top:1px solid rgba(255,255,255,.1)}
+.cert-foot small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.3}
+.cert-foot b{display:block;font-size:13.5px;font-weight:900;color:#fff}
+.cert-sign{text-align:left;max-width:66%}
+.cert-sign b{color:var(--gold);font-size:14px}
 
 /* ---------- closing ---------- */
 .closing{text-align:center}
@@ -660,7 +679,7 @@ a.visually-table{display:none !important}
         <div class="sc-top"><span class="sc-num">שלב 5</span><span class="sc-time">4 דק׳</span></div>
         <div class="sc-ico">🏆</div>
         <div class="sc-title">משתפים וסוגרים</div>
-        <div class="sc-desc">מציגים משחקים וממלאים כרטיס יציאה.</div>
+        <div class="sc-desc">מציגים משחקים ומקבלים תעודת מתכנת AI.</div>
       </button>
     </div>
     <div class="journey" aria-label="מסע הלמידה">
@@ -1345,7 +1364,7 @@ a.visually-table{display:none !important}
 </section>
 
 <!-- 20 · SHARE -->
-<section class="slide" data-stage="5" data-chip="שלב 5 מתוך 5 · משתפים וסוגרים" data-timer="s5" data-minutes="4" data-title="משתפים: מציגים משחקים וממלאים כרטיס יציאה" style="--sc:#A78BFA">
+<section class="slide" data-stage="5" data-chip="שלב 5 מתוך 5 · משתפים וסוגרים" data-timer="s5" data-minutes="4" data-title="משתפים: מציגים משחקים ומעניקים תעודת מתכנת AI" style="--sc:#A78BFA">
   <div class="wrap">
     <span class="kicker">שלב 5 מתוך 5 · 4 דקות</span>
     <h2 class="title">משתפים וסוגרים</h2>
@@ -1357,56 +1376,73 @@ a.visually-table{display:none !important}
         <p style="color:var(--muted);font-size:clamp(14px,1.15vw,16px)">👏 מחיאות כפיים לכל מי שהציג – וגם למי שעבד בקצב שלו.</p>
       </div>
       <div class="card share-card">
-        <div class="share-row"><span class="share-num">2</span><h3>כרטיס יציאה</h3></div>
-        <p>כל תלמיד ממלא שלושה משפטים קצרים – בצ׳אט הפעילות, על דף, או בכרטיס הדיגיטלי:</p>
+        <div class="share-row"><span class="share-num">2</span><h3>תעודת מתכנת AI</h3></div>
+        <p>כל תלמיד ממלא שם, משחק ומשפט על AI – בצ׳אט הפעילות, על דף, או בתעודה הדיגיטלית:</p>
         <div class="exit-mini">
-          <div><i>1</i> למדתי ש…</div>
-          <div><i>2</i> הפתיע אותי ש…</div>
-          <div><i>3</i> עדיין שאלה לי…</div>
+          <div><i>1</i> השם שלי</div>
+          <div><i>2</i> המשחק שבניתי</div>
+          <div><i>3</i> המשפט שלי על AI</div>
         </div>
-        <button class="btn small" type="button" data-goto="20" style="align-self:flex-start;margin-top:2px">ממלאים כרטיס דיגיטלי ←</button>
+        <button class="btn small" type="button" data-goto="20" style="align-self:flex-start;margin-top:2px">יוצרים תעודה דיגיטלית ←</button>
       </div>
     </div>
   </div>
-  <div class="slide-note" hidden>הציגו 2–3 משחקים בהקרנה. אחר כך כל תלמיד ממלא כרטיס יציאה – אפשר גם פיזית על דף. הכרטיס בשקף הבא הוא כלי דיגיטלי נלווה.</div>
+  <div class="slide-note" hidden>הציגו 2–3 משחקים בהקרנה. אחר כך כל תלמיד ממלא את תעודת „מתכנת AI” – אפשר גם פיזית על דף. התעודה בשקף הבא היא כלי דיגיטלי נלווה.</div>
 </section>
 
-<!-- 21 · EXIT TICKET -->
-<section class="slide" data-stage="5" data-chip="שלב 5 מתוך 5 · כרטיס יציאה דיגיטלי" data-timer="s5" data-minutes="4" data-title="כרטיס יציאה דיגיטלי – ממלאים ומעתיקים" style="--sc:#A78BFA">
+<!-- 21 · AI PROGRAMMER CERTIFICATE -->
+<section class="slide" data-stage="5" data-chip="שלב 5 מתוך 5 · תעודת מתכנת AI" data-timer="s5" data-minutes="4" data-title="תעודת מתכנת AI – ממלאים, יוצרים ומעתיקים" style="--sc:#A78BFA">
   <div class="wrap">
-    <span class="kicker">שלב 5 · כרטיס יציאה</span>
-    <h2 class="title">כרטיס יציאה</h2>
-    <p class="lead" style="margin-bottom:14px">שלושה משפטים קצרים בסוף השיעור: <strong>ממלאים, יוצרים כרטיס – ומעתיקים או מורידים.</strong></p>
+    <span class="kicker">שלב 5 · תעודת מתכנת AI</span>
+    <h2 class="title">תעודת מתכנת AI</h2>
+    <p class="lead" style="margin-bottom:14px">בסוף השיעור כל תלמיד ותלמידה מקבלים תעודה אישית: <strong>כותבים שם, יוצרים תעודה – ומעתיקים או מורידים.</strong></p>
     <div class="exit-grid">
       <div class="card et-form">
-        <div class="et-field"><label for="et1"><i style="color:var(--gold);font-style:normal">1.</i> למדתי ש…</label><textarea id="et1" placeholder="היום גיליתי ש…"></textarea></div>
-        <div class="et-field"><label for="et2"><i style="color:var(--gold);font-style:normal">2.</i> הפתיע אותי ש…</label><textarea id="et2" placeholder="לא ציפיתי ש…"></textarea></div>
-        <div class="et-field"><label for="et3"><i style="color:var(--gold);font-style:normal">3.</i> עדיין שאלה לי…</label><textarea id="et3" placeholder="אני עדיין תוהה…"></textarea></div>
-        <div class="et-field et-name"><label for="etName">השם שלי (לא חובה)</label><input id="etName" type="text" maxlength="40" placeholder="כתבו כאן את שמכם"></div>
+        <div class="et-field"><label for="certName">השם שלי <span class="opt">(חובה)</span></label><input id="certName" type="text" maxlength="40" placeholder="כתבו כאן את שמכם" autocomplete="off"></div>
+        <div class="et-field"><label for="certClass">הכיתה שלי <span class="opt">(לא חובה)</span></label><input id="certClass" type="text" maxlength="20" placeholder="ד׳ / ה׳ / ו׳" autocomplete="off"></div>
+        <div class="et-field"><label for="certProject">המשחק שבניתי <span class="opt">(לא חובה)</span></label><input id="certProject" type="text" maxlength="50" placeholder="לדוגמה: לוכד הכוכבים" autocomplete="off"></div>
+        <div class="et-field"><label for="certQuote">המשפט שלי על AI <span class="opt">(לא חובה)</span></label><textarea id="certQuote" maxlength="140" placeholder="היום גיליתי ש…"></textarea></div>
         <div class="et-actions">
-          <button class="btn small" id="etBuild" type="button">✨ צרו את הכרטיס</button>
-          <button class="btn small ghost" id="etCopy" type="button" disabled>📋 העתיקו</button>
-          <button class="btn small ghost" id="etDownload" type="button" disabled>⬇ הורידו קובץ</button>
+          <button class="btn small" id="certBuild" type="button">🎓 צרו את התעודה</button>
+          <button class="btn small ghost" id="certCopy" type="button" disabled>📋 העתיקו</button>
+          <button class="btn small ghost" id="certDownload" type="button" disabled>⬇ הורידו קובץ</button>
         </div>
-        <div class="et-msg" id="etMsg" aria-live="polite"></div>
+        <div class="et-msg" id="certMsg" aria-live="polite"></div>
       </div>
       <div class="et-preview">
-        <div class="et-card" id="etCard">
-          <div class="et-kicker">שבוע קודרום · קידוד AI</div>
-          <h3>כרטיס יציאה</h3>
-          <div class="et-sub">היד שלי מפעילה את המכונה · כיתות ד׳–ו׳</div>
-          <div class="et-placeholder" id="etPlaceholder">הכרטיס שלכם יופיע כאן ✨</div>
-          <div class="et-answers" id="etAnswers" hidden>
-            <div class="et-name-show" id="etNameShow" hidden></div>
-            <div class="et-ans"><span>למדתי ש…</span><p id="etA1"></p></div>
-            <div class="et-ans"><span>הפתיע אותי ש…</span><p id="etA2"></p></div>
-            <div class="et-ans"><span>עדיין שאלה לי…</span><p id="etA3"></p></div>
+        <div class="et-card cert-card" id="certCard">
+          <div class="cert-placeholder" id="certPlaceholder">
+            <div class="cert-seal big">🤖</div>
+            <strong>תעודת מתכנת AI</strong>
+            <span>התעודה האישית תיווצר כאן ✨</span>
+            <small>ממלאים שם, לוחצים „צרו את התעודה” – ומקבלים תעודה</small>
+          </div>
+          <div class="cert-body" id="certBody" hidden>
+            <div class="cert-head"><span>משרד החינוך · מחוז דרום · תקשוב דרום</span><span>שבוע קודרום</span></div>
+            <div class="cert-title-row">
+              <div class="cert-seal">🤖</div>
+              <div>
+                <div class="et-kicker">שבוע קודרום · קידוד AI בסקראץ׳</div>
+                <h3>תעודת מתכנת AI</h3>
+              </div>
+            </div>
+            <div class="cert-present">מוענקת בזאת ל־</div>
+            <div class="cert-name" id="certNameShow"></div>
+            <div class="cert-class" id="certClassShow" hidden></div>
+            <div class="cert-line">עבור השלמת הסדנה <strong>„קידוד AI – היד שלי מפעילה את המכונה”</strong></div>
+            <div class="cert-extra" id="certProjectShow" hidden></div>
+            <div class="cert-extra quote" id="certQuoteShow" hidden></div>
+            <div class="cert-badges"><span>🖐️ 21 נקודות</span><span>⚡ 63 מספרים</span><span>⭐ משחק ראשון</span></div>
+            <div class="cert-foot">
+              <div><small>תאריך</small><b id="certDate">21.12.2026</b></div>
+              <div class="cert-sign"><b>אשר נחמני</b><small>רפרנט חשיבה מחשובית ורובוטיקה · מדריכי תקשוב דרום</small></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="slide-note" hidden>אם משתמשים בכרטיס הדיגיטלי: כל תלמיד ממלא בשלושת המשפטים, לוחץ "צרו את הכרטיס", ואז "העתיקו" כדי להדביק בצ׳אט או לשלוח למורה – או "הורידו קובץ". הכרטיס נשמר גם אם עוברים שקף וחוזרים.</div>
+  <div class="slide-note" hidden>אם משתמשים בתעודה הדיגיטלית: כל תלמיד כותב את שמו (ורשות גם כיתה, משחק ומשפט על AI), לוחץ "צרו את התעודה", ואז "העתיקו" כדי להדביק בצ׳אט או לשלוח למורה – או "הורידו קובץ". התעודה נשארת גם אם עוברים שקף וחוזרים.</div>
 </section>
 
 <!-- 22 · CLOSING -->
@@ -1469,7 +1505,7 @@ a.visually-table{display:none !important}
         <div class="short-step"><span>☝️ משימה 1 – האצבע שמזיזה ספרייט</span><b>7 דק׳</b></div>
         <div class="short-step"><span>⭐ משימה 3 – לוכד הכוכבים</span><b>18 דק׳</b></div>
         <div class="short-step"><span>🧪 טעויות וכללי הזהב</span><b>3 דק׳</b></div>
-        <div class="short-step"><span>🏆 שיתוף וכרטיס יציאה</span><b>4 דק׳</b></div>
+        <div class="short-step"><span>🏆 שיתוף ותעודת מתכנת AI</span><b>4 דק׳</b></div>
       </div>
       <ul class="tips-list">
         <li><b>🖥️ בדיקה מראש:</b> פותחים את הדף והתוסף 5 דקות לפני השיעור ומאשרים מצלמה.</li>
@@ -1480,7 +1516,7 @@ a.visually-table{display:none !important}
       </ul>
     </div>
   </div>
-  <div class="slide-note" hidden>תוכנית 45 דקות: 5 דקות פתיחה וצפייה, 8 דקות היכרות עם התוסף והנקודות, 7 דקות משימה 1, 18 דקות משימה 3, 3 דקות טעויות וכללי הזהב, 4 דקות שיתוף וכרטיס יציאה. משימה 2 כאתגר רשות.</div>
+  <div class="slide-note" hidden>תוכנית 45 דקות: 5 דקות פתיחה וצפייה, 8 דקות היכרות עם התוסף והנקודות, 7 דקות משימה 1, 18 דקות משימה 3, 3 דקות טעויות וכללי הזהב, 4 דקות שיתוף ותעודת מתכנת AI. משימה 2 כאתגר רשות.</div>
 </section>
 
 </div><!-- /#deck -->
@@ -2217,35 +2253,48 @@ a.visually-table{display:none !important}
     randStar();
   })();
 
-  /* ---------- exit ticket ---------- */
-  (function initExit() {
-    var e1 = $('#et1'), e2 = $('#et2'), e3 = $('#et3'), nameInput = $('#etName');
-    var build = $('#etBuild'), copyBtn = $('#etCopy'), dl = $('#etDownload');
-    var msg = $('#etMsg'), placeholder = $('#etPlaceholder'), answers = $('#etAnswers');
-    var a1 = $('#etA1'), a2 = $('#etA2'), a3 = $('#etA3'), nameShow = $('#etNameShow');
+  /* ---------- AI programmer certificate ---------- */
+  (function initCertificate() {
+    var nameInput = $('#certName'), classInput = $('#certClass'), projectInput = $('#certProject'), quoteInput = $('#certQuote');
+    var build = $('#certBuild'), copyBtn = $('#certCopy'), dl = $('#certDownload');
+    var msg = $('#certMsg'), placeholder = $('#certPlaceholder'), body = $('#certBody');
+    var nameShow = $('#certNameShow'), classShow = $('#certClassShow'), projectShow = $('#certProjectShow'), quoteShow = $('#certQuoteShow'), dateEl = $('#certDate');
     if (!build) return;
     var ready = false, plain = '';
     function setMsg(t, cls) { msg.textContent = t; msg.className = 'et-msg' + (cls ? ' ' + cls : ''); }
-    [e1, e2, e3].forEach(function (t) { t.addEventListener('input', function () { t.classList.remove('err'); }); });
+    function today() {
+      try { return new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+      catch (e) { return '21.12.2026'; }
+    }
+    if (dateEl) dateEl.textContent = today();
+    [nameInput, classInput, projectInput, quoteInput].forEach(function (el) {
+      if (el) el.addEventListener('input', function () { el.classList.remove('err'); });
+    });
 
     build.addEventListener('click', function () {
-      var v1 = e1.value.trim(), v2 = e2.value.trim(), v3 = e3.value.trim();
-      [e1, e2, e3].forEach(function (t) { t.classList.remove('err'); });
-      if (!v1 && !v2 && !v3) {
-        [e1, e2, e3].forEach(function (t) { t.classList.add('err'); });
-        setMsg('כתבו לפחות משפט אחד בכרטיס – ואז לחצו שוב.', 'bad');
-        e1.focus();
-        return;
-      }
-      var nm = nameInput.value.trim();
-      a1.textContent = v1 || '—'; a2.textContent = v2 || '—'; a3.textContent = v3 || '—';
-      if (nm) { nameShow.hidden = false; nameShow.textContent = 'שלום, ' + nm + '!'; } else { nameShow.hidden = true; }
-      placeholder.hidden = true;
-      answers.hidden = false;
-      ready = true;
-      copyBtn.disabled = false; dl.disabled = false;
-      plain = 'כרטיס יציאה – היד שלי מפעילה את המכונה\n' + (nm ? 'שם: ' + nm + '\n' : '') + '\n1. למדתי ש… ' + (v1 || '—') + '\n2. הפתיע אותי ש… ' + (v2 || '—') + '\n3. עדיין שאלה לי… ' + (v3 || '—');
-      setMsg('הכרטיס מוכן! אפשר להעתיק או להוריד קובץ.', 'good');
+      var nm = nameInput.value.trim(), cl = classInput.value.trim(), pr = projectInput.value.trim(), qt = quoteInput.value.trim();
+      nameInput.classList.remove('err');
+      if (!nm) { nameInput.classList.add('err'); setMsg('קודם כותבים את השם – ואז יוצרים את התעודה.', 'bad'); nameInput.focus(); return; }
+      nameShow.textContent = nm;
+      if (cl) { classShow.hidden = false; classShow.textContent = 'כיתה ' + cl; } else { classShow.hidden = true; classShow.textContent = ''; }
+      if (pr) {
+        projectShow.hidden = false; projectShow.innerHTML = '';
+        var b = document.createElement('b'); b.textContent = 'המשחק שבניתי: ';
+        projectShow.appendChild(b); projectShow.appendChild(document.createTextNode(pr));
+      } else { projectShow.hidden = true; projectShow.textContent = ''; }
+      if (qt) { quoteShow.hidden = false; quoteShow.textContent = '„' + qt + '”'; } else { quoteShow.hidden = true; quoteShow.textContent = ''; }
+      if (dateEl) dateEl.textContent = today();
+      placeholder.hidden = true; body.hidden = false;
+      ready = true; copyBtn.disabled = false; dl.disabled = false;
+      plain = '🎓 תעודת מתכנת AI – שבוע קודרום\n'
+        + 'מוענקת בזאת ל־: ' + nm + '\n'
+        + (cl ? 'כיתה: ' + cl + '\n' : '')
+        + 'עבור השלמת הסדנה „קידוד AI – היד שלי מפעילה את המכונה”\n'
+        + (pr ? 'המשחק שבניתי: ' + pr + '\n' : '')
+        + (qt ? 'המשפט שלי על AI: „' + qt + '”\n' : '')
+        + 'תאריך: ' + today() + '\n'
+        + 'אשר נחמני · רפרנט חשיבה מחשובית ורובוטיקה · מדריכי תקשוב דרום';
+      setMsg('התעודה מוכנה! אפשר להעתיק או להוריד קובץ.', 'good');
     });
 
     copyBtn.addEventListener('click', function () {
@@ -2260,7 +2309,7 @@ a.visually-table{display:none !important}
         document.body.removeChild(ta);
         return ok;
       }
-      function done(ok) { setMsg(ok ? 'הכרטיס הועתק! אפשר להדביק אותו בצ׳אט או במייל.' : 'לא הצלחנו להעתיק אוטומטית – אפשר לסמן את הטקסט ידנית.', ok ? 'good' : 'bad'); }
+      function done(ok) { setMsg(ok ? 'התעודה הועתקה! אפשר להדביק אותה בצ׳אט או במייל.' : 'לא הצלחנו להעתיק אוטומטית – אפשר לסמן את הטקסט ידנית.', ok ? 'good' : 'bad'); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(plain).then(function () { done(true); }, function () { done(fallbackCopy()); });
       } else { done(fallbackCopy()); }
@@ -2268,10 +2317,12 @@ a.visually-table{display:none !important}
 
     dl.addEventListener('click', function () {
       if (!ready) return;
+      var nm = nameInput.value.trim() || 'תלמיד';
+      var safe = nm.replace(/[\\/:*?"<>|]/g, '').trim() || 'תלמיד';
       var blob = new Blob([plain], { type: 'text/plain;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
-      a.href = url; a.download = 'כרטיס-יציאה-היד-שלי-מפעילה-את-המכונה.txt';
+      a.href = url; a.download = 'תעודת-מתכנת-AI-' + safe + '.txt';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
       setMsg('הקובץ הורד!', 'good');
