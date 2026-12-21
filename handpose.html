@@ -438,7 +438,38 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 .exit-mini div{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .exit-mini i{font-style:normal;color:var(--gold);font-weight:900}
 
-/* ---------- AI programmer certificate ---------- */
+/* ---------- finger names in English ---------- */
+  (function initFingerNames() {
+    var root = $('.fingerlab');
+    if (!root) return;
+    var info = $('#fingerInfo'), badge = $('#fiBadge'), en = $('#fiEn'), he = $('#fiHe'), sentence = $('#fiSentence'), tip = $('#fiTip');
+    var data = {
+      thumb: { n: '1', en: 'thumb', he: 'אגודל', color: '#FF8FB1', sentence: 'האצבע הקצרה והחזקה, בצד כף היד.', tip: '👍 <strong dir="ltr">thumb</strong> = אגודל – כמו סימן „אגודל למעלה”.' },
+      index: { n: '2', en: 'index finger', he: 'אצבע מורה', color: '#22D3EE', sentence: 'האצבע שמצביעה – השנייה מהאגודל. בבלוקים של Handpose2Scratch היא נקראת <strong dir="ltr">index finger</strong>.', tip: '⭐ הכוכבת של משימה 1: הבלוק <strong dir="ltr">x of index finger (9)</strong> עוקב אחרי קצה האצבע הזאת.' },
+      middle: { n: '3', en: 'middle finger', he: 'אצבע אמצעית', color: '#A78BFA', sentence: 'האצבע הארוכה ביותר, באמצע כף היד.', tip: '📏 <strong dir="ltr">middle</strong> = אמצע – היא עומדת בין index finger ל־ring finger.' },
+      ring: { n: '4', en: 'ring finger', he: 'קמיצה', color: '#34D399', sentence: 'האצבע שאחרי האצבע האמצעית.', tip: '💍 <strong dir="ltr">ring</strong> = טבעת – על האצבע הזאת עונדים טבעת.' },
+      little: { n: '5', en: 'little finger', he: 'זרת', color: '#FB923C', sentence: 'האצבע הקטנה, בצד השני של האגודל.', tip: '🤏 <strong dir="ltr">little</strong> = קטן – באנגלית קוראים לה גם pinky.' }
+    };
+    function select(key) {
+      var d = data[key];
+      if (!d) return;
+      Array.prototype.forEach.call(root.querySelectorAll('[data-finger]'), function (b) {
+        var on = b.getAttribute('data-finger') === key;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      info.style.setProperty('--fc', d.color);
+      badge.textContent = d.n; en.textContent = d.en; he.textContent = d.he;
+      sentence.innerHTML = d.sentence; tip.innerHTML = d.tip;
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-finger]');
+      if (!b || !root.contains(b)) return;
+      select(b.getAttribute('data-finger'));
+    });
+  })();
+
+  /* ---------- AI programmer certificate ---------- */
 .exit-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:stretch}
 .et-form{display:flex;flex-direction:column;gap:8px;padding:18px 22px}
 .et-field label{display:block;font-size:clamp(14px,1.2vw,17px);font-weight:800;margin-bottom:4px;color:#fff}
@@ -481,6 +512,48 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 .cert-foot b{display:block;font-size:13.5px;font-weight:900;color:#fff}
 .cert-sign{text-align:left;max-width:66%}
 .cert-sign b{color:var(--gold);font-size:14px}
+
+/* ---------- finger names in English ---------- */
+.fingerlab{display:grid;grid-template-columns:minmax(300px,.86fr) minmax(0,1.14fr);gap:20px;align-items:stretch}
+.finger-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 10px 8px;min-height:360px;position:relative;overflow:hidden}
+.finger-stage::before{content:'';position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(34,196,222,.20),transparent 66%);pointer-events:none}
+.finger-figure{position:relative;z-index:1;width:min(100%,315px);flex:none;margin-top:6px}
+.finger-figure img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.38))}
+.fh{--fc:#22D3EE;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.78);background:rgba(14,10,51,.68);cursor:pointer;display:grid;place-items:center;padding:0;transition:.2s;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.fh::after{content:'';width:16px;height:16px;border-radius:50%;background:var(--fc);box-shadow:0 0 14px var(--fc);transition:.2s}
+.fh:hover{border-color:#fff;background:rgba(14,10,51,.9);transform:translate(-50%,-50%) scale(1.08)}
+.fh.on{border-color:#fff;background:rgba(14,10,51,.9);box-shadow:0 0 0 5px rgba(255,255,255,.17),0 0 24px var(--fc);transform:translate(-50%,-50%) scale(1.12)}
+.fh.on::after{width:18px;height:18px}
+.fh[data-finger="thumb"]{--fc:#FF8FB1;--x:92.3%;--y:46.4%}
+.fh[data-finger="index"]{--fc:#22D3EE;--x:57.6%;--y:6.1%}
+.fh[data-finger="middle"]{--fc:#A78BFA;--x:37.4%;--y:3.4%}
+.fh[data-finger="ring"]{--fc:#34D399;--x:18.1%;--y:13.6%}
+.fh[data-finger="little"]{--fc:#FB923C;--x:4.4%;--y:30.1%}
+.finger-caption{position:relative;z-index:1;font-size:12.5px;font-weight:600;color:var(--muted);text-align:center}
+.finger-side{display:flex;flex-direction:column;gap:10px}
+.finger-list{display:flex;flex-direction:column;gap:7px}
+.fname{--fc:#22D3EE;display:flex;align-items:center;gap:12px;width:100%;padding:8px 13px;border-radius:15px;background:rgba(255,255,255,.06);border:1.5px solid var(--line);color:#fff;font-family:inherit;cursor:pointer;text-align:right;transition:.18s}
+.fname:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);transform:translateY(-1px)}
+.fname.on{background:rgba(255,255,255,.11);border-color:var(--fc);box-shadow:0 12px 26px -18px var(--fc),inset 0 0 0 1px rgba(255,255,255,.04)}
+.fname[data-finger="thumb"]{--fc:#FF8FB1}
+.fname[data-finger="index"]{--fc:#22D3EE}
+.fname[data-finger="middle"]{--fc:#A78BFA}
+.fname[data-finger="ring"]{--fc:#34D399}
+.fname[data-finger="little"]{--fc:#FB923C}
+.fnum{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px;font-weight:900;color:#0B0726;background:var(--fc);flex:none;box-shadow:0 8px 18px -10px var(--fc)}
+.fen{font-size:clamp(19px,1.65vw,25px);font-weight:900;line-height:1.1;letter-spacing:.01em;color:#fff;white-space:nowrap}
+.fhe{margin-inline-start:auto;font-size:clamp(13px,1.1vw,15.5px);font-weight:700;color:var(--muted);white-space:nowrap}
+.fname.on .fhe{color:#fff}
+.finger-info{--fc:#22D3EE;padding:13px 18px 12px;display:flex;flex-direction:column;gap:7px;min-height:134px;border-color:rgba(255,255,255,.12)}
+.fi-top{display:flex;align-items:center;gap:12px}
+.fi-badge{width:44px;height:44px;border-radius:13px;background:var(--fc);color:#0B0726;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;box-shadow:0 10px 22px -12px var(--fc)}
+.fi-en{font-size:clamp(23px,2vw,31px);font-weight:900;line-height:1.05;color:#fff;letter-spacing:.01em}
+.fi-he{font-size:14px;font-weight:800;color:var(--fc);margin-top:2px}
+.fi-sentence{font-size:clamp(14px,1.08vw,16px);line-height:1.42;font-weight:600;color:#EDE9FE}
+.fi-sentence strong{color:#fff;font-weight:800}
+.fi-tip{font-size:12.7px;line-height:1.38;font-weight:600;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:6px 10px}
+.fi-tip strong{color:#EDE9FE}
+@media (max-width:1100px){.fingerlab{grid-template-columns:1fr}.finger-figure{width:min(100%,290px)}.finger-info{min-height:0}}
 
 /* ---------- closing ---------- */
 .closing{text-align:center}
@@ -663,19 +736,19 @@ a.visually-table{display:none !important}
         <div class="sc-title">פוגשים את המודל</div>
         <div class="sc-desc">21 נקודות, 63 מספרים – ורואים את זה על היד.</div>
       </button>
-      <button class="stage-card" type="button" data-goto="9" style="--c:#34D399">
+      <button class="stage-card" type="button" data-goto="10" style="--c:#34D399">
         <div class="sc-top"><span class="sc-num">שלב 3</span><span class="sc-time">25 דק׳</span></div>
         <div class="sc-ico">💻</div>
         <div class="sc-title">שלוש משימות קידוד</div>
         <div class="sc-desc">האצבע · לוכד הכוכבים (וציור באוויר – אתגר רשות).</div>
       </button>
-      <button class="stage-card" type="button" data-goto="17" style="--c:#EC4899">
+      <button class="stage-card" type="button" data-goto="18" style="--c:#EC4899">
         <div class="sc-top"><span class="sc-num">שלב 4</span><span class="sc-time">3 דק׳</span></div>
         <div class="sc-ico">🧪</div>
         <div class="sc-title">טעויות הן חלק מהלמידה</div>
         <div class="sc-desc">מנסים להקשות על המודל ומנסחים כללי זהב.</div>
       </button>
-      <button class="stage-card" type="button" data-goto="19" style="--c:#A78BFA">
+      <button class="stage-card" type="button" data-goto="20" style="--c:#A78BFA">
         <div class="sc-top"><span class="sc-num">שלב 5</span><span class="sc-time">4 דק׳</span></div>
         <div class="sc-ico">🏆</div>
         <div class="sc-title">משתפים וסוגרים</div>
@@ -825,6 +898,46 @@ a.visually-table{display:none !important}
   </div>
   <!-- ENTRY VIDEO: insert the entry video here when supplied -->
   <div class="slide-note" hidden>ודאו שכל התלמידים עברו דרך „בית הספר הווירטואלי” → „חשיבה מחשובית ורובוטיקה” → „קידוד בהנאה”, יצרו פרויקט חדש, הוסיפו את הרחבה Handpose2Scratch ואישרו מצלמה. אשרו מצלמות והזכירו שלוקח כמה שניות בטעינה הראשונה. נדרש מחשב עם מצלמת אינטרנט.</div>
+</section>
+
+<!-- 6B · FINGER NAMES -->
+<section class="slide" data-stage="2" data-chip="שלב 2 מתוך 5 · שמות האצבעות באנגלית" data-timer="s2" data-minutes="8" data-title="שמות האצבעות באנגלית – thumb, index finger, middle finger, ring finger, little finger" style="--sc:#22C4DE">
+  <div class="wrap">
+    <span class="kicker">שלב 2 · לפני שנתחיל לכתוב קוד</span>
+    <h2 class="title">שמות האצבעות באנגלית</h2>
+    <p class="lead" style="margin-bottom:12px">לפני שנתחיל לכתוב קוד, נכיר את שמות האצבעות באנגלית. <strong>לוחצים על נקודה על היד או על שם האצבע</strong> – ומגלים איך קוראים לה בסקראץ׳.</p>
+    <div class="fingerlab">
+      <div class="card finger-stage">
+        <div class="finger-figure" id="fingerFigure">
+          <img src="https://asherna1810.github.io/south-code-week/assets/handpose/hand-names.png" alt="איור כף יד עם חמש אצבעות, מסומנות בנקודות צבע לפי שמן באנגלית: thumb, index finger, middle finger, ring finger, little finger">
+          <button class="fh" type="button" data-finger="thumb" aria-label="thumb – אגודל" aria-pressed="false"></button>
+          <button class="fh on" type="button" data-finger="index" aria-label="index finger – אצבע מורה" aria-pressed="true"></button>
+          <button class="fh" type="button" data-finger="middle" aria-label="middle finger – אצבע אמצעית" aria-pressed="false"></button>
+          <button class="fh" type="button" data-finger="ring" aria-label="ring finger – קמיצה" aria-pressed="false"></button>
+          <button class="fh" type="button" data-finger="little" aria-label="little finger – זרת" aria-pressed="false"></button>
+        </div>
+        <div class="finger-caption">5 אצבעות · 5 שמות באנגלית – לחצו על הנקודה או על הכרטיס</div>
+      </div>
+      <div class="finger-side">
+        <div class="finger-list" role="group" aria-label="שמות האצבעות באנגלית">
+          <button class="fname" type="button" data-finger="thumb" aria-pressed="false"><span class="fnum">1</span><span class="fen" dir="ltr">thumb</span><span class="fhe">אגודל</span></button>
+          <button class="fname on" type="button" data-finger="index" aria-pressed="true"><span class="fnum">2</span><span class="fen" dir="ltr">index finger</span><span class="fhe">אצבע מורה</span></button>
+          <button class="fname" type="button" data-finger="middle" aria-pressed="false"><span class="fnum">3</span><span class="fen" dir="ltr">middle finger</span><span class="fhe">אצבע אמצעית</span></button>
+          <button class="fname" type="button" data-finger="ring" aria-pressed="false"><span class="fnum">4</span><span class="fen" dir="ltr">ring finger</span><span class="fhe">קמיצה</span></button>
+          <button class="fname" type="button" data-finger="little" aria-pressed="false"><span class="fnum">5</span><span class="fen" dir="ltr">little finger</span><span class="fhe">זרת</span></button>
+        </div>
+        <div class="card finger-info" id="fingerInfo" style="--fc:#22D3EE" aria-live="polite">
+          <div class="fi-top">
+            <span class="fi-badge" id="fiBadge">2</span>
+            <div><div class="fi-en" id="fiEn" dir="ltr">index finger</div><div class="fi-he" id="fiHe">אצבע מורה</div></div>
+          </div>
+          <div class="fi-sentence" id="fiSentence">האצבע שמצביעה – השנייה מהאגודל. בבלוקים של Handpose2Scratch היא נקראת <strong dir="ltr">index finger</strong>.</div>
+          <div class="fi-tip" id="fiTip">⭐ הכוכבת של משימה 1: הבלוק <strong dir="ltr">x of index finger (9)</strong> עוקב אחרי קצה האצבע הזאת.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-note" hidden>הראו על היד שלכם כל אצבע ואמרו את השם באנגלית. שאלו: איזו אצבע נקראת index finger? מי האצבע הארוכה? בסוף השקף חמש האצבעות מסומנות בצבעים – בשקף הבא נפגוש את 21 הנקודות של המודל, שמחולקות לפי אותם צבעי אצבעות.</div>
 </section>
 
 <!-- 7 · HAND EXPLORER -->
@@ -981,21 +1094,21 @@ a.visually-table{display:none !important}
     <h2 class="title">שלוש משימות קידוד</h2>
     <p class="lead">מתחילים בתנועה פשוטה, מוסיפים צבע – ומסיימים במשחק שלם. <strong>לוחצים על משימה למעבר.</strong></p>
     <div class="mission-grid">
-      <button class="mission" type="button" data-goto="10" style="--c:#4C97FF">
+      <button class="mission" type="button" data-goto="11" style="--c:#4C97FF">
         <div class="m-top"><span class="m-tag">משימה 1</span><span class="m-time">7 דקות</span></div>
         <div class="m-ico">☝️</div>
         <div class="m-title">האצבע שמזיזה ספרייט</div>
         <div class="m-desc">ספרייט קטן שעוקב אחרי קצה האצבע המורה – כאילו האצבע היא העכבר.</div>
         <div class="m-go">לבנות את הבלוקים ←</div>
       </button>
-      <button class="mission" type="button" data-goto="12" style="--c:#0FBD8C">
+      <button class="mission" type="button" data-goto="13" style="--c:#0FBD8C">
         <div class="m-top"><span class="m-tag">משימה 2 · בונוס</span><span class="m-time">אתגר רשות</span></div>
         <div class="m-ico">🖌️</div>
         <div class="m-title">מציירים באוויר</div>
         <div class="m-desc">האצבע המורה הופכת למכחול שמשרטט קווים על הבמה – אתגר רשות למי שסיים מוקדם.</div>
         <div class="m-go">ליצור ציור ←</div>
       </button>
-      <button class="mission" type="button" data-goto="13" style="--c:#FFD24A">
+      <button class="mission" type="button" data-goto="14" style="--c:#FFD24A">
         <div class="m-top"><span class="m-tag">משימה 3</span><span class="m-time">18 דקות</span></div>
         <div class="m-ico">⭐</div>
         <div class="m-title">לוכד הכוכבים</div>
@@ -1017,7 +1130,7 @@ a.visually-table{display:none !important}
       <div class="card pz-panel">
         <div class="pz-label">🧱 הסקריפט נבנה כאן</div>
         <div class="pz-build" id="pzBuild"><div class="pz-empty">לחצו על הבלוקים והם יסתדרו כאן לפי הסדר הנכון.</div></div>
-        <div class="pz-done" id="pzDone">🎉 <b>מעולה!</b> הספרייט יוצג, יוקטן, ובכל פריים יקפוץ לנקודת הקצה של האצבע המורה.<br><button class="btn small gold" type="button" data-goto="11">ממשיכים להסבר ←</button></div>
+        <div class="pz-done" id="pzDone">🎉 <b>מעולה!</b> הספרייט יוצג, יוקטן, ובכל פריים יקפוץ לנקודת הקצה של האצבע המורה.<br><button class="btn small gold" type="button" data-goto="12">ממשיכים להסבר ←</button></div>
       </div>
       <div class="card pz-panel">
         <div class="pz-label">🧩 הבלוקים – באיזה סדר?</div>
@@ -1129,7 +1242,7 @@ a.visually-table{display:none !important}
         <div class="demo-point"><span class="di">⭐</span><span>הכוכב <b>קופץ למקום אקראי</b> אחרי כל נגיעה.</span></div>
         <div class="demo-point"><span class="di">➕</span><span>נגיעה = <b>נקודה אחת</b> וצליל Pop.</span></div>
         <div class="demo-point"><span class="di">⏱</span><span><b>30 שניות</b> – ואז הזמן נגמר ומכריזים על הניקוד.</span></div>
-        <button class="btn small ghost" type="button" data-goto="14" style="align-self:flex-start;margin-top:2px">עוברים לבנייה ←</button>
+        <button class="btn small ghost" type="button" data-goto="15" style="align-self:flex-start;margin-top:2px">עוברים לבנייה ←</button>
       </div>
       <div>
         <div class="demo-arena" id="demoArena" aria-label="דמו אינטראקטיבי למשחק לוכד הכוכבים">
@@ -1383,7 +1496,7 @@ a.visually-table{display:none !important}
           <div><i>2</i> המשחק שבניתי</div>
           <div><i>3</i> המשפט שלי על AI</div>
         </div>
-        <button class="btn small" type="button" data-goto="20" style="align-self:flex-start;margin-top:2px">יוצרים תעודה דיגיטלית ←</button>
+        <button class="btn small" type="button" data-goto="21" style="align-self:flex-start;margin-top:2px">יוצרים תעודה דיגיטלית ←</button>
       </div>
     </div>
   </div>
