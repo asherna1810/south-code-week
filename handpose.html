@@ -438,136 +438,7 @@ h2.title .grad,.grad{background:linear-gradient(90deg,#FFD24A,#EC4899 55%,#22C4D
 .exit-mini div{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .exit-mini i{font-style:normal;color:var(--gold);font-weight:900}
 
-/* ---------- x-y simulator ---------- */
-  (function initXYSimulator() {
-    var svg = $('#xyStage');
-    if (!svg) return;
-    var W = 480, H = 360, CX = 240, CY = 180;
-    var state = { x: 90, y: 120 }, dragging = false;
-    var outX = $('#xyOutX'), outY = $('#xyOutY'), outX2 = $('#xyOutX2'), outY2 = $('#xyOutY2');
-    var hintX = $('#xyHintX'), hintY = $('#xyHintY'), blockX = $('#xyBlockX'), blockY = $('#xyBlockY');
-    var sliderX = $('#xySliderX'), sliderY = $('#xySliderY');
-    var presets = $$('.xy-preset');
-    var parts = [], i;
-    parts.push('<defs>'
-      + '<marker id="xyArrowX" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#22C4DE"/></marker>'
-      + '<marker id="xyArrowY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FFD24A"/></marker>'
-      + '</defs>');
-    for (i = 0; i <= 8; i++) { var gx = i * 60; parts.push('<line class="xy-gridline' + (gx === CX ? ' major' : '') + '" x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '"/>'); }
-    for (i = 0; i <= 6; i++) { var gy = i * 60; parts.push('<line class="xy-gridline' + (gy === CY ? ' major' : '') + '" x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '"/>'); }
-    parts.push('<line class="xy-axis-line x" x1="10" y1="180" x2="465" y2="180" marker-end="url(#xyArrowX)"/>');
-    parts.push('<line class="xy-axis-line y" x1="240" y1="350" x2="240" y2="15" marker-end="url(#xyArrowY)"/>');
-    parts.push('<text class="xy-axis-name x" x="462" y="167" text-anchor="end">x</text>');
-    parts.push('<text class="xy-axis-name y" x="251" y="27">y</text>');
-    for (i = -240; i <= 240; i += 60) {
-      if (i === 0) continue;
-      var tx = i + CX, anchor = i === -240 ? 'start' : i === 240 ? 'end' : 'middle', lx = i === -240 ? 5 : i === 240 ? 475 : tx;
-      parts.push('<text class="xy-tick" x="' + lx + '" y="198" text-anchor="' + anchor + '">' + i + '</text>');
-    }
-    for (i = -180; i <= 180; i += 60) {
-      if (i === 0) continue;
-      var ty = CY - i, ly = i === 180 ? 14 : i === -180 ? 352 : ty + 4;
-      parts.push('<text class="xy-tick" x="232" y="' + ly + '" text-anchor="end">' + i + '</text>');
-    }
-    parts.push('<text class="xy-tick origin" x="232" y="172" text-anchor="end">0</text>');
-    parts.push('<g id="xyGuides">'
-      + '<line id="xyGuideX" class="xy-guide x"/><line id="xyGuideY" class="xy-guide y"/>'
-      + '<circle id="xyFootX" class="xy-guide-dot x" r="4.5"/><circle id="xyFootY" class="xy-guide-dot y" r="4.5"/>'
-      + '</g>');
-    parts.push('<g id="xyTagX" class="xy-tag x"><rect x="-46" y="-12" width="92" height="24" rx="9"/><text id="xyTagXt" y="1">x = 90</text></g>');
-    parts.push('<g id="xyTagY" class="xy-tag y"><rect x="-46" y="-12" width="92" height="24" rx="9"/><text id="xyTagYt" y="1">y = 120</text></g>');
-    parts.push('<g id="xyPoint" class="xy-point"><circle class="halo" r="25"/><circle class="core" r="15"/><text y="0">9</text></g>');
-    svg.innerHTML = parts.join('');
-
-    var point = $('#xyPoint', svg), guideX = $('#xyGuideX', svg), guideY = $('#xyGuideY', svg);
-    var footX = $('#xyFootX', svg), footY = $('#xyFootY', svg), tagX = $('#xyTagX', svg), tagY = $('#xyTagY', svg);
-    var tagXt = $('#xyTagXt', svg), tagYt = $('#xyTagYt', svg);
-
-    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-    function dirX(v) { return v > 0 ? 'חיובי · ימינה מהמרכז' : v < 0 ? 'שלילי · שמאלה מהמרכז' : 'במרכז'; }
-    function dirY(v) { return v > 0 ? 'חיובי · למעלה מהמרכז' : v < 0 ? 'שלילי · למטה מהמרכז' : 'במרכז'; }
-    function setXY(nx, ny) {
-      state.x = clamp(Math.round(nx), -240, 240);
-      state.y = clamp(Math.round(ny), -180, 180);
-      var px = state.x + CX, py = CY - state.y;
-      point.setAttribute('transform', 'translate(' + px + ',' + py + ')');
-      guideX.setAttribute('x1', px); guideX.setAttribute('y1', py); guideX.setAttribute('x2', px); guideX.setAttribute('y2', CY);
-      guideY.setAttribute('x1', px); guideY.setAttribute('y1', py); guideY.setAttribute('x2', CX); guideY.setAttribute('y2', py);
-      footX.setAttribute('cx', px); footX.setAttribute('cy', CY);
-      footY.setAttribute('cx', CX); footY.setAttribute('cy', py);
-      tagX.setAttribute('transform', 'translate(' + clamp(px, 48, W - 48) + ',' + (state.y >= 0 ? CY + 24 : CY - 24) + ')');
-      tagY.setAttribute('transform', 'translate(' + (state.x >= 0 ? CX - 56 : CX + 56) + ',' + clamp(py, 18, H - 18) + ')');
-      tagXt.textContent = 'x = ' + state.x; tagYt.textContent = 'y = ' + state.y;
-      outX.textContent = state.x; outY.textContent = state.y;
-      outX2.textContent = state.x; outY2.textContent = state.y;
-      hintX.textContent = dirX(state.x); hintY.textContent = dirY(state.y);
-      hintX.parentElement.classList.toggle('zero', state.x === 0);
-      hintY.parentElement.classList.toggle('zero', state.y === 0);
-      blockX.textContent = state.x; blockY.textContent = state.y;
-      sliderX.value = state.x; sliderY.value = state.y;
-      Array.prototype.forEach.call(presets, function (b) {
-        b.classList.toggle('on', b.getAttribute('data-xy') === state.x + ',' + state.y);
-      });
-    }
-    function fromEvent(e) {
-      var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
-      var q = p.matrixTransform(svg.getScreenCTM().inverse());
-      setXY(q.x - CX, CY - q.y);
-    }
-    svg.addEventListener('pointerdown', function (e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      dragging = true; point.classList.add('drag');
-      if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (err) {} }
-      fromEvent(e); e.preventDefault();
-    });
-    svg.addEventListener('pointermove', function (e) { if (dragging) { fromEvent(e); e.preventDefault(); } });
-    function endDrag(e) {
-      if (!dragging) return;
-      dragging = false; point.classList.remove('drag');
-      if (svg.releasePointerCapture) { try { svg.releasePointerCapture(e.pointerId); } catch (err) {} }
-    }
-    svg.addEventListener('pointerup', endDrag);
-    svg.addEventListener('pointercancel', endDrag);
-    sliderX.addEventListener('input', function () { setXY(parseInt(sliderX.value, 10), state.y); });
-    sliderY.addEventListener('input', function () { setXY(state.x, parseInt(sliderY.value, 10)); });
-    Array.prototype.forEach.call(presets, function (b) {
-      b.addEventListener('click', function () { var a = b.getAttribute('data-xy').split(','); setXY(parseInt(a[0], 10), parseInt(a[1], 10)); });
-    });
-    setXY(state.x, state.y);
-  })();
-
-  /* ---------- finger names in English ---------- */
-  (function initFingerNames() {
-    var root = $('.fingerlab');
-    if (!root) return;
-    var info = $('#fingerInfo'), badge = $('#fiBadge'), en = $('#fiEn'), he = $('#fiHe'), sentence = $('#fiSentence'), tip = $('#fiTip');
-    var data = {
-      thumb: { n: '1', en: 'thumb', he: 'אגודל', color: '#FF8FB1', sentence: 'האצבע הקצרה והחזקה, בצד כף היד.', tip: '👍 <strong dir="ltr">thumb</strong> = אגודל – כמו סימן „אגודל למעלה”.' },
-      index: { n: '2', en: 'index finger', he: 'אצבע מורה', color: '#22D3EE', sentence: 'האצבע שמצביעה – השנייה מהאגודל. בבלוקים של Handpose2Scratch היא נקראת <strong dir="ltr">index finger</strong>.', tip: '⭐ הכוכבת של משימה 1: הבלוק <strong dir="ltr">x of index finger (9)</strong> עוקב אחרי קצה האצבע הזאת.' },
-      middle: { n: '3', en: 'middle finger', he: 'אצבע אמצעית', color: '#A78BFA', sentence: 'האצבע הארוכה ביותר, באמצע כף היד.', tip: '📏 <strong dir="ltr">middle</strong> = אמצע – היא עומדת בין index finger ל־ring finger.' },
-      ring: { n: '4', en: 'ring finger', he: 'קמיצה', color: '#34D399', sentence: 'האצבע שאחרי האצבע האמצעית.', tip: '💍 <strong dir="ltr">ring</strong> = טבעת – על האצבע הזאת עונדים טבעת.' },
-      little: { n: '5', en: 'little finger', he: 'זרת', color: '#FB923C', sentence: 'האצבע הקטנה, בצד השני של האגודל.', tip: '🤏 <strong dir="ltr">little</strong> = קטן – באנגלית קוראים לה גם pinky.' }
-    };
-    function select(key) {
-      var d = data[key];
-      if (!d) return;
-      Array.prototype.forEach.call(root.querySelectorAll('[data-finger]'), function (b) {
-        var on = b.getAttribute('data-finger') === key;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      info.style.setProperty('--fc', d.color);
-      badge.textContent = d.n; en.textContent = d.en; he.textContent = d.he;
-      sentence.innerHTML = d.sentence; tip.innerHTML = d.tip;
-    }
-    root.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-finger]');
-      if (!b || !root.contains(b)) return;
-      select(b.getAttribute('data-finger'));
-    });
-  })();
-
-  /* ---------- AI programmer certificate ---------- */
+/* ---------- AI programmer certificate ---------- */
 .exit-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:stretch}
 .et-form{display:flex;flex-direction:column;gap:8px;padding:18px 22px}
 .et-field label{display:block;font-size:clamp(14px,1.2vw,17px);font-weight:800;margin-bottom:4px;color:#fff}
@@ -2562,6 +2433,135 @@ a.visually-table{display:none !important}
     };
     window.addEventListener('resize', function () { if (!running) randStar(); });
     randStar();
+  })();
+
+  /* ---------- x-y simulator ---------- */
+  (function initXYSimulator() {
+    var svg = $('#xyStage');
+    if (!svg) return;
+    var W = 480, H = 360, CX = 240, CY = 180;
+    var state = { x: 90, y: 120 }, dragging = false;
+    var outX = $('#xyOutX'), outY = $('#xyOutY'), outX2 = $('#xyOutX2'), outY2 = $('#xyOutY2');
+    var hintX = $('#xyHintX'), hintY = $('#xyHintY'), blockX = $('#xyBlockX'), blockY = $('#xyBlockY');
+    var sliderX = $('#xySliderX'), sliderY = $('#xySliderY');
+    var presets = $$('.xy-preset');
+    var parts = [], i;
+    parts.push('<defs>'
+      + '<marker id="xyArrowX" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#22C4DE"/></marker>'
+      + '<marker id="xyArrowY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FFD24A"/></marker>'
+      + '</defs>');
+    for (i = 0; i <= 8; i++) { var gx = i * 60; parts.push('<line class="xy-gridline' + (gx === CX ? ' major' : '') + '" x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '"/>'); }
+    for (i = 0; i <= 6; i++) { var gy = i * 60; parts.push('<line class="xy-gridline' + (gy === CY ? ' major' : '') + '" x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '"/>'); }
+    parts.push('<line class="xy-axis-line x" x1="10" y1="180" x2="465" y2="180" marker-end="url(#xyArrowX)"/>');
+    parts.push('<line class="xy-axis-line y" x1="240" y1="350" x2="240" y2="15" marker-end="url(#xyArrowY)"/>');
+    parts.push('<text class="xy-axis-name x" x="462" y="167" text-anchor="end">x</text>');
+    parts.push('<text class="xy-axis-name y" x="251" y="27">y</text>');
+    for (i = -240; i <= 240; i += 60) {
+      if (i === 0) continue;
+      var tx = i + CX, anchor = i === -240 ? 'start' : i === 240 ? 'end' : 'middle', lx = i === -240 ? 5 : i === 240 ? 475 : tx;
+      parts.push('<text class="xy-tick" x="' + lx + '" y="198" text-anchor="' + anchor + '">' + i + '</text>');
+    }
+    for (i = -180; i <= 180; i += 60) {
+      if (i === 0) continue;
+      var ty = CY - i, ly = i === 180 ? 14 : i === -180 ? 352 : ty + 4;
+      parts.push('<text class="xy-tick" x="232" y="' + ly + '" text-anchor="end">' + i + '</text>');
+    }
+    parts.push('<text class="xy-tick origin" x="232" y="172" text-anchor="end">0</text>');
+    parts.push('<g id="xyGuides">'
+      + '<line id="xyGuideX" class="xy-guide x"/><line id="xyGuideY" class="xy-guide y"/>'
+      + '<circle id="xyFootX" class="xy-guide-dot x" r="4.5"/><circle id="xyFootY" class="xy-guide-dot y" r="4.5"/>'
+      + '</g>');
+    parts.push('<g id="xyTagX" class="xy-tag x"><rect x="-46" y="-12" width="92" height="24" rx="9"/><text id="xyTagXt" y="1">x = 90</text></g>');
+    parts.push('<g id="xyTagY" class="xy-tag y"><rect x="-46" y="-12" width="92" height="24" rx="9"/><text id="xyTagYt" y="1">y = 120</text></g>');
+    parts.push('<g id="xyPoint" class="xy-point"><circle class="halo" r="25"/><circle class="core" r="15"/><text y="0">9</text></g>');
+    svg.innerHTML = parts.join('');
+
+    var point = $('#xyPoint', svg), guideX = $('#xyGuideX', svg), guideY = $('#xyGuideY', svg);
+    var footX = $('#xyFootX', svg), footY = $('#xyFootY', svg), tagX = $('#xyTagX', svg), tagY = $('#xyTagY', svg);
+    var tagXt = $('#xyTagXt', svg), tagYt = $('#xyTagYt', svg);
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function dirX(v) { return v > 0 ? 'חיובי · ימינה מהמרכז' : v < 0 ? 'שלילי · שמאלה מהמרכז' : 'במרכז'; }
+    function dirY(v) { return v > 0 ? 'חיובי · למעלה מהמרכז' : v < 0 ? 'שלילי · למטה מהמרכז' : 'במרכז'; }
+    function setXY(nx, ny) {
+      state.x = clamp(Math.round(nx), -240, 240);
+      state.y = clamp(Math.round(ny), -180, 180);
+      var px = state.x + CX, py = CY - state.y;
+      point.setAttribute('transform', 'translate(' + px + ',' + py + ')');
+      guideX.setAttribute('x1', px); guideX.setAttribute('y1', py); guideX.setAttribute('x2', px); guideX.setAttribute('y2', CY);
+      guideY.setAttribute('x1', px); guideY.setAttribute('y1', py); guideY.setAttribute('x2', CX); guideY.setAttribute('y2', py);
+      footX.setAttribute('cx', px); footX.setAttribute('cy', CY);
+      footY.setAttribute('cx', CX); footY.setAttribute('cy', py);
+      tagX.setAttribute('transform', 'translate(' + clamp(px, 48, W - 48) + ',' + (state.y >= 0 ? CY + 24 : CY - 24) + ')');
+      tagY.setAttribute('transform', 'translate(' + (state.x >= 0 ? CX - 56 : CX + 56) + ',' + clamp(py, 18, H - 18) + ')');
+      tagXt.textContent = 'x = ' + state.x; tagYt.textContent = 'y = ' + state.y;
+      outX.textContent = state.x; outY.textContent = state.y;
+      outX2.textContent = state.x; outY2.textContent = state.y;
+      hintX.textContent = dirX(state.x); hintY.textContent = dirY(state.y);
+      hintX.parentElement.classList.toggle('zero', state.x === 0);
+      hintY.parentElement.classList.toggle('zero', state.y === 0);
+      blockX.textContent = state.x; blockY.textContent = state.y;
+      sliderX.value = state.x; sliderY.value = state.y;
+      Array.prototype.forEach.call(presets, function (b) {
+        b.classList.toggle('on', b.getAttribute('data-xy') === state.x + ',' + state.y);
+      });
+    }
+    function fromEvent(e) {
+      var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      var q = p.matrixTransform(svg.getScreenCTM().inverse());
+      setXY(q.x - CX, CY - q.y);
+    }
+    svg.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true; point.classList.add('drag');
+      if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (err) {} }
+      fromEvent(e); e.preventDefault();
+    });
+    svg.addEventListener('pointermove', function (e) { if (dragging) { fromEvent(e); e.preventDefault(); } });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false; point.classList.remove('drag');
+      if (svg.releasePointerCapture) { try { svg.releasePointerCapture(e.pointerId); } catch (err) {} }
+    }
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+    sliderX.addEventListener('input', function () { setXY(parseInt(sliderX.value, 10), state.y); });
+    sliderY.addEventListener('input', function () { setXY(state.x, parseInt(sliderY.value, 10)); });
+    Array.prototype.forEach.call(presets, function (b) {
+      b.addEventListener('click', function () { var a = b.getAttribute('data-xy').split(','); setXY(parseInt(a[0], 10), parseInt(a[1], 10)); });
+    });
+    setXY(state.x, state.y);
+  })();
+
+  /* ---------- finger names in English ---------- */
+  (function initFingerNames() {
+    var root = $('.fingerlab');
+    if (!root) return;
+    var info = $('#fingerInfo'), badge = $('#fiBadge'), en = $('#fiEn'), he = $('#fiHe'), sentence = $('#fiSentence'), tip = $('#fiTip');
+    var data = {
+      thumb: { n: '1', en: 'thumb', he: 'אגודל', color: '#FF8FB1', sentence: 'האצבע הקצרה והחזקה, בצד כף היד.', tip: '👍 <strong dir="ltr">thumb</strong> = אגודל – כמו סימן „אגודל למעלה”.' },
+      index: { n: '2', en: 'index finger', he: 'אצבע מורה', color: '#22D3EE', sentence: 'האצבע שמצביעה – השנייה מהאגודל. בבלוקים של Handpose2Scratch היא נקראת <strong dir="ltr">index finger</strong>.', tip: '⭐ הכוכבת של משימה 1: הבלוק <strong dir="ltr">x of index finger (9)</strong> עוקב אחרי קצה האצבע הזאת.' },
+      middle: { n: '3', en: 'middle finger', he: 'אצבע אמצעית', color: '#A78BFA', sentence: 'האצבע הארוכה ביותר, באמצע כף היד.', tip: '📏 <strong dir="ltr">middle</strong> = אמצע – היא עומדת בין index finger ל־ring finger.' },
+      ring: { n: '4', en: 'ring finger', he: 'קמיצה', color: '#34D399', sentence: 'האצבע שאחרי האצבע האמצעית.', tip: '💍 <strong dir="ltr">ring</strong> = טבעת – על האצבע הזאת עונדים טבעת.' },
+      little: { n: '5', en: 'little finger', he: 'זרת', color: '#FB923C', sentence: 'האצבע הקטנה, בצד השני של האגודל.', tip: '🤏 <strong dir="ltr">little</strong> = קטן – באנגלית קוראים לה גם pinky.' }
+    };
+    function select(key) {
+      var d = data[key];
+      if (!d) return;
+      Array.prototype.forEach.call(root.querySelectorAll('[data-finger]'), function (b) {
+        var on = b.getAttribute('data-finger') === key;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      info.style.setProperty('--fc', d.color);
+      badge.textContent = d.n; en.textContent = d.en; he.textContent = d.he;
+      sentence.innerHTML = d.sentence; tip.innerHTML = d.tip;
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-finger]');
+      if (!b || !root.contains(b)) return;
+      select(b.getAttribute('data-finger'));
+    });
   })();
 
   /* ---------- AI programmer certificate ---------- */
