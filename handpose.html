@@ -789,7 +789,7 @@ a.visually-table{display:none !important}
             <span class="ttl">גוררים לאזור הקוד את הבלוק <span class="rep" style="background:#4C97FF">turn video [on]</span> ולוחצים עליו – הופיעו נקודות על היד!</span>
           </div>
         </div>
-        <div class="setup-progress"><span>התקדמנו</span><span class="bar"><i id="setupBar"></i></span><b id="setupCount">0 / 4</b></div>
+        <div class="setup-progress"><span>התקדמנו</span><span class="bar"><i id="setupBar"></i></span><b id="setupCount">0 מתוך 4</b></div>
       </div>
       <div>
         <div class="guide-card"><img src="https://asherna1810.github.io/south-code-week/assets/handpose/handpose-guide.jpg" alt="מדריך התוסף: תצוגת היד עם נקודות, ובלוק x of index finger (9) בתוך הבלוק קפוץ אל"></div>
@@ -1775,7 +1775,7 @@ a.visually-table{display:none !important}
     if (!items.length) return;
     function update() {
       var done = items.filter(function (x) { return x.classList.contains('done'); }).length;
-      count.textContent = done + ' / ' + items.length + (done === items.length ? ' · מוכנים!' : '');
+      count.textContent = done + ' מתוך ' + items.length + (done === items.length ? ' · מוכנים!' : '');
       bar.style.width = ((done / items.length) * 100) + '%';
     }
     items.forEach(function (item) {
