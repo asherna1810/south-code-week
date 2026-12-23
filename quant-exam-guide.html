@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>חזרה למבחן — מחקר כמותי | مراجعة للامتحان — البحث الكمي</title>
-<meta name="description" content="לומדה אינטראקטיבית לחזרה למבחן בשיטות מחקר כמותי: 86 שאלות, תשובות, הסברים, תרגול ומצב מבחן — עברית וערבית.">
+<title>חזרה למבחן — מחקר כמותי</title>
+<meta name="description" content="לומדה אינטראקטיבית לחזרה למבחן בשיטות מחקר כמותי: 86 שאלות, תשובות, הסברים, תרגול ומצב מבחן — בעברית.">
 <meta name="theme-color" content="#0B2858">
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap');
 
 :root{
   --bg:#F3F6FB; --bg2:#EAF1FA; --surface:#FFFFFF; --surface2:#F8FAFD; --surface3:#EEF4FB;
@@ -443,6 +443,10 @@ button.option:disabled{cursor:default}
 .filter-chip.tc-validity.active{background:#B87508;border-color:#B87508}
 .filter-chip.tc-stats.active{background:#D1435B;border-color:#D1435B}
 
+
+.credit-line{margin:14px 0 0;font-size:14px;font-weight:800;color:#F6D381;letter-spacing:.2px}
+.source-line{margin:5px 0 0;font-size:12.5px;color:rgba(255,255,255,.82);line-height:1.45}
+@media(max-width:560px){.credit-line{font-size:13px}.source-line{font-size:11.5px}}
 </style>
 </head>
 <body data-lang="he">
@@ -496,9 +500,9 @@ const UI = {
     themeToggle:'מצב כהה / בהיר',
     heroEyebrow:'לומדה אינטראקטיבית · 86 שאלות',
     heroTitle:'שליטה בשיטות מחקר כמותי — שאלה אחר שאלה',
-    heroDesc:'86 שאלות מהמבחן עם תשובות מסומנות, הסברים קצרים, תרגול חכם ומצב מבחן. הכול נשמר אוטומטית, בעברית ובערבית.',
+    heroDesc:'86 שאלות מהמבחן עם תשובות מסומנות, הסברים קצרים, תרגול חכם ומצב מבחן. הכול נשמר אוטומטית, בעברית.',
     heroPractice:'מתחילים לתרגל', heroStudy:'למידה לפי נושא', heroExam:'מצב מבחן', heroConcepts:'כרטיסיות מושגים',
-    statQuestions:'86 שאלות', statTopics:'5 נושאים', statBilingual:'עברית + العربية', statSaved:'שמירה אוטומטית',
+    statQuestions:'86 שאלות', statTopics:'5 נושאים', statBilingual:'עברית', statSaved:'שמירה אוטומטית',
     ringLabel:'שאלות שנענו', ringPct:'מהמאגר', ringCaption:'כל תשובה נכונה מקדמת את השליטה שלך',
     modesTitle:'איך לומדים היום?', modesSub:'בחרו מסלול — הכול עובד גם בנייד.',
     modePracticeTitle:'תרגול חכם', modePracticeDesc:'שאלה אחרי שאלה, עם משוב מיידי והסבר. טעויות נשמרות לתרגול חוזר.',
@@ -523,8 +527,8 @@ const UI = {
     examResultTitle:'דוח תוצאות', examScore:'ניקוד', examCorrect:'נכונות', examWrong:'שגויות', examSkipped:'לא נענו', reviewTitle:'סגירת פערים', reviewSub:'שאלות שטעית או דילגת עליהן — עם ההסבר המלא.', newExam:'מבחן חדש', tryMistakes:'תרגל את הטעויות', examNoTime:'נגמר הזמן — המבחן הוגש אוטומטית', examGreat:'מעולה!', examGood:'עבודה טובה', examKeep:'עוד קצת תרגול',
     conceptsTitle:'מושגים בקצרה', conceptsDesc:'14 כרטיסיות לחזרה מהירה לפני המבחן. סמנו את מה שאתם צריכים לחזור אליו.', spssTitle:'SPSS — מסלולים מהירים', spssDesc:'איפה לוחצים כשצריך להריץ את הבדיקה הנכונה.',
     modalTitle:'שאלה {n}', reveal:'הצג תשובה', hide:'הסתר תשובה', close:'סגור', prev:'הקודמת', next:'הבאה',
-    searchTitle:'זכוכית מגדלת', searchSub:'חפשו שאלה לפי מילה — בשאלה, בתשובות ובהסבר.', searchPlaceholder:'כתבו מילה: תוקף, מתאם, משתנה, H0…', searchIntro:'החיפוש סורק את 86 השאלות בעברית ובערבית, כולל האפשרויות וההסברים.', searchResults:'נמצאו {n} שאלות', searchOne:'נמצאה שאלה אחת', searchNoneTitle:'לא נמצאו תוצאות', searchNoneDesc:'נסו מילה אחרת, צורה מקוצרת או מילה מהתשובה.', searchMatchStem:'התאמה בשאלה', searchMatchOpt:'התאמה באפשרות', searchMatchExp:'התאמה בהסבר', searchCross:'החיפוש עובד בעברית ובערבית גם יחד',
-    footerNote:'נבנה מתוך סרטון החזרה למבחן ומאגר 86 השאלות · ההתקדמות נשמרת מקומית בדפדפן.',
+    searchTitle:'זכוכית מגדלת', searchSub:'חפשו שאלה לפי מילה — בשאלה, בתשובות ובהסבר.', searchPlaceholder:'כתבו מילה: תוקף, מתאם, משתנה, H0…', searchIntro:'החיפוש סורק את 86 השאלות, כולל האפשרויות וההסברים.', searchResults:'נמצאו {n} שאלות', searchOne:'נמצאה שאלה אחת', searchNoneTitle:'לא נמצאו תוצאות', searchNoneDesc:'נסו מילה אחרת, צורה מקוצרת או מילה מהתשובה.', searchMatchStem:'התאמה בשאלה', searchMatchOpt:'התאמה באפשרות', searchMatchExp:'התאמה בהסבר', searchCross:'החיפוש עובד בעברית',
+    footerNote:'שאלות מתוך קורס לתואר שני שיטות מחקר עם ד״ר יצחק ויס, מכללת חמדת · יוצר האפליקציה: אשר נחמני · ההתקדמות נשמרת מקומית בדפדפן.',
     toastBookmark:'נשמר לחזרה', toastUnbookmark:'הוסר מהשמורים', toastLang:'שפת הממשק עודכנה', question:'שאלה {n}', topicLabel:'נושא'
   },
   ar: {
@@ -630,7 +634,7 @@ let searchIndex=null;
 let toastTimer=null;
 
 function loadProg(){
-  try{ const x=JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); prog=Object.assign(prog,x||{}); if(!prog.stats||typeof prog.stats!=='object') prog.stats={}; if(!Array.isArray(prog.bookmarks)) prog.bookmarks=[]; lang=prog.lang==='ar'?'ar':'he'; theme=prog.theme==='dark'?'dark':'light'; }catch(e){ lang='he'; theme='light'; }
+  try{ const x=JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); prog=Object.assign(prog,x||{}); if(!prog.stats||typeof prog.stats!=='object') prog.stats={}; if(!Array.isArray(prog.bookmarks)) prog.bookmarks=[]; lang='he'; theme=prog.theme==='dark'?'dark':'light'; }catch(e){ lang='he'; theme='light'; }
 }
 function saveProg(){ prog.lang=lang; prog.theme=theme; try{ localStorage.setItem(STORE_KEY, JSON.stringify(prog)); }catch(e){} }
 function recordAnswer(n, ok){ const s=prog.stats[n]||{seen:0,correct:0,wrong:0}; s.seen++; if(ok){s.correct++;s.last='correct';}else{s.wrong++;s.last='wrong';} prog.stats[n]=s; saveProg(); }
@@ -664,10 +668,6 @@ function mountShell(){
     </button>
     <div class="top-actions">
       <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="${esc(t('themeToggle'))}"></button>
-      <div class="lang-switch" aria-label="language">
-        <button data-lang-btn="he" onclick="setLang('he')">עב</button>
-        <button data-lang-btn="ar" onclick="setLang('ar')">عرب</button>
-      </div>
     </div>
   </header>
   <main id="app"></main>
@@ -706,7 +706,7 @@ function updateChrome(){
   const si=document.getElementById('search-input'); if(si) si.placeholder=t('searchPlaceholder');
 }
 
-function setLang(l){ if(l!==lang){ lang=l; saveProg(); updateChrome(); if(document.getElementById('search-root') && !document.getElementById('search-root').hidden) { renderChips(); renderSearch(document.getElementById('search-input').value); } if(view==='home'||view==='study'||view==='concepts'||view==='exam') render(); else if(view==='practice') render(); if(modal) renderModal(); toast(t('toastLang')); } }
+function setLang(l){ return; if(l!==lang){ lang=l; saveProg(); updateChrome(); if(document.getElementById('search-root') && !document.getElementById('search-root').hidden) { renderChips(); renderSearch(document.getElementById('search-input').value); } if(view==='home'||view==='study'||view==='concepts'||view==='exam') render(); else if(view==='practice') render(); if(modal) renderModal(); toast(t('toastLang')); } }
 function toggleTheme(){ theme = theme==='dark'?'light':'dark'; saveProg(); updateChrome(); }
 
 function go(v){
@@ -763,6 +763,8 @@ function renderHome(){
         <div class="eyebrow"><i></i>${esc(t('heroEyebrow'))}</div>
         <h1>${esc(t('heroTitle'))}</h1>
         <p>${esc(t('heroDesc'))}</p>
+        <p class="credit-line">יוצר האפליקציה: אשר נחמני</p>
+        <p class="source-line">שאלות מתוך קורס לתואר שני שיטות מחקר עם ד״ר יצחק ויס, מכללת חמדת</p>
         <div class="hero-actions">
           <button class="btn white" onclick="startPractice('all')">${icon('bolt',17)} ${esc(t('heroPractice'))}</button>
           <button class="btn glass" onclick="go('study')">${icon('book',17)} ${esc(t('heroStudy'))}</button>
@@ -772,7 +774,7 @@ function renderHome(){
         <div class="hero-stats">
           <div class="hero-stat"><b>86</b>${esc(t('statQuestions'))}</div>
           <div class="hero-stat"><b>5</b>${esc(t('statTopics'))}</div>
-          <div class="hero-stat"><b>עב · عرب</b>${esc(t('statBilingual'))}</div>
+          <div class="hero-stat"><b style="font-size:17px">אשר נחמני</b>יוצר האפליקציה</div>
           <div class="hero-stat"><b>${s.mastered}/86</b>${esc(t('statSaved'))}</div>
         </div>
       </div>
