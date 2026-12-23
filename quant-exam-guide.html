@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חזרה למבחן — מחקר כמותי | مراجعة للامتحان — البحث الكمي</title>
+<meta name="description" content="לומדה אינטראקטיבית לחזרה למבחן בשיטות מחקר כמותי: 86 שאלות, תשובות, הסברים, תרגול ומצב מבחן — עברית וערבית.">
+<meta name="theme-color" content="#0B2858">
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#F3F6FB; --bg2:#EAF1FA; --surface:#FFFFFF; --surface2:#F8FAFD; --surface3:#EEF4FB;
+  --ink:#12233F; --ink2:#334764; --muted:#6B7C93; --line:#DCE6F2; --line2:#EAF0F7;
+  --primary:#245BDB; --primary2:#1746B2; --primary-soft:#E9F0FF;
+  --accent:#0D9B97; --accent-soft:#E4FAF7;
+  --gold:#F1B84B; --gold-soft:#FFF5DF;
+  --ok:#109C68; --ok-bg:#E7F9F1; --ok-line:#86E0BC;
+  --bad:#DE4654; --bad-bg:#FFF0F2; --bad-line:#F4A8B0;
+  --shadow:0 18px 50px rgba(18,35,63,.11);
+  --shadow-sm:0 6px 18px rgba(18,35,63,.07);
+  --radius:24px; --radius-sm:16px; --max:1220px;
+}
+[data-theme="dark"]{
+  --bg:#08101D; --bg2:#0D192B; --surface:#101D31; --surface2:#14233B; --surface3:#1A2C47;
+  --ink:#F1F6FF; --ink2:#D7E3F3; --muted:#94A8C2; --line:#253A58; --line2:#1C2F49;
+  --primary:#6EA2FF; --primary2:#8DB7FF; --primary-soft:#172C52;
+  --accent:#32D4CC; --accent-soft:#0E3438;
+  --gold:#F4C15C; --gold-soft:#3A2C13;
+  --ok:#42D69B; --ok-bg:#0F2F27; --ok-line:#1B7657;
+  --bad:#FF7A86; --bad-bg:#3B1B22; --bad-line:#7B2D3A;
+  --shadow:0 18px 55px rgba(0,0,0,.38);
+  --shadow-sm:0 7px 22px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:'Heebo','Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(900px 460px at 92% -8%, rgba(36,91,219,.10), transparent 60%),
+    radial-gradient(760px 440px at 4% 22%, rgba(13,155,151,.10), transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  background-attachment:fixed;
+}
+body[data-lang="ar"]{font-family:'Noto Kufi Arabic','Heebo','Segoe UI',Tahoma,Arial,sans-serif}
+body.modal-open{overflow:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+svg{display:block}
+::selection{background:rgba(36,91,219,.22)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);background-clip:content-box;border:2px solid transparent}
+
+/* Header */
+.topbar{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:14px;
+  padding:11px 22px; border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 88%, transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2); backdrop-filter:blur(18px) saturate(1.2);
+}
+.brand{display:flex;align-items:center;gap:11px;border:0;background:none;padding:0;text-align:start;flex:0 0 auto}
+.brand-mark{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(145deg,var(--primary),var(--accent)); color:#fff;
+  font-weight:900;font-size:22px;line-height:1; box-shadow:0 8px 18px rgba(36,91,219,.28);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-title{font-weight:900;font-size:16px;letter-spacing:-.2px}
+.brand-sub{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.main-nav{display:flex;align-items:center;gap:3px;margin-inline-start:8px}
+.nav-btn{border:0;background:transparent;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;color:var(--ink2);transition:.18s}
+.nav-btn:hover{background:var(--surface3);color:var(--ink)}
+.nav-btn.active{background:var(--primary-soft);color:var(--primary)}
+.search-trigger{
+  flex:1; max-width:520px; min-width:120px; margin-inline:auto; display:flex; align-items:center; gap:9px;
+  background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:10px 15px;
+  color:var(--muted); font-size:13.5px; text-align:start; transition:.2s; box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.search-trigger:hover{border-color:var(--primary);background:var(--surface);box-shadow:0 5px 18px rgba(36,91,219,.08);color:var(--ink2)}
+.search-trigger .st-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.search-trigger kbd{font-size:10px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 5px;background:var(--surface);color:var(--muted);font-family:inherit}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{
+  width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;transition:.18s;color:var(--ink2)
+}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.lang-switch{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.lang-switch button{border:0;background:transparent;border-radius:9px;padding:6px 9px;font-weight:800;font-size:12.5px;color:var(--muted)}
+.lang-switch button.active{background:var(--surface);color:var(--primary);box-shadow:0 2px 7px rgba(18,35,63,.1)}
+
+/* Layout */
+main{max-width:var(--max);margin:0 auto;padding:24px 22px 90px}
+.view{animation:viewIn .32s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mobile-nav{display:none}
+.footer-note{text-align:center;color:var(--muted);font-size:12px;padding:26px 10px 8px;line-height:1.7}
+
+/* Hero */
+.hero{
+  position:relative; overflow:hidden; display:grid; grid-template-columns:1.32fr .68fr; gap:26px;
+  border-radius:34px; padding:36px; color:#F8FBFF;
+  background:linear-gradient(135deg,#0B2858 0%,#134C84 56%,#0B8280 100%);
+  box-shadow:0 28px 70px rgba(13,45,97,.22);
+}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:430px;height:430px;inset-inline-end:-120px;top:-210px;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 68%)}
+.hero:after{width:360px;height:360px;inset-inline-start:22%;bottom:-260px;background:radial-gradient(circle,rgba(86,232,218,.20),transparent 70%)}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.20);padding:7px 11px;border-radius:999px;margin-bottom:17px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#7DFFE9;box-shadow:0 0 0 4px rgba(125,255,233,.16);display:block}
+.hero h1{margin:0 0 13px;font-size:clamp(30px,3.8vw,50px);line-height:1.12;font-weight:900;letter-spacing:-.8px;max-width:690px}
+.hero p{margin:0;color:rgba(244,250,255,.84);font-size:16px;line-height:1.7;max-width:640px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:1px solid transparent;border-radius:14px;padding:11px 17px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.19s;background:var(--surface);color:var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn:active{transform:translateY(0)}
+.btn.white{background:#fff;color:#123365}
+.btn.white:hover{box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.btn.glass{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.24);color:#fff}
+.btn.glass:hover{background:rgba(255,255,255,.17)}
+.btn.primary{background:linear-gradient(145deg,var(--primary),var(--primary2));color:#fff;box-shadow:0 10px 22px rgba(36,91,219,.22)}
+.btn.accent{background:linear-gradient(145deg,var(--accent),#087875);color:#fff}
+.btn.soft{background:var(--surface2);border-color:var(--line);color:var(--ink2)}
+.btn.soft:hover{border-color:var(--primary);color:var(--primary)}
+.btn.danger{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.btn.small{padding:8px 12px;border-radius:11px;font-size:12.5px}
+.btn.icon-only{padding:9px;width:38px;height:38px}
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.hero-stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}
+.hero-stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:12px;padding:8px 12px;font-size:12px;color:rgba(255,255,255,.84)}
+.hero-stat b{display:block;font-size:16px;color:#fff;font-weight:900;margin-bottom:2px}
+
+.hero-side{position:relative;z-index:1;display:flex;align-items:stretch}
+.ring-panel{
+  width:100%; border-radius:26px; padding:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.20); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+.ring{--pct:0;width:176px;height:176px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#7CF7E4 calc(var(--pct)*1%),rgba(255,255,255,.15) 0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ring:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#0C3470;box-shadow:inset 0 8px 24px rgba(0,0,0,.16)}
+.ring-inner{position:relative;z-index:1;text-align:center}
+.ring-inner b{display:block;font-size:38px;line-height:1;font-weight:900}
+.ring-inner span{font-size:12px;color:rgba(255,255,255,.76)}
+.ring-caption{font-size:12.5px;color:rgba(255,255,255,.8);text-align:center;line-height:1.55}
+.ring-mini{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mini-pill{font-size:11px;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.11);color:rgba(255,255,255,.9)}
+
+/* Sections */
+.section{margin-top:26px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.section-head h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.3px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mode-card{
+  position:relative;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:22px;padding:20px;
+  text-align:start;transition:.22s;box-shadow:0 3px 0 rgba(18,35,63,.02)
+}
+.mode-card:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:var(--shadow)}
+.mode-card:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;inset-inline-end:-52px;top:-60px;background:var(--mode-glow,var(--primary-soft));opacity:.8}
+.mode-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--mode-bg,var(--primary-soft));color:var(--mode-fg,var(--primary));margin-bottom:14px;position:relative;z-index:1}
+.mode-card h3{margin:0 0 6px;font-size:16px;font-weight:900}
+.mode-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65;min-height:42px}
+.mode-arrow{position:absolute;inset-inline-end:16px;bottom:16px;color:var(--muted);opacity:.55}
+
+.topic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.topic-card{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:15px;text-align:start;transition:.2s;display:flex;flex-direction:column;gap:10px}
+.topic-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.topic-card .t-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.topic-card h3{margin:0;font-size:13.5px;font-weight:900;line-height:1.4}
+.topic-count{font-size:11px;color:var(--muted);font-weight:700;background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:3px 7px;white-space:nowrap}
+.progress{height:7px;background:var(--surface3);border-radius:99px;overflow:hidden}
+.progress > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--primary));transition:width .4s ease}
+.topic-card .t-foot{font-size:11px;color:var(--muted);margin-top:auto}
+
+.continue-strip{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin-top:18px;box-shadow:var(--shadow-sm)}
+.continue-strip b{display:block;font-size:14px;font-weight:900;margin-bottom:3px}
+.continue-strip span{color:var(--muted);font-size:12.5px;line-height:1.5}
+.tip-strip{margin-top:12px;background:var(--gold-soft);border:1px solid rgba(241,184,75,.38);border-radius:18px;padding:14px 17px;font-size:13px;line-height:1.65;color:var(--ink2)}
+.tip-strip b{color:var(--ink)}
+
+/* Subpage header */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:17px;flex-wrap:wrap}
+.page-head h1{margin:0;font-size:27px;font-weight:900;letter-spacing:-.5px}
+.page-head p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6;max-width:700px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filter-chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:700;color:var(--ink2);transition:.18s}
+.filter-chip:hover{border-color:var(--primary);color:var(--primary)}
+.filter-chip.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(36,91,219,.2)}
+.topic-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px;vertical-align:1px}
+
+/* Study */
+.study-list{display:flex;flex-direction:column;gap:10px}
+.study-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.18s;box-shadow:0 2px 0 rgba(18,35,63,.02)}
+.study-item[open]{border-color:var(--primary);box-shadow:var(--shadow-sm)}
+.study-item summary{list-style:none;display:flex;align-items:flex-start;gap:12px;padding:15px 17px;cursor:pointer}
+.study-item summary::-webkit-details-marker{display:none}
+.q-num{flex:0 0 auto;min-width:36px;height:28px;padding:0 8px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:900}
+.study-q{flex:1;min-width:0}
+.study-q .q-text{font-size:14.5px;font-weight:700;line-height:1.55}
+.study-q .q-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:4px 7px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.topic{background:var(--topic-bg,var(--primary-soft));color:var(--topic-fg,var(--primary));border-color:transparent}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-line)}
+.study-item summary .chev{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);color:var(--muted);transition:.2s}
+.study-item[open] summary .chev{transform:rotate(-90deg);background:var(--primary-soft);color:var(--primary)}
+.study-body{padding:0 17px 17px;border-top:1px solid var(--line2)}
+.option-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);font-size:13.5px;line-height:1.55;transition:.16s;text-align:start;width:100%}
+.option .opt-letter{flex:0 0 auto;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:900;color:var(--muted)}
+button.option:hover{border-color:var(--primary);background:var(--surface);transform:translateX(-2px)}
+body[data-lang="ar"] button.option:hover{transform:translateX(2px)}
+.option.correct{border-color:var(--ok-line);background:var(--ok-bg)}
+.option.correct .opt-letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.option.wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+.option.wrong .opt-letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.option.dim{opacity:.64}
+.option.selected{border-color:var(--primary);background:var(--primary-soft)}
+.option.correct .opt-text:after{content:" ✓";font-weight:900;color:var(--ok)}
+.option.wrong .opt-text:after{content:" ✕";font-weight:900;color:var(--bad)}
+.answer-box{margin-top:12px;border-radius:14px;padding:12px 14px;background:var(--accent-soft);border:1px solid rgba(13,155,151,.28);font-size:13px;line-height:1.65;color:var(--ink2)}
+.answer-box b{color:var(--ink)}
+.answer-box.good{background:var(--ok-bg);border-color:var(--ok-line)}
+.answer-box.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.study-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bookmark-btn{border:0;background:transparent;padding:6px;border-radius:9px;color:var(--muted);line-height:0}
+.bookmark-btn:hover{background:var(--gold-soft);color:#C98A17}
+.bookmark-btn.on{color:#D2921F}
+.bookmark-btn svg{width:18px;height:18px}
+
+/* Practice */
+.practice-wrap{max-width:900px;margin:0 auto}
+.practice-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.practice-meta{font-size:13px;font-weight:800;color:var(--ink2)}
+.practice-score{font-size:12px;color:var(--muted)}
+.practice-bar{height:9px;border-radius:99px;background:var(--surface3);overflow:hidden;margin-bottom:17px;border:1px solid var(--line2)}
+.practice-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .35s ease}
+.question-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:var(--shadow)}
+.question-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.question-head .spacer{flex:1}
+.question-stem{font-size:clamp(18px,2vw,22px);line-height:1.5;font-weight:800;margin:0 0 18px;letter-spacing:-.2px}
+.question-card .option{padding:13px 14px;font-size:14.5px}
+.question-card .option .opt-letter{width:28px;height:28px;border-radius:9px}
+.feedback{display:flex;gap:11px;align-items:flex-start;border-radius:16px;padding:14px 15px;margin-top:16px;border:1px solid var(--line);line-height:1.65;font-size:13.5px}
+.feedback.good{background:var(--ok-bg);border-color:var(--ok-line)}
+.feedback.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.feedback .fb-icon{width:29px;height:29px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;background:var(--surface);font-weight:900}
+.feedback.good .fb-icon{color:var(--ok)}
+.feedback.bad .fb-icon{color:var(--bad)}
+.feedback b{display:block;margin-bottom:3px;font-size:14px}
+.feedback p{margin:0;color:var(--ink2)}
+.practice-actions{display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.done-card{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px 24px;box-shadow:var(--shadow)}
+.done-ring{width:150px;height:150px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--pct)*1%),var(--surface3) 0);position:relative}
+.done-ring:before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--surface)}
+.done-ring b{position:relative;z-index:1;font-size:34px;font-weight:900}
+.done-card h2{margin:0 0 8px;font-size:25px;font-weight:900}
+.done-card p{margin:0 auto 18px;color:var(--muted);font-size:14px;line-height:1.65;max-width:560px}
+.done-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:21px}
+.done-stat{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:10px 15px;min-width:110px}
+.done-stat b{display:block;font-size:19px;font-weight:900}
+.done-stat span{font-size:11px;color:var(--muted)}
+.done-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+
+/* Exam */
+.exam-setup{max-width:980px;margin:0 auto}
+.exam-options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.exam-option{border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:22px;text-align:start;transition:.2s;position:relative;overflow:hidden}
+.exam-option:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:var(--shadow)}
+.exam-option .ex-icon{width:48px;height:48px;border-radius:15px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin-bottom:14px}
+.exam-option h3{margin:0 0 5px;font-size:18px;font-weight:900}
+.exam-option p{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.60}
+.exam-option .ex-meta{display:flex;gap:7px;flex-wrap:wrap}
+.exam-option .ex-go{margin-top:15px;color:var(--primary);font-weight:900;font-size:13px;display:flex;align-items:center;gap:6px}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px;align-items:start}
+.exam-main{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+.exam-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.exam-clock{display:flex;align-items:center;gap:7px;font-weight:900;font-size:16px;background:var(--gold-soft);border:1px solid rgba(241,184,75,.36);border-radius:12px;padding:7px 11px;color:var(--ink2)}
+.exam-clock.low{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.exam-side{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;position:sticky;top:82px;box-shadow:var(--shadow-sm)}
+.exam-side h3{margin:0 0 10px;font-size:13px;font-weight:900}
+.exam-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-height:360px;overflow:auto;padding:2px}
+.exam-dot{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:11px;font-weight:800;display:grid;place-items:center;color:var(--muted)}
+.exam-dot.current{border-color:var(--primary);color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.exam-dot.answered{background:var(--primary-soft);border-color:#BFD3FF;color:var(--primary)}
+.exam-side .side-actions{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.exam-side .side-actions .btn{width:100%}
+.exam-result{max-width:1000px;margin:0 auto}
+.result-hero{display:flex;align-items:center;gap:26px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow);flex-wrap:wrap}
+.result-hero .done-ring{flex:0 0 auto;margin:0}
+.result-copy{flex:1;min-width:230px}
+.result-copy h2{margin:0 0 7px;font-size:26px;font-weight:900}
+.result-copy p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.review-list{display:flex;flex-direction:column;gap:9px}
+.review-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.review-summary{display:flex;gap:10px;align-items:flex-start}
+.review-item .q-text{font-size:13.5px;line-height:1.55;font-weight:700}
+.review-item .answer-line{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.review-item .answer-line b{color:var(--ink2)}
+
+/* Concepts */
+.concept-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.concept-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 2px 0 rgba(18,35,63,.02);break-inside:avoid}
+.concept-card .c-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);margin-bottom:11px}
+.concept-card h3{margin:0 0 7px;font-size:16px;font-weight:900}
+.concept-card p{margin:0 0 8px;color:var(--ink2);font-size:13px;line-height:1.7}
+.concept-card ul{margin:0;padding-inline-start:18px;color:var(--ink2);font-size:12.5px;line-height:1.75}
+.concept-card li{margin-bottom:2px}
+.concept-card .spss-chip{display:inline-flex;margin-top:9px;border-radius:9px;background:#F3F0FF;border:1px solid #D9D0FF;color:#5A43B8;font-size:11px;font-weight:700;padding:5px 8px;line-height:1.45;direction:ltr}
+[data-theme="dark"] .concept-card .spss-chip{background:#231D45;border-color:#44377A;color:#BDB0FF}
+.spss-panel{margin-top:18px;background:linear-gradient(145deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow-sm)}
+.spss-panel h3{margin:0 0 5px;font-size:19px;font-weight:900}
+.spss-panel > p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
+.spss-paths{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.spss-path{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 12px;font-size:12px;line-height:1.55}
+.spss-path b{display:block;font-size:12.5px;margin-bottom:3px}
+.spss-path code{direction:ltr;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:3px 6px;color:var(--primary)}
+
+/* Modal */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(5,17,38,.58);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);display:flex;align-items:flex-start;justify-content:center;padding:36px 16px;overflow:auto;animation:ovIn .2s ease}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.overlay[hidden]{display:none}
+.modal{width:min(860px,100%);background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.32);animation:modalIn .24s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line2);background:var(--surface2)}
+.modal-head .modal-title{font-size:13px;font-weight:900;color:var(--ink2);flex:1}
+.modal-body{padding:22px}
+.modal .question-stem{font-size:20px}
+.modal-foot{display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap;padding:15px 20px;border-top:1px solid var(--line2);background:var(--surface2)}
+
+/* Search overlay */
+.search-overlay{padding:24px 16px}
+.search-panel{width:min(940px,100%);background:var(--surface);border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.34);overflow:hidden;animation:modalIn .24s cubic-bezier(.2,.8,.2,1)}
+.search-head{padding:22px 22px 15px;background:linear-gradient(145deg,var(--surface),var(--surface2));border-bottom:1px solid var(--line2)}
+.search-title-row{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.search-title-row h2{margin:0;font-size:19px;font-weight:900;flex:1}
+.search-box{display:flex;align-items:center;gap:11px;border:2px solid var(--primary);border-radius:17px;padding:13px 16px;background:var(--surface);box-shadow:0 0 0 5px var(--primary-soft)}
+.search-box .lens{color:var(--primary);flex:0 0 auto}
+.search-box input{border:0;outline:0;background:transparent;width:100%;font-size:18px;font-weight:700;color:var(--ink)}
+.search-box input::placeholder{color:var(--muted);font-weight:500}
+.search-clear{border:0;background:var(--surface3);border-radius:9px;width:29px;height:29px;display:grid;place-items:center;color:var(--muted);flex:0 0 auto}
+.search-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.search-chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 10px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.search-chip:hover{border-color:var(--accent);color:var(--accent)}
+.search-results{max-height:min(58vh,600px);overflow:auto;padding:12px 14px 17px}
+.search-info{font-size:12px;color:var(--muted);padding:2px 8px 9px;font-weight:600}
+.search-result{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:start;border:1px solid transparent;background:transparent;border-radius:14px;padding:11px 10px;transition:.15s}
+.search-result:hover{background:var(--surface2);border-color:var(--line)}
+.search-result .sr-num{flex:0 0 auto}
+.search-result .sr-body{flex:1;min-width:0}
+.search-result .sr-stem{font-size:13.5px;font-weight:700;line-height:1.55;color:var(--ink)}
+.search-result .sr-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.search-result .sr-snip{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+mark{background:#FFE8A3;color:inherit;border-radius:4px;padding:0 2px}
+[data-theme="dark"] mark{background:#6B5320;color:#FFF6D9}
+.search-empty{text-align:center;padding:38px 20px;color:var(--muted)}
+.search-empty .big-lens{width:70px;height:70px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary)}
+.search-empty b{display:block;color:var(--ink2);font-size:15px;margin-bottom:5px}
+.search-empty p{margin:0;font-size:12.5px;line-height:1.6}
+
+/* Toast */
+.toast{position:fixed;inset-inline:0;bottom:26px;z-index:200;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:.22s}
+.toast.show{opacity:1;transform:none}
+.toast span{background:#10233F;color:#fff;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.26)}
+
+/* Mobile nav */
+@media(max-width:1060px){
+  .main-nav{display:none}
+  .brand-sub{display:none}
+  .topic-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:26px;border-radius:28px}
+  .hero-side{order:-1}
+  .ring-panel{flex-direction:row;justify-content:flex-start;padding:16px 18px;gap:17px}
+  .ring{width:112px;height:112px;flex:0 0 auto}
+  .ring:before{inset:9px}
+  .ring-inner b{font-size:26px}
+  .ring-caption{text-align:start}
+  .mode-grid{grid-template-columns:repeat(2,1fr)}
+  .concept-grid,.spss-paths{grid-template-columns:1fr}
+  .exam-layout{grid-template-columns:1fr}
+  .exam-side{position:static;order:2}
+  .exam-grid{grid-template-columns:repeat(10,1fr);max-height:110px}
+  .exam-options{grid-template-columns:1fr}
+  main{padding:17px 14px 88px}
+  .topbar{padding:9px 13px;gap:8px}
+  .search-trigger{margin:0;flex:1;min-width:0;padding:9px 12px}
+  .search-trigger kbd{display:none}
+  .top-actions{gap:5px}
+  .icon-btn{width:37px;height:37px}
+  .lang-switch button{padding:6px 7px}
+  .mobile-nav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:45;justify-content:space-around;align-items:center;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 94%,transparent);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  .mnav-btn{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);padding:5px 10px;border-radius:11px;min-width:52px}
+  .mnav-btn svg{width:21px;height:21px}
+  .mnav-btn.active{color:var(--primary);background:var(--primary-soft)}
+  .footer-note{padding-bottom:20px}
+}
+@media(max-width:560px){
+  .brand-text{display:none}
+  .brand-mark{width:38px;height:38px;border-radius:12px}
+  .hero{padding:22px}
+  .hero h1{font-size:31px}
+  .hero p{font-size:14px}
+  .mode-grid{grid-template-columns:1fr}
+  .topic-grid{grid-template-columns:1fr 1fr}
+  .page-head h1{font-size:23px}
+  .question-card,.exam-main{padding:18px}
+  .option{padding:11px 11px}
+  .modal-body{padding:17px}
+  .overlay{padding:14px 9px}
+  .result-hero{padding:20px}
+  .search-overlay{padding:10px 8px}
+  .search-head{padding:17px 15px 13px}
+  .search-box input{font-size:15px}
+  .ring-panel{flex-direction:column;align-items:flex-start}
+  .ring{width:128px;height:128px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Topic palettes */
+.tc-science{--topic-fg:#245BDB;--topic-bg:#E9F0FF}
+.tc-variables{--topic-fg:#7C3AED;--topic-bg:#F2ECFF}
+.tc-design{--topic-fg:#0D8A87;--topic-bg:#E4FAF7}
+.tc-validity{--topic-fg:#B87508;--topic-bg:#FFF4DF}
+.tc-stats{--topic-fg:#D1435B;--topic-bg:#FFEDF1}
+[data-theme="dark"] .tc-science{--topic-fg:#9DBBFF;--topic-bg:#182B4D}
+[data-theme="dark"] .tc-variables{--topic-fg:#C7ADFF;--topic-bg:#2B2148}
+[data-theme="dark"] .tc-design{--topic-fg:#62E1D8;--topic-bg:#103437}
+[data-theme="dark"] .tc-validity{--topic-fg:#F4C15C;--topic-bg:#3A2C13}
+[data-theme="dark"] .tc-stats{--topic-fg:#FF9CAA;--topic-bg:#3B1B22}
+button.option:disabled{cursor:default}
+.topic-card:hover{border-color:var(--topic-fg)}
+.filter-chip.tc-science.active{background:#245BDB;border-color:#245BDB}
+.filter-chip.tc-variables.active{background:#7C3AED;border-color:#7C3AED}
+.filter-chip.tc-design.active{background:#0D8A87;border-color:#0D8A87}
+.filter-chip.tc-validity.active{background:#B87508;border-color:#B87508}
+.filter-chip.tc-stats.active{background:#D1435B;border-color:#D1435B}
+
+</style>
+</head>
+<body data-lang="he">
+<div id="root"></div>
+<script>
+const QUIZ_DATA = [{"n":1,"topic":"science","answer":"ג","accepted":["ג"],"stem":{"he":"חוקר רוצה להבין את התהליכים שאדם עובר בעזיבת הדת. הוא יבחר:","ar":"يريد باحث فهم العمليات التي يمر بها شخص عند ترك الدين. سيختار:"},"opts":[{"k":"א","text":{"he":"במחקר כמותי","ar":"في بحث كمي"}},{"k":"ב","text":{"he":"במחקר עיוני","ar":"في بحث نظري"}},{"k":"ג","text":{"he":"במחקר איכותני","ar":"في بحث نوعي"}},{"k":"ד","text":{"he":"אין חשיבות לאופי הבחירה","ar":"لا أهمية لطبيعة الاختيار"}}],"explanation":{"he":"כשרוצים להבין \"תהליכים\", \"חוויות\" או משמעות סובייקטיבית לעומק, ולא למדוד כמותית, בוחרים במחקר איכותני.","ar":"عندما نريد فهم «العمليات» أو «التجارب» أو المعنى الذاتي بعمق، لا قياسها كميًا، نختار البحث النوعي."}},{"n":2,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"תלמיד עונה בשאלון \"אני חש שאין לי חברים בכתה\". משפט זה הוא:","ar":"يجيب طالب في استبيان: «أشعر بأنه ليس لدي أصدقاء في الصف». هذه الجملة هي:"},"opts":[{"k":"א","text":{"he":"הגדרה תיאורטית של אקלים כתה","ar":"تعريف نظري للمناخ الصفي"}},{"k":"ב","text":{"he":"הגדרה אופרציונלית של אקלים כתה","ar":"تعريف إجرائي للمناخ الصفي"}},{"k":"ג","text":{"he":"הגדרה אופרציונלית של חרדה","ar":"تعريف إجرائي للقلق"}},{"k":"ד","text":{"he":"הגדרה תיאורטית של חרדה","ar":"تعريف نظري للقلق"}}],"explanation":{"he":"המשפט הוא פריט בשאלון (מדידה בפועל), ולכן זו הגדרה אופרציונלית (ולא תיאורטית שהיא מופשטת) למושג הנבדק (אקלים כיתה/בדידות).","ar":"الجملة بند في استبيان (قياس فعلي)، ولذلك فهي تعريف إجرائي (لا نظري، إذ إن النظري مجرد) للمفهوم موضع الفحص (المناخ الصفي/الشعور بالوحدة)."}},{"n":3,"topic":"variables","answer":"ג","accepted":["ג"],"stem":{"he":"משתנה נקרא כך כי:","ar":"يُسمّى المتغير بهذا الاسم لأنه:"},"opts":[{"k":"א","text":{"he":"הוא מקבל ערך אחד","ar":"إنه يأخذ قيمة واحدة"}},{"k":"ב","text":{"he":"מודדים אותו","ar":"إنه يُقاس"}},{"k":"ג","text":{"he":"הוא מקבל ערכים שונים","ar":"إنه يأخذ قيمًا مختلفة"}},{"k":"ד","text":{"he":"מדרגים אותו","ar":"إنه يُرتَّب"}}],"explanation":{"he":"משתנה מעצם הגדרתו חייב להיות בעל יכולת להשתנות (לקבל לפחות שני ערכים).","ar":"يجب أن يكون المتغير، بحكم تعريفه، قابلًا للتغير (أي أن يأخذ قيمتين على الأقل)."}},{"n":4,"topic":"science","answer":"ד","accepted":["ד"],"stem":{"he":"מה לא נכלל בתכונות המחקר המדעי?","ar":"ما الذي لا يُعدّ من خصائص البحث العلمي؟"},"opts":[{"k":"א","text":{"he":"אובייקטיביות","ar":"الموضوعية"}},{"k":"ב","text":{"he":"אמפיריות","ar":"التجريبية"}},{"k":"ג","text":{"he":"שיטתיות","ar":"المنهجية"}},{"k":"ד","text":{"he":"עקביות","ar":"الاتساق"}}],"explanation":{"he":"תכונות המדע הן אובייקטיביות, אמפיריות ושיטתיות. עקביות (מהימנות) היא דרישה מכלי המדידה, אך אינה עומדת בפני עצמה כעקרון על כמו האחרים ברשימה זו (אם כי יש המתווכחים על כך, זו התשובה המקובלת בשאלות אלו).","ar":"خصائص العلم هي الموضوعية والتجريبية والمنهجية. أما الاتساق (الثبات) فهو مطلب لأداة القياس، لكنه لا يشكل بحد ذاته مبدأً عامًا مثل الخصائص الأخرى الواردة في هذه القائمة (مع أن هناك من يجادل في ذلك، فهذه هي الإجابة المتعارف عليها في مثل هذه الأسئلة)."}},{"n":5,"topic":"science","answer":"ב","accepted":["ב"],"stem":{"he":"כדי שמחקר יהיה מדעי עליו:","ar":"لكي يكون البحث علميًا، عليه أن:"},"opts":[{"k":"א","text":{"he":"להיות מחקר כמותי","ar":"أن يكون بحثًا كميًا"}},{"k":"ב","text":{"he":"להיות שקוף כך שניתן יהיה לשחזר את המחקר","ar":"أن يكون شفافًا بحيث يمكن إعادة إجراء البحث"}},{"k":"ג","text":{"he":"להשתמש בשאלונים ככלי המדידה המרכזי","ar":"أن يستخدم الاستبيانات أداة القياس الأساسية"}},{"k":"ד","text":{"he":"להשתמש בניתוחים סטטיסטיים","ar":"أن يستخدم التحليلات الإحصائية"}}],"explanation":{"he":"מדע חייב להיות פומבי (שקוף) כדי שאחרים יוכלו לבקר אותו ולשחזר אותו (רפליקציה).","ar":"يجب أن يكون العلم علنيًا (شفافًا) حتى يتمكن الآخرون من نقده وإعادة إجرائه (التكرار)."}},{"n":6,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"בשאלת קשר, המשתנה התלוי הוא בדרך כלל:","ar":"في سؤال عن علاقة، يكون المتغير التابع عادةً:"},"opts":[{"k":"א","text":{"he":"בדיד","ar":"متقطعًا"}},{"k":"ב","text":{"he":"רציף","ar":"مستمرًا"}},{"k":"ג","text":{"he":"יכול להיות גם קטגוריאלי־שמי וגם רציף","ar":"يمكن أن يكون فئويًا اسميًا أو مستمرًا"}},{"k":"ד","text":{"he":"משתנה שמי (נומינלי)","ar":"متغيرًا اسميًا"}}],"explanation":{"he":"במבחני קשר קלאסיים (כמו פירסון), שני המשתנים (כולל התלוי) הם לרוב כמותיים-רציפים.","ar":"في اختبارات الارتباط الكلاسيكية (مثل بيرسون)، يكون المتغيران كلاهما (بما في ذلك المتغير التابع) كميين ومستمرين في الغالب."}},{"n":7,"topic":"variables","answer":"ג","accepted":["ג"],"stem":{"he":"למשתנה יכולה להיות בדרך כלל:","ar":"يمكن أن يكون للمتغير عادةً:"},"opts":[{"k":"א","text":{"he":"הגדרה אופרציונלית אחת והגדרה תיאורטית אחת","ar":"تعريف إجرائي واحد وتعريف نظري واحد"}},{"k":"ב","text":{"he":"הגדרה תיאורטית אחת בלבד","ar":"تعريف نظري واحد فقط"}},{"k":"ג","text":{"he":"הגדרה תיאורטית אחת ומספר הגדרות אופרציונליות","ar":"تعريف نظري واحد وعدة تعريفات إجرائية"}},{"k":"ד","text":{"he":"הגדרה אופרציונלית אחת בלבד","ar":"تعريف إجرائي واحد فقط"}}],"explanation":{"he":"למושג תיאורטי אחד (למשל \"אינטליגנציה\") יכולות להיות דרכים רבות למדוד אותו (מבחן IQ, ציונים, הערכת מורה).","ar":"يمكن أن تكون للمفهوم النظري الواحد (مثل «الذكاء») طرق عديدة لقياسه (اختبار IQ، العلامات، تقييم المعلم)."}},{"n":8,"topic":"variables","answer":"א","accepted":["א"],"stem":{"he":"כאשר ממקמים ספורטאים במקום ראשון, שני ושלישי, למעשה...","ar":"عندما يُصنَّف الرياضيون في المراكز الأول والثاني والثالث، فإنهم في الواقع..."},"opts":[{"k":"א","text":{"he":"הופכים את משתנה הישגיהם הכמותיים (הרציפים) למשתנה קטיגוריאלי-דירוגי","ar":"يحوّلون متغير إنجازاتهم الكمي (المستمر) إلى متغير فئوي رتبي"}},{"k":"ב","text":{"he":"הופכים את משתנה הישגיהם הדירוגיים לכמותיים (רציפים)","ar":"يحوّلون متغير إنجازاتهم الرتبي إلى متغير كمي (مستمر)"}},{"k":"ג","text":{"he":"הופכים את המשתנה הדירוגי לשמי","ar":"يحوّلون المتغير الرتبي إلى اسمي"}},{"k":"ד","text":{"he":"הופכים את המשתנה השמי לכמותי-רציף","ar":"يحوّلون المتغير الاسمي إلى كمي مستمر"}}],"explanation":{"he":"הזמן המדויק (רציף) הופך למדליות זהב/כסף/ארד (דירוג 1,2,3).","ar":"يتحول الزمن الدقيق (المستمر) إلى ميداليات ذهبية/فضية/برونزية (ترتيب 1,2,3)."}},{"n":9,"topic":"design","answer":"ד","accepted":["ד"],"stem":{"he":"להלן ציטוט מתוך תקציר של מחקר: \"מחקר בחן אם קיים קשר בין מספר תפקידיה של האישה לבין תחושת הדחק שלה במשפחה ותחושת הדחק שלה בעבודה. ממצאיו מלמדים שריבוי תפקידיה של האישה אמנם קשור בקשר שלילי לתחושת הדחק בעבודה, אך אינו קשור לתחושת הדחק שלה במשפחה\". כמה משתנים במחקר?","ar":"فيما يلي اقتباس من ملخص بحث: «بحثت دراسة ما إذا كانت هناك علاقة بين عدد أدوار المرأة وبين شعورها بالضغوط في الأسرة وشعورها بالضغوط في العمل. وتبين نتائجها أن تعدد أدوار المرأة يرتبط ارتباطًا سلبيًا بشعورها بالضغوط في العمل، لكنه لا يرتبط بشعورها بالضغوط في الأسرة». كم عدد المتغيرات في البحث؟"},"opts":[{"k":"א","text":{"he":"שני משתנים בלתי תלויים ושניים תלויים","ar":"متغيران مستقلان ومتغيران تابعان"}},{"k":"ב","text":{"he":"משתנה תלוי אחד ובלתי תלוי אחד","ar":"متغير تابع واحد ومتغير مستقل واحد"}},{"k":"ג","text":{"he":"שני משתנים בלתי תלויים ומשתנה תלוי אחד","ar":"متغيران مستقلان ومتغير تابع واحد"}},{"k":"ד","text":{"he":"משתנה בלתי תלוי אחד ושני משתנים תלויים","ar":"متغير مستقل واحد ومتغيران تابعان"}}],"explanation":{"he":"הבלתי תלוי: ריבוי תפקידים. התלויים: דחק בבית, דחק בעבודה.","ar":"المتغير المستقل: تعدد الأدوار. المتغيران التابعان: الضغوط في الأسرة والضغوط في العمل."}},{"n":10,"topic":"design","answer":"ג","accepted":["ג"],"stem":{"he":"בהמשך לשאלה הקודמת (ציטוט התקציר על תפקידי האישה), מה מערך המחקר?","ar":"استكمالًا للسؤال السابق (اقتباس الملخص عن أدوار المرأة)، ما تصميم البحث؟"},"opts":[{"k":"א","text":{"he":"השוואתי לא ניסויי","ar":"مقارن غير تجريبي"}},{"k":"ב","text":{"he":"השוואתי ניסויי","ar":"مقارن تجريبي"}},{"k":"ג","text":{"he":"מתאמי","ar":"ارتباطي"}},{"k":"ד","text":{"he":"מתאמי ניסויי","ar":"ارتباطي تجريبي"}}],"explanation":{"he":"אין כאן התערבות או מניפולציה של החוקר, אלא בדיקת קשר קיים במציאות.","ar":"لا يوجد هنا تدخل أو تلاعب من الباحث، بل فحص لعلاقة قائمة في الواقع."}},{"n":11,"topic":"design","answer":"ב","accepted":["ב"],"stem":{"he":"איזו משאלות המחקר הבאות יכולה להתאים אך ורק למערך מחקר השוואתי לא ניסויי (שאלת הבדל)?","ar":"أيّ من أسئلة البحث التالية يمكن أن يلائم حصراً تصميم بحث مقارن غير تجريبي (سؤال فروق)؟"},"opts":[{"k":"א","text":{"he":"האם שיטת לימוד בקבוצות קטנות יעילה יותר ברכישת מיומנויות קריאה וכתיבה בכיתה א לעומת שיטת הלימוד בקבוצות גדולות?","ar":"هل طريقة التدريس في مجموعات صغيرة أكثر فاعلية في اكتساب مهارات القراءة والكتابة في الصف الأول مقارنة بطريقة التدريس في مجموعات كبيرة؟"}},{"k":"ב","text":{"he":"האם בתי ספר דתיים נבדלים מבתי ספר שאינם דתיים בתוצאות הבגרויות של תלמידיהם?","ar":"هل تختلف المدارس الدينية عن المدارس غير الدينية في نتائج امتحانات البجروت لدى طلابها؟"}},{"k":"ג","text":{"he":"האם קיים קשר בין כמות שעות צפיה בטלוויזיה לבין מידת ההצלחה בלימודים?","ar":"هل توجد علاقة بين عدد ساعات مشاهدة التلفاز ومستوى النجاح في الدراسة؟"}},{"k":"ד","text":{"he":"האם סדנת תקשורת זוגית מסייעת בשיפור איכות חיי הנישואין? ניסוי","ar":"هل تساعد ورشة التواصل بين الزوجين على تحسين جودة الحياة الزوجية؟ تجربة"}}],"explanation":{"he":"זו השוואה בין קבוצות קיימות (סטטוס קיים) ללא התערבות החוקר, לכן השוואתי לא-ניסויי.","ar":"هذه مقارنة بين مجموعات قائمة (وضع قائم) من دون تدخل الباحث، ولذلك فهي دراسة مقارنة غير تجريبية."}},{"n":12,"topic":"design","answer":"ג","accepted":["ג"],"stem":{"he":"ברצוני לבחון את הקשר בין איכות הניהול של מנהל בית הספר לבין מידת שביעות הרצון של המורים מעבודתם. דגמתי כ-100 מורים, העברתי להם שאלון הבוחן את טיב הניהול ושאלון נוסף הבוחן את שביעות רצונם. מה ניתן לומר על המחקר?","ar":"أودّ فحص العلاقة بين جودة إدارة مدير المدرسة ومستوى رضا المعلمين عن عملهم. أخذت عينة من نحو 100 معلم، ووزعت عليهم استبياناً يفحص جودة الإدارة واستبياناً آخر يفحص مستوى رضاهم. ماذا يمكن أن نقول عن البحث؟"},"opts":[{"k":"א","text":{"he":"זהו מחקר ניסויי המאפשר להסיק כי ניהול ושביעות רצון קשורים, אך אין קבוצת ביקורת.","ar":"هذا بحث تجريبي يتيح استنتاج وجود علاقة بين الإدارة والرضا، لكن لا توجد فيه مجموعة ضابطة."}},{"k":"ב","text":{"he":"זהו מחקר ניסויי המאפשר הסקת סיבתיות בין סגנון הניהול לשביעות הרצון.","ar":"هذا بحث تجريبي يتيح استنتاج علاقة سببية بين أسلوب الإدارة والرضا."}},{"k":"ג","text":{"he":"זהו מחקר מתאמי המאפשר להסיק על קשר בין ניהול ושביעות רצון של מורים. (","ar":"هذا بحث ارتباطي يتيح استنتاج وجود علاقة بين الإدارة ورضا المعلمين."}},{"k":"ד","text":{"he":"זהו מחקר סיבתי המראה כי סגנון ניהול טוב גורם לעליה בשביעות הרצון.","ar":"هذا بحث سببي يبيّن أن أسلوب الإدارة الجيد يؤدي إلى زيادة الرضا."}}],"explanation":{"he":"החוקר רק העביר שאלונים ומדד מצב קיים. לא הפעיל מניפולציה (ניסוי) ולא יכול להסיק סיבתיות.","ar":"اقتصر الباحث على توزيع الاستبيانات وقياس الوضع القائم. لم يُجرِ معالجة تجريبية، ولذلك لا يمكنه استنتاج السببية."}},{"n":13,"topic":"design","answer":"ב","accepted":["ב"],"stem":{"he":"חוקרים השוו בין הישגים לימודיים של תלמידי כיתות ג׳ שלמדו בשבועיים הראשונים פרונטלי, לבין תלמידי כיתות ג׳ שלמדו בשבועיים הראשונים מרחוק. מה ניתן לומר על מחקר זה?","ar":"قارن باحثون بين التحصيل الدراسي لطلاب الصفوف الثالثة الذين تلقوا التعليم وجاهياً خلال الأسبوعين الأولين، وبين التحصيل الدراسي لطلاب الصفوف الثالثة الذين تلقوا التعليم عن بُعد خلال الأسبوعين الأولين. ماذا يمكن أن نقول عن هذا البحث؟"},"opts":[{"k":"א","text":{"he":"זהו מחקר מתאמי בין סוג ההוראה לטיב הלמידה","ar":"هذا بحث ارتباطي بين نوع التدريس وجودة التعلم."}},{"k":"ב","text":{"he":"זהו מחקר השוואתי בין סוג ההוראה לטיב הלמידה","ar":"هذا بحث مقارن بين نوع التدريس وجودة التعلم."}},{"k":"ג","text":{"he":"זהו מחקר מתאמי בין סוג ההוראה לטיב הלמידה (כפילות בתשובות המקור)","ar":"هذا بحث ارتباطي بين نوع التدريس وجودة التعلم (تكرار في الإجابات في المصدر)."}},{"k":"ד","text":{"he":"לא ניתן לאפיין את המחקר","ar":"لا يمكن تصنيف البحث."}}],"explanation":{"he":"משווים בין שתי כיתות שונות. מכיוון שלא צוין שהייתה הקצאה מקרית (רנדומיזציה) מלאה, נהוג לקרוא לזה השוואתי (או דמוי-ניסוי), אך בוודאי לא מתאמי רגיל (כי משווים ממוצעים).","ar":"تجري المقارنة بين صفين مختلفين. وبما أنه لم يُذكر إجراء تخصيص عشوائي كامل، فمن المعتاد وصفه بأنه بحث مقارن (أو شبه تجريبي)، وليس بحثاً ارتباطياً عادياً بالتأكيد، لأن المقارنة هنا بين المتوسطات."}},{"n":14,"topic":"science","answer":"ד","accepted":["ד"],"stem":{"he":"עדיף להציג השערה מאשר שאלה כי היא:","ar":"يُفضّل عرض فرضية بدلاً من سؤال لأنها:"},"opts":[{"k":"א","text":{"he":"נגזרת מתוך התיאוריה","ar":"مشتقة من النظرية."}},{"k":"ב","text":{"he":"מורכבת משני משתנים לפחות","ar":"تتكوّن من متغيرين على الأقل."}},{"k":"ג","text":{"he":"ניתן לחקור אותה","ar":"يمكن بحثها."}},{"k":"ד","text":{"he":"ניתנת לאישור או להפרכה","ar":"يمكن تأييدها أو دحضها."}}],"explanation":{"he":"השערה היא טענה מוגדרת שניתן לבחון אותה אמפירית.","ar":"الفرضية ادعاء محدد يمكن فحصه تجريبياً."}},{"n":15,"topic":"science","answer":"ב","accepted":["ב"],"stem":{"he":"מתי אפשר לדעת את כיוון הקשר או ההבדל (חיובי/שלילי)?","ar":"متى يمكن معرفة اتجاه العلاقة أو الفروق (إيجابي/سلبي)؟"},"opts":[{"k":"א","text":{"he":"בשאלות מחקר","ar":"في أسئلة البحث."}},{"k":"ב","text":{"he":"בהשערות מחקר","ar":"في فرضيات البحث."}},{"k":"ג","text":{"he":"בשניהם","ar":"في كليهما."}},{"k":"ד","text":{"he":"צריך להגדיר מראש כיוון","ar":"يجب تحديد الاتجاه مسبقاً."}}],"explanation":{"he":"בשאלת מחקר שואלים \"האם קיים קשר/הבדל\". בהשערה מנבאים את הכיוון (\"יהיה קשר חיובי\", \"קבוצה א' תהיה גבוהה מ-ב'\").","ar":"في سؤال البحث نسأل: «هل توجد علاقة/فروق؟». أما في الفرضية فنحن نتنبأ بالاتجاه («ستكون هناك علاقة إيجابية»، «ستكون المجموعة أ أعلى من المجموعة ب»)."}},{"n":16,"topic":"science","answer":"ג","accepted":["ג"],"stem":{"he":"אם מקבלים את השערת H1 פירוש הדבר:","ar":"إذا قبلنا الفرضية H1 فهذا يعني:"},"opts":[{"k":"א","text":{"he":"שדחינו את השערת המחקר ואין הבדל או קשר מובהק.","ar":"أننا رفضنا فرضية البحث، ولا توجد فروق أو علاقة ذات دلالة إحصائية."}},{"k":"ב","text":{"he":"שקיבלנו את השערת ה-0 ואין הבדל או קשר מובהק.","ar":"أننا قبلنا فرضية الصفر، ولا توجد فروق أو علاقة ذات دلالة إحصائية."}},{"k":"ג","text":{"he":"שדחינו את H0 ואיששנו את השערת המחקר שיש קשר או הבדל. (","ar":"أننا رفضنا H0 وأيدنا فرضية البحث التي تنص على وجود علاقة أو فروق."}},{"k":"ד","text":{"he":"לא הוכחנו דבר במחקר.","ar":"لم نثبت شيئاً في البحث."}}],"explanation":{"he":"קבלת H1 (השערת המחקר) משמעה דחיית השערת האפס (H0) ומציאת ממצא מובהק.","ar":"قبول H1 (فرضية البحث) يعني رفض الفرضية الصفرية (H0) والتوصل إلى نتيجة ذات دلالة إحصائية."}},{"n":17,"topic":"validity","answer":"ב","accepted":["ב"],"stem":{"he":"במדגם \"נוחות\":","ar":"في عينة «الملاءمة»:"},"opts":[{"k":"א","text":{"he":"משתמשים במסגרת דגימה","ar":"يُستخدم إطار للمعاينة."}},{"k":"ב","text":{"he":"משתמשים במדגם מזדמן","ar":"تُستخدم عينة عرضية."}},{"k":"ג","text":{"he":"משתמשים בדגימה אקראית","ar":"تُستخدم عينة عشوائية."}},{"k":"ד","text":{"he":"משתמשים בדגימת שכבות","ar":"تُستخدم المعاينة الطبقية."}}],"explanation":{"he":"דגימת נוחות היא בחירה במי שזמין וקרוב (מזדמן), ללא שיטה אקראית או שכבות.","ar":"العينة الملائمة هي اختيار الأشخاص المتاحين والقريبين (عينة عرضية)، من دون استخدام أسلوب عشوائي أو أسلوب الطبقات."}},{"n":18,"topic":"validity","answer":"ג","accepted":["ג"],"stem":{"he":"תוקף תוכן:","ar":"صدق المحتوى:"},"opts":[{"k":"א","text":{"he":"מתייחס לשאלה האם ניתן לארגן את פריטי השאלון לתת קטיגוריות.","ar":"يتعلق بالسؤال عمّا إذا كان بالإمكان تنظيم بنود الاستبيان في فئات فرعية."}},{"k":"ב","text":{"he":"מתייחס לשאלה האם יש עקביות ויציבות בשאלון.","ar":"يتعلق بالسؤال عمّا إذا كان الاستبيان يتسم بالاتساق والثبات."}},{"k":"ג","text":{"he":"מתייחס לשאלה עד כמה פריטי השאלון מייצגים את עולם התוכן של המשתנה (על פי הרקע התיאורטי). (","ar":"يتعلق بمدى تمثيل بنود الاستبيان لمجال محتوى المتغير (وفقاً للخلفية النظرية)."}},{"k":"ד","text":{"he":"מתייחס לשאלה האם הפריטים משקפים תת קבוצות במדגם.","ar":"يتعلق بالسؤال عمّا إذا كانت البنود تعكس مجموعات فرعية في العينة."}}],"explanation":{"he":"תוקף תוכן בודק אם השאלות בשאלון מכסות את כל ההיבטים של המושג התיאורטי.","ar":"يفحص صدق المحتوى ما إذا كانت أسئلة الاستبيان تغطي جميع جوانب المفهوم النظري."}},{"n":19,"topic":"validity","answer":"א","accepted":["א"],"stem":{"he":"תוקף מבנה:","ar":"صدق البناء:"},"opts":[{"k":"א","text":{"he":"מתייחס לשאלה האם ניתן לארגן את פריטי השאלון לתת-קטיגוריות ולנושאי משנה (מבנה הגורמים). (","ar":"يتعلق بالسؤال عمّا إذا كان بالإمكان تنظيم بنود الاستبيان في فئات فرعية وموضوعات فرعية (بنية العوامل)."}},{"k":"ב","text":{"he":"מתייחס לשאלה עד כמה פריטי השאלון מייצגים את המשתנה באופן כללי.","ar":"يتعلق بمدى تمثيل بنود الاستبيان للمتغير عموماً."}},{"k":"ג","text":{"he":"מתייחס לשאלה האם יש עקביות ויציבות בשאלון.","ar":"يتعلق بالسؤال عمّا إذا كان الاستبيان يتسم بالاتساق والثبات."}},{"k":"ד","text":{"he":"מתייחס לשאלה האם הפריטים משקפים תת קבוצות במדגם.","ar":"يتعلق بالسؤال عمّا إذا كانت البنود تعكس مجموعات فرعية في العينة."}}],"explanation":{"he":"תוקף מבנה בודק אם המבנה הפנימי של השאלון תואם את התיאוריה (למשל, האם באמת יש 3 סוגי אינטליגנציה כמו שהתיאוריה טוענת).","ar":"يفحص صدق البناء ما إذا كان البناء الداخلي للاستبيان يتوافق مع النظرية (مثلاً، ما إذا كانت هناك فعلاً 3 أنواع من الذكاء كما تفترض النظرية)."}},{"n":20,"topic":"validity","answer":"ב","accepted":["ב"],"stem":{"he":"מהימנות השאלון:","ar":"ثبات الاستبيان:"},"opts":[{"k":"א","text":{"he":"בודקת עד כמה בשאלון יש תת קטיגוריות.","ar":"يفحص مدى وجود فئات فرعية في الاستبيان."}},{"k":"ב","text":{"he":"מתייחסת לשאלה האם השאלון יציב ונותן אותן תוצאות בהעברה חוזרת (עקביות). (","ar":"يتعلق بالسؤال عمّا إذا كان الاستبيان ثابتاً ويعطي النتائج نفسها عند تكرار تطبيقه (الاتساق)."}},{"k":"ג","text":{"he":"מתייחסת לשאלה עד כמה פריטי השאלון מייצגים את משתנה המחקר.","ar":"يتعلق بمدى تمثيل بنود الاستبيان لمتغير البحث."}},{"k":"ד","text":{"he":"מתייחסת לשאלה האם הפריטים משקפים תת קבוצות במדגם.","ar":"يتعلق بالسؤال عمّا إذا كانت البنود تعكس مجموعات فرعية في العينة."}}],"explanation":{"he":"מהימנות = האם כלי המדידה מדויק ועקבי (אם אמדוד שוב, אקבל אותה תוצאה).","ar":"الثبات يعني: هل أداة القياس دقيقة ومتسقة؟ (إذا قست مرة أخرى، فهل سأحصل على النتيجة نفسها؟)."}},{"n":21,"topic":"science","answer":"ג","accepted":["ג"],"stem":{"he":"מחקר מדעי הוא בהכרח מחקר המבוסס על:","ar":"البحث العلمي هو بالضرورة بحث يستند إلى:"},"opts":[{"k":"א","text":{"he":"השערות","ar":"الفرضيات"}},{"k":"ב","text":{"he":"ניסויים","ar":"التجارب"}},{"k":"ג","text":{"he":"נתונים אמפיריים","ar":"البيانات التجريبية"}},{"k":"ד","text":{"he":"שאלות מחקר","ar":"أسئلة البحث"}}],"explanation":{"he":"מדע חייב להתבסס על עובדות ונתונים מהמציאות (אמפיריות).","ar":"يجب أن يستند العلم إلى حقائق وبيانات من الواقع (تجريبية)."}},{"n":22,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"משתנה ותק בהוראה, שנמדד על ידי השאלה: \"האם אתה בעל ותק של: (1) 0-5 שנים, (2) 5-15 שנים (3) 15-25 שנים (4) 25 שנים ויותר\". הינו משתנה:","ar":"متغير سنوات الخبرة في التدريس، الذي يُقاس من خلال السؤال: «هل لديك خبرة مدتها: (1) 0-5 سنوات، (2) 5-15 سنة (3) 15-25 سنة (4) 25 سنة فأكثر؟» هو متغير:"},"opts":[{"k":"א","text":{"he":"כמותי","ar":"كمي"}},{"k":"ב","text":{"he":"קטיגוריאלי-דירוגי","ar":"فئوي-رتبي"}},{"k":"ג","text":{"he":"תיאורטי","ar":"نظري"}},{"k":"ד","text":{"he":"ניסויי","ar":"تجريبي"}}],"explanation":{"he":"מכיוון שהנתונים נאספו כטווחים (קבוצות) שיש ביניהן סדר (נמוך לגבוה), זהו משתנה דירוגי (ולא כמותי טהור כי איבדנו את המספר המדויק).","ar":"بما أن البيانات جُمعت على شكل نطاقات (مجموعات) بينها ترتيب من الأدنى إلى الأعلى، فهذا متغير رتبي (وليس كميًا خالصًا، لأننا فقدنا الرقم الدقيق)."}},{"n":23,"topic":"science","answer":"ד","accepted":["ד"],"stem":{"he":"מה מהבאים אינו שלב הכרחי בשלבי עבודת החוקר המדעי?","ar":"أيّ مما يلي ليس مرحلة ضرورية من مراحل عمل الباحث العلمي؟"},"opts":[{"k":"א","text":{"he":"בניית מערך מחקר","ar":"بناء تصميم بحث"}},{"k":"ב","text":{"he":"גיבוש השערות המחקר","ar":"صياغة فرضيات البحث"}},{"k":"ג","text":{"he":"גיבוש שאלת מחקר","ar":"صياغة سؤال بحث"}},{"k":"ד","text":{"he":"גיבוש דעה אישית על נושא המחקר (","ar":"تكوين رأي شخصي حول موضوع البحث ("}}],"explanation":{"he":"דעה אישית אינה רלוונטית ואף מפריעה לאובייקטיביות.","ar":"الرأي الشخصي غير ذي صلة، بل إنه يعيق الموضوعية."}},{"n":24,"topic":"validity","answer":"א","accepted":["א"],"stem":{"he":"תוקף כל השאלון/בחינה מתייחס ל...:","ar":"يشير الصدق الكلي للاستبيان/الامتحان إلى...:"},"opts":[{"k":"א","text":{"he":"המידה בה הכלי מודד את המשתנה התיאורטי שהוא אמור למדוד","ar":"الدرجة التي تقيس بها الأداة المتغير النظري الذي يُفترض أن تقيسه"}},{"k":"ב","text":{"he":"מידת האמינות של כלי המדידה","ar":"مدى موثوقية أداة القياس"}},{"k":"ג","text":{"he":"המידה בה יתקבלו תוצאות דומות בהעברה חוזרת","ar":"الدرجة التي تُستحصل بها نتائج متشابهة عند إعادة التطبيق"}},{"k":"ד","text":{"he":"המידה בה כלי המדידה משקף את המציאות","ar":"الدرجة التي تعكس بها أداة القياس الواقع"}}],"explanation":{"he":"זו ההגדרה הקלאסית של תוקף.","ar":"هذا هو التعريف الكلاسيكي للصدق."}},{"n":25,"topic":"validity","answer":"ב","accepted":["ב"],"stem":{"he":"חוקרת א' פיתחה שאלון לבדיקת שיתוף פעולה. חוקרת ב' טענה כי השאלון לא מתייחס לכל ההיבטים של שיתוף פעולה (חסרים פריטים על חומרי למידה). חוסר ההסכמה מתייחס ל:","ar":"طوّرت الباحثة أ استبيانًا لفحص التعاون. وادّعت الباحثة ب أن الاستبيان لا يتناول جميع جوانب التعاون (إذ تنقصه بنود عن مواد التعلّم). يتعلق عدم الاتفاق بـ:"},"opts":[{"k":"א","text":{"he":"תוקף מבנה של השאלון","ar":"صدق البناء للاستبيان"}},{"k":"ב","text":{"he":"תוקף התוכן של השאלון","ar":"صدق المحتوى للاستبيان"}},{"k":"ג","text":{"he":"מהימנות של השאלון","ar":"ثبات الاستبيان"}},{"k":"ד","text":{"he":"כל התשובות נכונות","ar":"جميع الإجابات صحيحة"}}],"explanation":{"he":"הטענה היא שחסר \"תוכן\" רלוונטי בשאלון (היבטים של חומרי למידה).","ar":"الادعاء هو أن الاستبيان يفتقر إلى «محتوى» ذي صلة (جوانب تتعلق بمواد التعلّم)."}},{"n":26,"topic":"science","answer":"ב","accepted":["ב"],"stem":{"he":"במה שונה מחקר כמותי לעומת מחקר איכותני?","ar":"بماذا يختلف البحث الكمي عن البحث النوعي؟"},"opts":[{"k":"א","text":{"he":"מחקר כמותי הינו מחקר מדעי ואילו איכותני לא","ar":"البحث الكمي بحث علمي، أما البحث النوعي فليس كذلك"}},{"k":"ב","text":{"he":"מחקר כמותי עונה על שאלות מחקר שונות (כמות, קשר) ממחקר איכותני (תהליך, משמעות)","ar":"يجيب البحث الكمي عن أسئلة بحث مختلفة (الكمية، والعلاقة) عن تلك التي يجيب عنها البحث النوعي (العملية، والمعنى)"}},{"k":"ג","text":{"he":"מחקר כמותי עוסק בנבדקים בעוד איכותני בספרות","ar":"يتناول البحث الكمي المشاركين، بينما يتناول البحث النوعي الأدبيات"}},{"k":"ד","text":{"he":"מחקר כמותי משתמש בכמות גדולה, איכותני בקטנה (זהו הבדל שכיח אך סעיף ב' מהותי יותר).","ar":"يستخدم البحث الكمي عددًا كبيرًا، بينما يستخدم البحث النوعي عددًا قليلًا (وهذا فرق شائع، لكن البند ب أكثر جوهرية)."}}],"explanation":{"he":"ההבדל המרכזי הוא שמחקר כמותי מחפש הכללות, מספרים וקשרים סטטיסטיים, ואיכותני מחפש עומק, משמעות ופרשנות.","ar":"يتمثل الفرق الأساسي في أن البحث الكمي يسعى إلى التعميمات والأرقام والعلاقات الإحصائية، بينما يسعى البحث النوعي إلى العمق والمعنى والتفسير."}},{"n":27,"topic":"science","answer":"א","accepted":["א"],"stem":{"he":"מה מבין המשפטים הבאים אינו יכול להיחשב נושא למחקר מדעי?","ar":"أيّ من العبارات التالية لا يمكن اعتباره موضوعًا لبحث علمي؟"},"opts":[{"k":"א","text":{"he":"כל תיכון דתי חייב להכיל דמות תורנית כראש המוסד (טענה נורמטיבית)","ar":"يجب أن تضم كل مدرسة ثانوية دينية شخصية دينية على رأس المؤسسة (ادعاء معياري)"}},{"k":"ב","text":{"he":"עשייה התנדבותית משפרת רווחה נפשית (טענה אמפירית)","ar":"يحسّن العمل التطوعي الرفاه النفسي (ادعاء تجريبي)"}},{"k":"ג","text":{"he":"בתיכונים דתיים ההצלחה בבגרויות גבוהה יותר (טענה אמפירית)","ar":"يكون النجاح في امتحانات البجروت أعلى في المدارس الثانوية الدينية (ادعاء تجريبي)"}},{"k":"ד","text":{"he":"ככל שרמות הלחץ גבוהות, ההצלחה עולה (טענה אמפירית)","ar":"كلما ارتفعت مستويات الضغط، ارتفع النجاح (ادعاء تجريبي)"}}],"explanation":{"he":"המילה \"חייב\" מצביעה על ערך/חוק דתי או מוסרי, לא על עובדה שניתן לבדוק במציאות (האם זה קורה בפועל או לא).","ar":"تشير كلمة «يجب» إلى قيمة أو حكم ديني أو أخلاقي، لا إلى حقيقة يمكن فحصها في الواقع (أي التحقق مما إذا كان ذلك يحدث فعليًا أم لا)."}},{"n":28,"topic":"design","answer":"ג","accepted":["ג"],"stem":{"he":"חוקר בודק אם מזג האוויר (קר, נעים, שרבי) משפיע על רמת הריכוז (0-4). מה נכון?","ar":"يفحص باحث ما إذا كان الطقس (باردًا، معتدلًا، أو حارًا وجافًا) يؤثر في مستوى التركيز (0-4). ما الصحيح؟"},"opts":[{"k":"א","text":{"he":"מזג האוויר הוא המשתנה התלוי","ar":"الطقس هو المتغير التابع"}},{"k":"ב","text":{"he":"מזג האוויר הוא משתנה כמותי","ar":"الطقس متغير كمي"}},{"k":"ג","text":{"he":"מזג האוויר הוא המשתנה הבלתי תלוי, ורמת הריכוז היא התלוי","ar":"الطقس هو المتغير المستقل، ومستوى التركيز هو المتغير التابع"}},{"k":"ד","text":{"he":"שני המשתנים כמותיים","ar":"كلا المتغيرين كميان"}}],"explanation":{"he":"מזג האוויר הוא הגורם המשפיע (ב\"ת) והריכוז הוא התוצאה הנמדדת (תלוי).","ar":"الطقس هو العامل المؤثر (المتغير المستقل)، والتركيز هو النتيجة التي يجري قياسها (المتغير التابع)."}},{"n":29,"topic":"variables","answer":"ד","accepted":["ד"],"stem":{"he":"גליה בחנה קשר בין מין, גיל, השכלה וותק לבין מוטיבציה. מה נכון?","ar":"فحصت غاليا العلاقة بين الجنس والعمر والتعليم والخبرة والدافعية. ما الصحيح؟"},"opts":[{"k":"א","text":{"he":"המשתנה התלוי הוא קטיגוריאלי","ar":"المتغير التابع فئوي"}},{"k":"ב","text":{"he":"כל המשתנים הבלתי תלויים הם כמותיים","ar":"جميع المتغيرات المستقلة كمية"}},{"k":"ג","text":{"he":"יש שלושה משתנים ב\"ת ושני תלויים","ar":"هناك ثلاثة متغيرات مستقلة ومتغيران تابعان"}},{"k":"ד","text":{"he":"מין הנבדק הוא המשתנה הבלתי תלוי היחידי שהוא קטיגוריאלי (השאר כמותיים: גיל, השכלה, ותק)","ar":"جنس المشارك هو المتغير المستقل الفئوي الوحيد (أما البقية فهي كمية: العمر، والتعليم، والخبرة)"}}],"explanation":{"he":"מין (זכר/נקבה) הוא שמי. גיל, השכלה (בשנים) וותק (בשנים) הם כמותיים.","ar":"الجنس (ذكر/أنثى) متغير اسمي. أما العمر والتعليم (بالسنوات) والخبرة (بالسنوات) فهي متغيرات كمية."}},{"n":30,"topic":"variables","answer":"א","accepted":["א"],"stem":{"he":"משוער כי אנשים בעלי חוסר מודעות פגיעים יותר לחרדה (סולם ליקרט) בהשוואה לבעלי מודעות גבוהה.","ar":"يُفترض أن الأشخاص ذوي الوعي المنخفض أكثر عرضة للقلق (مقياس ليكرت) مقارنةً بذوي الوعي المرتفع."},"opts":[{"k":"א","text":{"he":"המשתנה התלוי הוא כמותי (חרדה) והבלתי תלוי הוא קטיגוריאלי (רמת מודעות - נמוכה/גבוהה)","ar":"المتغير التابع كمي (القلق)، والمتغير المستقل فئوي (مستوى الوعي - منخفض/مرتفع)"}},{"k":"ב","text":{"he":"אף תשובה אינה נכונה","ar":"لا توجد إجابة صحيحة"}},{"k":"ג","text":{"he":"שניהם קטיגוריאליים","ar":"كلاهما فئويان"}},{"k":"ד","text":{"he":"שניהם כמותיים","ar":"كلاهما كميان"}}],"explanation":{"he":"התלוי הוא החרדה (ציון בסולם), הב\"ת שמחלק לקבוצות הוא המודעות (יש/אין).","ar":"المتغير التابع هو القلق (درجة على المقياس)، والمتغير المستقل الذي يقسم المشاركين إلى مجموعات هو الوعي (منخفض/مرتفع)."}},{"n":31,"topic":"variables","answer":"א","accepted":["א"],"stem":{"he":"הזמן בו נדרש לנהג ללחוץ על הבלם הוא משתנה כמותי רציף.","ar":"الوقت الذي يحتاجه السائق للضغط على المكابح هو متغير كمي متصل."},"opts":[{"k":"א","text":{"he":"נכון","ar":"صحيح"}},{"k":"ב","text":{"he":"לא נכון","ar":"غير صحيح"}}],"explanation":{"he":"זמן נמדד על רצף ויכול לקבל שברים, ויש לו אפס מוחלט.","ar":"يُقاس الوقت على متصل، ويمكن أن يأخذ قيماً كسرية، وله صفر مطلق."}},{"n":32,"topic":"variables","answer":"א","accepted":["א"],"stem":{"he":"צבע העיניים של 100 נבדקים הוא משתנה קטגוריאלי.","ar":"لون عيون 100 من المفحوصين هو متغير فئوي."},"opts":[{"k":"א","text":{"he":"נכון","ar":"صحيح"}},{"k":"ב","text":{"he":"לא נכון","ar":"غير صحيح"}}],"explanation":{"he":"צבע עיניים הוא שמות (כחול, חום) ללא משמעות מספרית.","ar":"ألوان العين مجرد تسميات (أزرق، بني) ولا تحمل معنىً عدديًا."}},{"n":33,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"מספר קו האוטובוס (למשל קו 480) הוא:","ar":"رقم خط الحافلة (مثل الخط 480) هو:"},"opts":[{"k":"א","text":{"he":"משתנה כמותי","ar":"متغير كمي"}},{"k":"ב","text":{"he":"משתנה קטיגוריאלי-שמי (זהו רק \"שם\" לקו, אין משמעות לכמות)","ar":"متغير فئوي اسمي (إنه مجرد «اسم» لخط الحافلة، وليس للكمية أي معنى)"}},{"k":"ג","text":{"he":"משתנה כמותי רציף","ar":"متغير كمي متصل"}},{"k":"ד","text":{"he":"כל התשובות נכונות","ar":"جميع الإجابات صحيحة"}}],"explanation":{"he":"המספר \"480\" הוא רק תווית זיהוי, אי אפשר לעשות עליו ממוצע שיש לו משמעות.","ar":"الرقم «480» مجرد تسمية تعريفية للخط، ولا يمكن حساب متوسط له تكون له دلالة."}},{"n":34,"topic":"variables","answer":"ג","accepted":["ג"],"stem":{"he":"\"מחקרים מצאו מתאם חיובי בין אחריות חברתית להצלחה עסקית\". מה ניתן לומר על \"הצלחה עסקית\"?","ar":"«وجدت دراسات ارتباطًا إيجابيًا بين المسؤولية الاجتماعية والنجاح التجاري». ما الذي يمكن قوله عن «النجاح التجاري»؟"},"opts":[{"k":"א","text":{"he":"הצלחה עסקית היא תרומה לחברה","ar":"النجاح التجاري هو إسهام في المجتمع"}},{"k":"ב","text":{"he":"החוקרים הגדירו את האחריות החברתית אופרציונלית","ar":"عرّف الباحثون المسؤولية الاجتماعية تعريفًا إجرائيًا"}},{"k":"ג","text":{"he":"לא מתואר כאן מהי ההגדרה האופרציונלית של הצלחה עסקית (לא נאמר איך מדדו אותה - רווחים? מניות?)","ar":"لم يُوضَّح هنا ما التعريف الإجرائي للنجاح التجاري (لم يُذكر كيف قاسوه: بالأرباح؟ بالأسهم؟)"}},{"k":"ד","text":{"he":"החוקרים הגדירו את ההצלחה אופרציונלית","ar":"عرّف الباحثون النجاح تعريفًا إجرائيًا"}}],"explanation":{"he":"בקטע נכתב שמצאו קשר, אך לא פורט כיצד נמדדה ההצלחה העסקית.","ar":"ورد في المقطع أنهم وجدوا ارتباطًا، لكن لم يُوضَّح كيف قيس النجاح التجاري."}},{"n":35,"topic":"design","answer":"ב","accepted":["ב"],"stem":{"he":"חוקר בודק הבדל בין ילדי חינוך מיוחד לרגילים ביחס להתנהגות חברתית. מהו המשתנה הבלתי תלוי?","ar":"يفحص باحث الفرق بين أطفال التربية الخاصة والأطفال العاديين من حيث السلوك الاجتماعي. ما المتغير المستقل؟"},"opts":[{"k":"א","text":{"he":"התנהגות חברתית","ar":"السلوك الاجتماعي"}},{"k":"ב","text":{"he":"סוג הקבוצה (חינוך מיוחד / רגיל)","ar":"نوع المجموعة (تربية خاصة / تعليم عادي)"}},{"k":"ג","text":{"he":"ילדי חינוך מיוחד","ar":"أطفال التربية الخاصة"}},{"k":"ד","text":{"he":"הילדים הרגילים","ar":"الأطفال العاديون"}}],"explanation":{"he":"המשתנה שמגדיר את הקבוצות להשוואה הוא סוג החינוך.","ar":"المتغير الذي يحدد المجموعات التي تجري المقارنة بينها هو نوع التعليم."}},{"n":36,"topic":"design","answer":"ג","accepted":["ג"],"stem":{"he":"במחקר הנ\"ל, \"ילדי חינוך מיוחד\" מייצגים:","ar":"في البحث المذكور أعلاه، يمثّل «أطفال التربية الخاصة»:"},"opts":[{"k":"א","text":{"he":"משתנה בלתי תלוי","ar":"متغير مستقل"}},{"k":"ב","text":{"he":"סוג הקבוצה","ar":"نوع المجموعة"}},{"k":"ג","text":{"he":"ערך בתוך המשתנה \"סוג הקבוצה\"","ar":"قيمة ضمن متغير «نوع المجموعة»"}},{"k":"ד","text":{"he":"משתנה תלוי","ar":"متغير تابع"}}],"explanation":{"he":"\"חינוך מיוחד\" הוא אחת האופציות (ערך) של המשתנה \"סוג מסגרת\".","ar":"«التربية الخاصة» إحدى الخيارات (قيمة) لمتغير «نوع الإطار»."}},{"n":37,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"סוציולוג אסף נתונים על גיל כקטגוריות (20-30, 30-40). האם הוא יכול להפוך את זה למשתנה רציף?","ar":"جمع عالم اجتماع بيانات العمر على شكل فئات (20-30، 30-40). هل يمكنه تحويلها إلى متغير متصل؟"},"opts":[{"k":"א","text":{"he":"כן, בקלות","ar":"نعم، بسهولة"}},{"k":"ב","text":{"he":"לא, כי לא אסף מראש את הנתונים המדויקים (איבד את המידע)","ar":"لا، لأنه لم يجمع البيانات الدقيقة مسبقًا (فقد المعلومات)"}},{"k":"ג","text":{"he":"אי אפשר לדעת","ar":"لا يمكن معرفة ذلك"}},{"k":"ד","text":{"he":"תלוי בתוכנה","ar":"يتوقف الأمر على البرنامج"}}],"explanation":{"he":"אם אספת נתונים כטווחים (20-30), אי אפשר לדעת אם מישהו הוא בן 21 או 29, ולכן אי אפשר לחזור למספר מדויק.","ar":"إذا جُمعت البيانات على شكل فئات (20-30)، فلا يمكن معرفة ما إذا كان عمر الشخص 21 أم 29، ولذلك لا يمكن الرجوع إلى رقم دقيق."}},{"n":38,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"משתנה שמי (קטיגוריאלי) הוא בדרך כלל משתנה:","ar":"المتغير الاسمي (الفئوي) هو عادةً متغير:"},"opts":[{"k":"א","text":{"he":"תלוי","ar":"تابع"}},{"k":"ב","text":{"he":"בלתי תלוי (כמו מגדר, סוג טיפול)","ar":"مستقل (مثل الجنس، ونوع العلاج)"}},{"k":"ג","text":{"he":"שניהם","ar":"كلاهما"}},{"k":"ד","text":{"he":"אי אפשר לדעת","ar":"لا يمكن معرفة ذلك"}}],"explanation":{"he":"בדרך כלל משתנים שמיים (מגדר, לאום, סוג טיפול) משמשים לחלוקה לקבוצות (משתנה מסביר/ב\"ת).","ar":"تُستخدم المتغيرات الاسمية عادةً (مثل الجنس، والقومية، ونوع العلاج) لتقسيم المشاركين إلى مجموعات (متغير تفسيري/متغير مستقل)."}},{"n":39,"topic":"variables","answer":"ב","accepted":["ב","ג"],"stem":{"he":"בשאלת הבדל, בדרך כלל המשתנה התלוי הוא:","ar":"في سؤال يتناول الفروق، يكون المتغير التابع عادةً:"},"opts":[{"k":"א","text":{"he":"בדיד","ar":"متقطع"}},{"k":"ב","text":{"he":"רציף (למשל ציון במבחן, זמן ביצוע)","ar":"متصل (مثل علامة الامتحان، ووقت الأداء)"}},{"k":"ג","text":{"he":"יכול להיות גם בדיד וגם רציף","ar":"يمكن أن يكون متقطعًا أو متصلًا"}},{"k":"ד","text":{"he":"שמי","ar":"اسمي"}}],"explanation":{"he":"כדי להשוות ממוצעים (במבחן t למשל), המשתנה הנבדק (התלוי) צריך להיות מספרי.","ar":"لمقارنة المتوسطات (في اختبار t، مثلًا)، يجب أن يكون المتغير الذي يجري فحصه (التابع) عدديًا."}},{"n":40,"topic":"design","answer":"ב","accepted":["ב"],"stem":{"he":"תזונאי נתן ל-3 קבוצות מזון שונה (לחם, בשר, מרק) ובדק ירידה במשקל. מהו מערך המחקר והמשתנה הבלתי תלוי?","ar":"قدّم اختصاصي تغذية لـ3 مجموعات أنواعًا مختلفة من الطعام (الخبز، اللحم، الحساء)، وفحص انخفاض الوزن. ما تصميم البحث وما المتغير المستقل؟"},"opts":[{"k":"א","text":{"he":"מתאמי, סוג המזון","ar":"ارتباطي، نوع الطعام"}},{"k":"ב","text":{"he":"השוואתי, סוג המזון","ar":"مقارن، نوع الطعام"}},{"k":"ג","text":{"he":"השוואתי, משקל","ar":"مقارن، الوزن"}},{"k":"ד","text":{"he":"מתאמי, משקל","ar":"ارتباطي، الوزن"}}],"explanation":{"he":"השוואה בין 3 קבוצות. המשתנה המבחין ביניהן הוא סוג המזון.","ar":"تجري المقارنة بين 3 مجموعات. والمتغير الذي يميز بينها هو نوع الطعام."}},{"n":41,"topic":"variables","answer":"א","accepted":["א"],"stem":{"he":"כמות הבתים המתוכננים בשכונה החדשה היא משתנה:","ar":"عدد المنازل المخططة في الحي الجديد هو متغير:؟"},"opts":[{"k":"א","text":{"he":"בדיד (אין חצי בית)","ar":"متقطع (لا يوجد نصف منزل)"}},{"k":"ב","text":{"he":"שמי","ar":"اسمي"}},{"k":"ג","text":{"he":"דירוגי","ar":"رتبي"}},{"k":"ד","text":{"he":"רציף","ar":"متصل"}}],"explanation":{"he":"סופרים בתים במספרים שלמים.","ar":"نَعُدّ المنازل بأعداد صحيحة."}},{"n":42,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"סוג דם הוא משתנה:","ar":"فصيلة الدم هي متغير:"},"opts":[{"k":"א","text":{"he":"בדיד","ar":"متقطع"}},{"k":"ב","text":{"he":"שמי (A, B, O - אין משמעות כמותית)","ar":"اسمي (A, B, O - لا دلالة كمية لها)"}},{"k":"ג","text":{"he":"דירוגי","ar":"رتبي"}},{"k":"ד","text":{"he":"רציף","ar":"متصل"}}],"explanation":{"he":"סוגי דם הם קטגוריות ללא סדר היררכי.","ar":"فصائل الدم فئات لا يوجد بينها ترتيب هرمي."}},{"n":43,"topic":"variables","answer":"א","accepted":["א"],"stem":{"he":"בדיקת הבדל בין בנים לבנות בדקות במקלחת. המשתנים הם:","ar":"فحص الفرق بين البنين والبنات في عدد دقائق الاستحمام. المتغيرات هي:"},"opts":[{"k":"א","text":{"he":"תלוי: דקות מקלחת. בלתי תלוי: מגדר.","ar":"تابع: دقائق الاستحمام. مستقل: الجنس."}},{"k":"ב","text":{"he":"תלוי: מגדר. בלתי תלוי: בנים ובנות.","ar":"تابع: الجنس. مستقل: البنون والبنات."}},{"k":"ג","text":{"he":"אין תלוי.","ar":"لا يوجد متغير تابع."}},{"k":"ד","text":{"he":"שני בלתי תלויים.","ar":"متغيران مستقلان."}}],"explanation":{"he":"המגדר הוא הגורם הממיין (ב\"ת), זמן המקלחת הוא התוצאה הנמדדת (תלוי).","ar":"الجنس هو العامل الذي يُصنّف الأفراد (متغير مستقل)، ومدة الاستحمام هي النتيجة التي تُقاس (متغير تابع)."}},{"n":44,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"בדקו אם הידע בחשבון והידע בקריאה של בנים טובים יותר משל בנות. במחקר זה:","ar":"فحصوا ما إذا كانت معرفة البنين بالحساب والقراءة أفضل من معرفة البنات. في هذه الدراسة:"},"opts":[{"k":"א","text":{"he":"משתנה ב\"ת אחד (מגדר), משתנה תלוי אחד.","ar":"متغير مستقل واحد (الجنس)، ومتغير تابع واحد."}},{"k":"ב","text":{"he":"משתנה ב\"ת אחד (מגדר), 2 משתנים תלויים (חשבון, קריאה).","ar":"متغير مستقل واحد (الجنس)، و2 متغيران تابعان (الحساب، القراءة)."}},{"k":"ג","text":{"he":"2 ב\"ת, 2 תלויים.","ar":"2 متغيران مستقلان، و2 متغيران تابعان."}},{"k":"ד","text":{"he":"2 ב\"ת, 1 תלוי.","ar":"2 متغيران مستقلان، ومتغير تابع واحد."}}],"explanation":{"he":"משווים בנים/בנות (ב\"ת 1) בשני תחומים שונים: חשבון וקריאה (2 משתנים תלויים).","ar":"نقارن بين البنين والبنات (متغير مستقل واحد) في مجالين مختلفين: الحساب والقراءة (متغيران تابعان)."}},{"n":45,"topic":"variables","answer":"ד","accepted":["ד"],"stem":{"he":"בדקו בקרב אותם תלמידים האם הידע בחשבון גבוה יותר מהידע בקריאה שלהם. במחקר זה:","ar":"فحصوا لدى الطلاب أنفسهم ما إذا كانت معرفتهم بالحساب أعلى من معرفتهم بالقراءة. في هذه الدراسة:"},"opts":[{"k":"א","text":{"he":"משתנה ב\"ת אחד (סוג המקצוע - חשבון/קריאה), משתנה תלוי אחד (רמת הידע).","ar":"متغير مستقل واحد (نوع المادة - الحساب/القراءة)، ومتغير تابع واحد (مستوى المعرفة)."}},{"k":"ב","text":{"he":"ב\"ת אחד, 2 תלויים.","ar":"متغير مستقل واحد، و2 متغيران تابعان."}},{"k":"ג","text":{"he":"2 ב\"ת, 2 תלויים.","ar":"2 متغيران مستقلان، و2 متغيران تابعان."}},{"k":"ד","text":{"he":"זהו מערך תוך-נבדקי (השוואה בתוך אותו אדם).","ar":"هذا تصميم داخل الأفراد (مقارنة داخل الشخص نفسه)."}}],"explanation":{"he":"כאן בודקים בתוך הנבדק מה יותר גבוה (חשבון או קריאה). המשתנה הבלתי תלוי הוא \"המקצוע\" והתלוי הוא הציון.","ar":"نفحص هنا لدى الطلاب أنفسهم أيهما أعلى (الحساب أم القراءة). المتغير المستقل هو «المادة»، والمتغير التابع هو العلامة."}},{"n":46,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"\"כשנטייה פוליטית באה לידי ביטוי ביציאה להפגנות\" זוהי:","ar":"«عندما يتجلى التوجه السياسي في الخروج للمشاركة في المظاهرات»؛ فهذا:"},"opts":[{"k":"א","text":{"he":"הגדרה תיאורטית","ar":"تعريف نظري"}},{"k":"ב","text":{"he":"הגדרה אופרציונלית לנטייה פוליטית (פעולה נמדדת)","ar":"تعريف إجرائي للتوجه السياسي (سلوك مقاس)"}},{"k":"ג","text":{"he":"גם וגם","ar":"كلاهما"}},{"k":"ד","text":{"he":"אי אפשר לדעת","ar":"لا يمكن معرفة ذلك"}}],"explanation":{"he":"הפיכת המושג המופשט \"נטייה פוליטית\" להתנהגות מדידה (יציאה להפגנה).","ar":"تحويل المفهوم المجرد «التوجه السياسي» إلى سلوك قابل للقياس (الخروج للمشاركة في مظاهرة)."}},{"n":47,"topic":"science","answer":"א","accepted":["א"],"stem":{"he":"מהו מחקר לא אמפירי?","ar":"ما البحث غير التجريبي؟"},"opts":[{"k":"א","text":{"he":"עיוני (תיאורטי בלבד)","ar":"نظري (نظري فقط)"}},{"k":"ב","text":{"he":"ניסויי","ar":"تجريبي"}},{"k":"ג","text":{"he":"איכותני","ar":"نوعي"}},{"k":"ד","text":{"he":"כמותי","ar":"كمي"}}],"explanation":{"he":"מחקר שלא אוסף נתונים מהשטח אלא מתבסס על מחשבה וספרות.","ar":"بحث لا يجمع بيانات من الميدان، بل يستند إلى التفكير والأدبيات."}},{"n":48,"topic":"design","answer":"א","accepted":["א"],"stem":{"he":"מה בודק מחקר מתאמי?","ar":"ما الذي يفحصه البحث الارتباطي؟"},"opts":[{"k":"א","text":{"he":"קשר וניבוי","ar":"العلاقة والتنبؤ"}},{"k":"ב","text":{"he":"סיבות וגורמים (סיבתיות)","ar":"الأسباب والعوامل (السببية)"}},{"k":"ג","text":{"he":"מובהקות בלבד","ar":"الدلالة الإحصائية فقط"}},{"k":"ד","text":{"he":"מהימנות","ar":"الثبات"}}],"explanation":{"he":"הקשר הסטטיסטי מאפשר לנבא משתנה אחד על סמך השני, אך לא להוכיח סיבתיות.","ar":"تتيح العلاقة الإحصائية التنبؤ بمتغير واحد استنادًا إلى الآخر، لكنها لا تثبت السببية."}},{"n":49,"topic":"variables","answer":"ג","accepted":["ג"],"stem":{"he":"מהי ההגדרה של \"משתנה\"?","ar":"ما تعريف «المتغير»؟"},"opts":[{"k":"א","text":{"he":"כל דבר שיכול להשתנות","ar":"كل شيء يمكن أن يتغير"}},{"k":"ב","text":{"he":"ערך אחד בלבד","ar":"قيمة واحدة فقط"}},{"k":"ג","text":{"he":"תכונה שיכולה לקבל לפחות שני ערכים","ar":"خاصية يمكن أن تأخذ قيمتين على الأقل"}},{"k":"ד","text":{"he":"כל דבר הניתן למדידה","ar":"كل شيء يمكن قياسه"}}],"explanation":{"he":"אם יש רק ערך אחד, זה \"קבוע\", לא משתנה.","ar":"إذا كانت له قيمة واحدة فقط، فهو «ثابت» وليس متغيرًا."}},{"n":50,"topic":"variables","answer":"א","accepted":["א"],"stem":{"he":"משתנה בדיד:","ar":"المتغير المتقطع:"},"opts":[{"k":"א","text":{"he":"הערכים שלו שלמים וניתנים לספירה (אין שברים)","ar":"قيمه أعداد صحيحة وقابلة للعد (لا توجد كسور)"}},{"k":"ב","text":{"he":"ערכים שלמים שלא ניתנים לספירה","ar":"قيم صحيحة لا يمكن عدّها"}},{"k":"ג","text":{"he":"שברים עשרוניים","ar":"كسور عشرية"}},{"k":"ד","text":{"he":"לא ניתן למדידה","ar":"لا يمكن قياسه"}}],"explanation":{"he":"כמו מספר ילדים, מספר חדרים.","ar":"مثل عدد الأطفال وعدد الغرف."}},{"n":51,"topic":"variables","answer":"ג","accepted":["ג"],"stem":{"he":"חוקר בדק הבדל בין בנים לבנות ברמת הקשבה. המשתנה הבלתי תלוי:","ar":"فحص باحث الفرق بين البنين والبنات في مستوى الإصغاء. المتغير المستقل:"},"opts":[{"k":"א","text":{"he":"השיעורים","ar":"الدروس"}},{"k":"ב","text":{"he":"רמת ההקשבה","ar":"مستوى الإصغاء"}},{"k":"ג","text":{"he":"המגדר","ar":"الجنس"}},{"k":"ד","text":{"he":"החוקר","ar":"الباحث"}}],"explanation":{"he":"הוא הגורם המגדיר את הקבוצות.","ar":"هو العامل الذي يحدد المجموعات."}},{"n":52,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"בשאלה הנ\"ל - המשתנה התלוי:","ar":"في السؤال أعلاه، المتغير التابع:"},"opts":[{"k":"א","text":{"he":"השיעורים","ar":"الدروس"}},{"k":"ב","text":{"he":"רמת ההקשבה","ar":"مستوى الإصغاء"}},{"k":"ג","text":{"he":"המגדר","ar":"الجنس"}},{"k":"ד","text":{"he":"החוקר","ar":"الباحث"}}],"explanation":{"he":"היא הדבר שנמדד.","ar":"هو الشيء الذي يُقاس."}},{"n":53,"topic":"science","answer":"א","accepted":["א"],"stem":{"he":"כאשר מקבלים את השערת המחקר (במבחן סטטיסטי):","ar":"عندما نقبل فرضية البحث (في اختبار إحصائي):"},"opts":[{"k":"א","text":{"he":"קיים הבדל מובהק / קשר מובהק.","ar":"يوجد فرق دال إحصائيًا / توجد علاقة دالة إحصائيًا."}},{"k":"ב","text":{"he":"מוכיחים שהשערת המחקר לא נכונה.","ar":"نثبت أن فرضية البحث غير صحيحة."}},{"k":"ג","text":{"he":"אין הבדל מובהק.","ar":"لا يوجد فرق دال إحصائيًا."}},{"k":"ד","text":{"he":"השערת ה-0 נכונה.","ar":"فرضية الصفر صحيحة."}}],"explanation":{"he":"המשמעות הסטטיסטית של קבלת השערת המחקר.","ar":"هذا هو المعنى الإحصائي لقبول فرضية البحث."}},{"n":54,"topic":"variables","answer":"ד","accepted":["ד"],"stem":{"he":"הבדל \"לא מובהק\" פירושו:","ar":"الفرق «غير الدال إحصائيًا» يعني:"},"opts":[{"k":"א","text":{"he":"קיים הבדל במדגם בלבד.","ar":"يوجد فرق في العينة فقط."}},{"k":"ב","text":{"he":"לא קיים הבדל סטטיסטי (מקבלים את השערת האפס).","ar":"لا يوجد فرق إحصائي (نقبل فرضية الصفر)."}},{"k":"ג","text":{"he":"לא ניתן להכליל מהמדגם לאוכלוסייה.","ar":"لا يمكن التعميم من العينة إلى المجتمع."}},{"k":"ד","text":{"he":"כל התשובות נכונות (בעצם לא ניתן לדחות את H0).","ar":"كل الإجابات صحيحة (في الواقع لا يمكن رفض H0)."}}],"explanation":{"he":"לא מובהק = התוצאה יכלה להתקבל במקרה, ולכן מקבלים את השערת האפס (אין הבדל במציאות).","ar":"غير دال إحصائيًا = كان من الممكن الحصول على النتيجة بالمصادفة، ولذلك نقبل فرضية الصفر (لا يوجد فرق في الواقع)."}},{"n":55,"topic":"stats","answer":"ב","accepted":["ב"],"stem":{"he":"מתי מבצעים מבחן t למדגמים בלתי תלויים?","ar":"متى نجري اختبار t للعينات المستقلة؟"},"opts":[{"k":"א","text":{"he":"בודקים קשר","ar":"نفحص علاقة"}},{"k":"ב","text":{"he":"בודקים הבדלים בממוצעים בין שתי קבוצות שונות (זרות) במשתנה כמותי.","ar":"نفحص الفروق بين المتوسطات لمجموعتين مختلفتين (مستقلتين) في متغير كمي."}},{"k":"ג","text":{"he":"בודקים הבדל בין מספר קבוצות (זה ANOVA)","ar":"نفحص الفرق بين عدة مجموعات (وهذا هو ANOVA)"}},{"k":"ד","text":{"he":"בודקים ניבוי","ar":"نفحص التنبؤ"}}],"explanation":{"he":"מבחן t לבלתי תלויים משווה ממוצעים של שתי קבוצות נפרדות.","ar":"يقارن اختبار t للعينات المستقلة بين متوسطَي مجموعتين منفصلتين."}},{"n":56,"topic":"stats","answer":"ב","accepted":["ב"],"stem":{"he":"בבדיקת קשר בין מספר ארונות בחדר לשעות שהייה, נמצא r = -0.7. מסקנה:","ar":"عند فحص العلاقة بين عدد الخزائن في الغرفة وساعات الإقامة، وُجد r = -0.7. الاستنتاج:"},"opts":[{"k":"א","text":{"he":"ככל שיש יותר ארונות, שוהים יותר שעות.","ar":"كلما زاد عدد الخزائن، زادت ساعات الإقامة."}},{"k":"ב","text":{"he":"ככל שיש יותר ארונות, שוהים פחות שעות (קשר שלילי).","ar":"كلما زاد عدد الخزائن، قلت ساعات الإقامة (علاقة سلبية)."}},{"k":"ג","text":{"he":"ככל שיש פחות ארונות, שוהים פחות שעות.","ar":"كلما قل عدد الخزائن، قلت ساعات الإقامة."}},{"k":"ד","text":{"he":"אין קשר.","ar":"لا توجد علاقة."}}],"explanation":{"he":"סימן המינוס אומר שהם הולכים הפוך. יותר ארונות -> פחות זמן שהייה.","ar":"تشير إشارة السالب إلى أن المتغيرين يتغيران في اتجاهين متعاكسين. عدد أكبر من الخزائن ← وقت إقامة أقل."}},{"n":57,"topic":"stats","answer":"א","accepted":["א"],"stem":{"he":"אם למתאם מוצמדת כוכבית אחת (*) פירוש הדבר:","ar":"إذا أُرفقت بمعامل الارتباط نجمة واحدة (*)، فهذا يعني:"},"opts":[{"k":"א","text":{"he":"מובהק ברמה של p<0.05 (סיכוי של 95% שקיים באוכלוסייה ו-5% טעות).","ar":"دال إحصائيًا عند مستوى p<0.05 (احتمال 95% أن العلاقة موجودة في المجتمع واحتمال خطأ 5%)."}},{"k":"ב","text":{"he":"מובהק ב-99%.","ar":"دال إحصائيًا بنسبة 99%."}},{"k":"ג","text":{"he":"לא מובהק.","ar":"غير دال إحصائيًا."}},{"k":"ד","text":{"he":"לא ניתן לדעת.","ar":"لا يمكن معرفة ذلك."}}],"explanation":{"he":"כוכבית אחת מסמנת בדרך כלל p<0.05.","ar":"تشير نجمة واحدة عادةً إلى p<0.05."}},{"n":58,"topic":"stats","answer":"ב","accepted":["ב"],"stem":{"he":"חוקר מצא מתאם 0.75 בין מסוגלות עצמית להבנה, ו-0.25 בין ידע מוקדם להבנה. במה כדאי להשקיע כדי לשפר ציונים?","ar":"وجد باحث معامل ارتباط 0.75 بين الكفاءة الذاتية والفهم، و0.25 بين المعرفة المسبقة والفهم. في أي مجال يجدر الاستثمار لتحسين العلامات؟"},"opts":[{"k":"א","text":{"he":"ברכישת ידע מוקדם","ar":"اكتساب معرفة مسبقة"}},{"k":"ב","text":{"he":"באימון למסוגלות עצמית (הקשר חזק יותר)","ar":"التدريب على الكفاءة الذاتية (العلاقة أقوى)"}},{"k":"ג","text":{"he":"שום דבר","ar":"لا شيء"}},{"k":"ד","text":{"he":"לא ניתן לדעת","ar":"لا يمكن معرفة ذلك"}}],"explanation":{"he":"המתאם גבוה יותר (0.75 לעומת 0.25), כלומר הקשר חזק יותר.","ar":"معامل الارتباط أعلى (0.75 مقارنةً بـ 0.25)، أي إن العلاقة أقوى."}},{"n":59,"topic":"stats","answer":"ג","accepted":["ג"],"stem":{"he":"מתאם של r = 0.30 הוא מתאם:","ar":"معامل ارتباط r = 0.30 هو معامل ارتباط:"},"opts":[{"k":"א","text":{"he":"גבוה","ar":"مرتفع"}},{"k":"ב","text":{"he":"בינוני-נמוך","ar":"متوسط-منخفض"}},{"k":"ג","text":{"he":"נמוך","ar":"منخفض"}},{"k":"ד","text":{"he":"נמוך מאוד","ar":"منخفض جدًا"}}],"explanation":{"he":"זהו קשר חלש עד בינוני (תלוי בתחום), אך התשובה הסבירה היא נמוך/בינוני.","ar":"هذه علاقة ضعيفة إلى متوسطة (بحسب المجال)، لكن الإجابة الأرجح هي منخفض/متوسط."}},{"n":60,"topic":"stats","answer":"א","accepted":["א"],"stem":{"he":"מתאם של -0.67 בין גיל לציון. מה זה אומר?","ar":"معامل ارتباط مقداره -0.67 بين العمر والعلامة. ماذا يعني ذلك؟"},"opts":[{"k":"א","text":{"he":"תלמידים מבוגרים קיבלו ציונים נמוכים יותר (קשר שלילי: גיל עולה -> ציון יורד).","ar":"حصل الطلاب الأكبر سنًا على علامات أقل (علاقة سلبية: يرتفع العمر ← تنخفض العلامة)."}},{"k":"ב","text":{"he":"תלמידים מבוגרים קיבלו ציונים גבוהים.","ar":"حصل الطلاب الأكبر سنًا على علامات أعلى."}},{"k":"ג","text":{"he":"אין קשר.","ar":"لا توجد علاقة."}},{"k":"ד","text":{"he":"הצעירים מבינים פחות.","ar":"يفهم الطلاب الأصغر سنًا بدرجة أقل."}}],"explanation":{"he":"קשר שלילי חזק. ככל שהגיל עולה, הציון יורד.","ar":"علاقة سلبية قوية. كلما زاد العمر، انخفضت العلامة."}},{"n":61,"topic":"stats","answer":"ד","accepted":["ד"],"stem":{"he":"איזה מתאם הוא החזק ביותר?","ar":"أيّ معامل ارتباط هو الأقوى؟"},"opts":[{"k":"א","text":{"he":"0.5","ar":"0.5"}},{"k":"ב","text":{"he":"0","ar":"0"}},{"k":"ג","text":{"he":"0.01","ar":"0.01"}},{"k":"ד","text":{"he":"0.6- (הערך המוחלט הוא הגבוה ביותר: 0.6)","ar":"0.6- (القيمة المطلقة هي الأعلى: 0.6)"}}],"explanation":{"he":"בודקים עוצמת קשר לפי הערך המוחלט (המרחק מ-0). 0.6 גדול מ-0.5.","ar":"تُقاس قوة العلاقة بحسب القيمة المطلقة (المسافة عن 0). 0.6 أكبر من 0.5."}},{"n":62,"topic":"design","answer":"ב","accepted":["ב"],"stem":{"he":"חוקרת רוצה לבדוק האם האזנה למוזיקה קלאסית משפרת את יכולת הזיכרון. היא מחלקת נבדקים אקראית לשתי קבוצות: קבוצה אחת מאזינה למוצרט והשניה יושבת בשקט, ולאחר מכן שתיהן מבצעות מבחן זיכרון. מהו המשתנה הבלתי תלוי?","ar":"تريد باحثة فحص ما إذا كان الاستماع إلى الموسيقى الكلاسيكية يحسّن القدرة على التذكر. تقسم المشاركين عشوائيًا إلى مجموعتين: تستمع إحداهما إلى موزارت، بينما تجلس الأخرى في هدوء، ثم تجري المجموعتان اختبارًا للذاكرة. ما المتغير المستقل؟"},"opts":[{"k":"א","text":{"he":"ציון מבחן הזיכרון","ar":"درجة اختبار الذاكرة"}},{"k":"ב","text":{"he":"סוג ההאזנה (מוזיקה קלאסית או שקט)","ar":"نوع الاستماع (موسيقى كلاسيكية أو صمت)"}},{"k":"ג","text":{"he":"רמת האינטליגנציה של הנבדקים","ar":"مستوى ذكاء المشاركين"}},{"k":"ד","text":{"he":"משך הזמן של הניסוי","ar":"مدة التجربة"}}],"explanation":{"he":".","ar":"."}},{"n":63,"topic":"stats","answer":"א","accepted":["א"],"stem":{"he":"במחקר נמצא מתאם של r = -0.85 בין מספר שעות השינה בלילה לבין רמת העצבנות ביום שלמחרת. מה משמעות הממצא?","ar":"وُجد في دراسة ارتباط مقداره r = -0.85 بين عدد ساعات النوم ليلًا ومستوى العصبية في اليوم التالي. ما دلالة هذه النتيجة؟"},"opts":[{"k":"א","text":{"he":"ככל שישנים יותר שעות, כך רמת העצבנות נוטה להיות נמוכה יותר באופן חזק.","ar":"كلما زادت ساعات النوم، انخفض مستوى العصبية على نحو ملحوظ."}},{"k":"ב","text":{"he":"ככל שישנים יותר שעות, כך רמת העצבנות עולה.","ar":"كلما زادت ساعات النوم، ارتفع مستوى العصبية."}},{"k":"ג","text":{"he":"יש קשר חלש מאוד בין שינה לעצבנות.","ar":"هناك علاقة ضعيفة جدًا بين النوم والعصبية."}},{"k":"ד","text":{"he":"חוסר שינה גורם לעצבנות.","ar":"قلة النوم تسبب العصبية."}}],"explanation":{"he":".","ar":"."}},{"n":64,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"כיצד תוגדר \"רמת השכלה\" הנמדדת לפי: \"יסודי\", \"תיכון\", \"תואר ראשון\", \"תואר שני ומעלה\"?","ar":"كيف يُعرَّف «مستوى التعليم» المقاس وفق الفئات: «ابتدائي»، «ثانوي»، «درجة البكالوريوس»، «درجة الماجستير فما فوق»؟"},"opts":[{"k":"א","text":{"he":"משתנה שמי (נומינלי)","ar":"متغير اسمي (نومينالي)"}},{"k":"ב","text":{"he":"משתנה סודר (אורדינלי)","ar":"متغير رتبي (أوردينالي)"}},{"k":"ג","text":{"he":"משתנה בדיד","ar":"متغير متقطع"}},{"k":"ד","text":{"he":"משתנה רציף","ar":"متغير مستمر"}}],"explanation":{"he":".","ar":"."}},{"n":65,"topic":"variables","answer":"ג","accepted":["ג"],"stem":{"he":"חוקר מגדיר \"אינטליגנציה\" כ-\"היכולת לפתור בעיות ולהסתגל למצבים חדשים\". איזה סוג הגדרה זו?","ar":"يعرّف باحث «الذكاء» بأنه «القدرة على حل المشكلات والتكيف مع مواقف جديدة». ما نوع هذا التعريف؟"},"opts":[{"k":"א","text":{"he":"הגדרה אופרציונלית","ar":"تعريف إجرائي"}},{"k":"ב","text":{"he":"הגדרה ניסויית","ar":"تعريف تجريبي"}},{"k":"ג","text":{"he":"הגדרה תיאורטית","ar":"تعريف نظري"}},{"k":"ד","text":{"he":"הגדרה סטטיסטית","ar":"تعريف إحصائي"}}],"explanation":{"he":".","ar":"."}},{"n":66,"topic":"variables","answer":"ג","accepted":["ג"],"stem":{"he":"איזה מהמשתנים הבאים הוא משתנה כמותי בדיד?","ar":"أيّ المتغيرات التالية متغير كمي متقطع؟"},"opts":[{"k":"א","text":{"he":"גובה בסנטימטרים","ar":"الطول بالسنتيمترات"}},{"k":"ב","text":{"he":"זמן ריצה בשניות","ar":"زمن الركض بالثواني"}},{"k":"ג","text":{"he":"מספר האחים במשפחה","ar":"عدد الإخوة في الأسرة"}},{"k":"ד","text":{"he":"טמפרטורת החדר","ar":"درجة حرارة الغرفة"}}],"explanation":{"he":".","ar":"."}},{"n":67,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"מהי מטרתו העיקרית של מחקר איכותני?","ar":"ما الهدف الأساسي من البحث النوعي؟"},"opts":[{"k":"א","text":{"he":"למצוא קשרים סטטיסטיים בין משתנים ולנבא תוצאות.","ar":"إيجاد علاقات إحصائية بين المتغيرات والتنبؤ بالنتائج."}},{"k":"ב","text":{"he":"להבין לעומק תופעות, חוויות ומשמעויות מנקודת מבטו של הנחקר.","ar":"فهم الظواهر والتجارب والمعاني بعمق من وجهة نظر الشخص موضع البحث."}},{"k":"ג","text":{"he":"להוכיח סיבתיות באמצעות ניסוי מבוקר.","ar":"إثبات السببية من خلال تجربة مضبوطة."}},{"k":"ד","text":{"he":"לדגום מספר רב ככל האפשר של נבדקים כדי להכליל על האוכלוסייה.","ar":"أخذ عينة تضم أكبر عدد ممكن من المشاركين للتعميم على المجتمع."}}],"explanation":{"he":".","ar":"."}},{"n":68,"topic":"validity","answer":"ב","accepted":["ב"],"stem":{"he":"כאשר חוקר טוען שהמבחן שבנה בודק \"ידע במתמטיקה\" אך בפועל המבחן דורש רמת קריאה גבוהה מאוד שמשפיעה על הציון, באיזה סוג תוקף יש פגיעה?","ar":"عندما يدّعي باحث أن الاختبار الذي أعدّه يقيس «المعرفة في الرياضيات»، لكن الاختبار يتطلب فعليًا مستوى عاليًا جدًا من القراءة يؤثر في الدرجة، فأي نوع من الصدق يتأثر؟"},"opts":[{"k":"א","text":{"he":"מהימנות המבחן","ar":"ثبات الاختبار"}},{"k":"ב","text":{"he":"תוקף מבנה","ar":"صدق البناء"}},{"k":"ג","text":{"he":"תוקף ניבוי","ar":"الصدق التنبؤي"}},{"k":"ד","text":{"he":"אובייקטיביות","ar":"الموضوعية"}}],"explanation":{"he":".","ar":"."}},{"n":69,"topic":"stats","answer":"ב","accepted":["ב"],"stem":{"he":"חוקר רוצה לבדוק אם יש הבדל בשכר הממוצע בין גברים לנשים בחברת הייטק. איזה מבחן סטטיסטי יתאים?","ar":"يريد باحث فحص ما إذا كان هناك فرق في متوسط الأجر بين الرجال والنساء في شركة تكنولوجيا متقدمة. أي اختبار إحصائي يلائم ذلك؟"},"opts":[{"k":"א","text":{"he":"מתאם פירסון","ar":"ارتباط بيرسون"}},{"k":"ב","text":{"he":"מבחן t למדגמים בלתי תלויים","ar":"اختبار t لعينتين مستقلتين"}},{"k":"ג","text":{"he":"מבחן t למדגמים תלויים (מזווגים)","ar":"اختبار t لعينتين تابعتين (مزدوجتين)"}},{"k":"ד","text":{"he":"רגרסיה לינארית","ar":"الانحدار الخطي"}}],"explanation":{"he":".","ar":"."}},{"n":70,"topic":"stats","answer":"ג","accepted":["ג"],"stem":{"he":"מהי השערת האפס () במחקר הבודק את הקשר בין מוטיבציה להצלחה?","ar":"ما فرضية العدم () في دراسة تفحص العلاقة بين الدافعية والنجاح؟"},"opts":[{"k":"א","text":{"he":"קיים קשר חיובי בין מוטיבציה להצלחה.","ar":"توجد علاقة إيجابية بين الدافعية والنجاح."}},{"k":"ב","text":{"he":"קיים קשר שלילי בין מוטיבציה להצלחה.","ar":"توجد علاقة سلبية بين الدافعية والنجاح."}},{"k":"ג","text":{"he":"לא קיים קשר בין מוטיבציה להצלחה באוכלוסייה.","ar":"لا توجد علاقة بين الدافعية والنجاح في المجتمع."}},{"k":"ד","text":{"he":"המוטיבציה משפיעה על ההצלחה.","ar":"تؤثر الدافعية في النجاح."}}],"explanation":{"he":".","ar":"."}},{"n":71,"topic":"validity","answer":"ג","accepted":["ג"],"stem":{"he":"איזה מהבאים הוא דוגמה למדגם נוחות?","ar":"أيّ مما يلي مثال على عينة ملاءمة؟"},"opts":[{"k":"א","text":{"he":"דגימת כל אדם חמישי ברשימת הסטודנטים של האוניברסיטה.","ar":"اختيار كل شخص خامس من قائمة طلاب الجامعة."}},{"k":"ב","text":{"he":"הגרלת מספרי תעודת זהות מתוך מרשם האוכלוסין.","ar":"سحب أرقام هويات عشوائيًا من سجل السكان."}},{"k":"ג","text":{"he":"חלוקת שאלונים לעוברים ושבים בקניון הקרוב לבית החוקר.","ar":"توزيع استبيانات على المارة في المركز التجاري الأقرب إلى منزل الباحث."}},{"k":"ד","text":{"he":"דגימת שכבות לפי אזורי מגורים.","ar":"أخذ عينة طبقية بحسب مناطق السكن."}}],"explanation":{"he":".","ar":"."}},{"n":72,"topic":"stats","answer":"ג","accepted":["ג"],"stem":{"he":"אם חוקר מצא שהמתאם בין \"זמן בילוי במסכים\" לבין \"אושר\" הוא 0.05, מה המסקנה?","ar":"إذا وجد باحث أن معامل الارتباط بين «الوقت الذي يُمضى أمام الشاشات» و«السعادة» هو 0.05، فما الاستنتاج؟"},"opts":[{"k":"א","text":{"he":"קיים קשר חיובי חזק.","ar":"توجد علاقة إيجابية قوية."}},{"k":"ב","text":{"he":"קיים קשר שלילי חזק.","ar":"توجد علاقة سلبية قوية."}},{"k":"ג","text":{"he":"אין קשר לינארי משמעותי בין המשתנים.","ar":"لا توجد علاقة خطية ذات شأن بين المتغيرين."}},{"k":"ד","text":{"he":"המסכים גורמים לעליה קטנה באושר.","ar":"تتسبب الشاشات في زيادة طفيفة في السعادة."}}],"explanation":{"he":".","ar":"."}},{"n":73,"topic":"stats","answer":"ב","accepted":["ב"],"stem":{"he":"במחקר שבדק השפעת תרופה, קבוצת הביקורת קיבלה פלסבו (תרופת דמה). מה תפקיד קבוצת הביקורת?","ar":"في بحث فحص تأثير دواء، تلقت مجموعة الضبط دواءً وهميًا (عقارًا صوريًا). ما وظيفة مجموعة الضبط؟"},"opts":[{"k":"א","text":{"he":"להגדיל את מספר הנבדקים במחקר.","ar":"زيادة عدد المشاركين في البحث."}},{"k":"ב","text":{"he":"לאפשר השוואה ולנטרל הסברים חלופיים (כמו אפקט הפלסבו או החלמה טבעית).","ar":"إتاحة المقارنة والحد من التفسيرات البديلة (مثل تأثير الدواء الوهمي أو التعافي الطبيعي)."}},{"k":"ג","text":{"he":"לוודא שכל הנבדקים מקבלים טיפול כלשהו.","ar":"التأكد من أن جميع المشاركين يتلقون نوعًا من العلاج."}},{"k":"ד","text":{"he":"לבדוק את תוקף התוכן של התרופה.","ar":"فحص صدق محتوى الدواء."}}],"explanation":{"he":".","ar":"."}},{"n":74,"topic":"validity","answer":"ב","accepted":["ב"],"stem":{"he":"מהימנות מסוג \"עקיבות פנימית\" (כמו אלפא של קרונבך) בודקת:","ar":"الثبات من نوع «الاتساق الداخلي» (مثل ألفا كرونباخ) يفحص:"},"opts":[{"k":"א","text":{"he":"האם המבחן יציב לאורך זמן (ניתן לשימוש חוזר).","ar":"ما إذا كان الاختبار مستقرًا بمرور الوقت (ويمكن استخدامه مرة أخرى)."}},{"k":"ב","text":{"he":"האם כל הפריטים בשאלון מודדים את אותו עולם תוכן.","ar":"ما إذا كانت جميع بنود الاستبيان تقيس المجال نفسه من المحتوى."}},{"k":"ג","text":{"he":"האם המבחן מנבא הצלחה בעתיד.","ar":"ما إذا كان الاختبار يتنبأ بالنجاح في المستقبل."}},{"k":"ד","text":{"he":"האם שני שופטים נותנים ציונים דומים.","ar":"ما إذا كان حكمان يمنحان درجات متشابهة."}}],"explanation":{"he":".","ar":"."}},{"n":75,"topic":"variables","answer":"ג","accepted":["ג"],"stem":{"he":"משתנה \"ארץ לידה\" הוא משתנה:","ar":"متغير «بلد الميلاد» هو متغير:"},"opts":[{"k":"א","text":{"he":"כמותי בדיד","ar":"كمي متقطع"}},{"k":"ב","text":{"he":"כמותי רציף","ar":"كمي مستمر"}},{"k":"ג","text":{"he":"קטיגוריאלי שמי (נומינלי)","ar":"فئوي اسمي (اسمي)"}},{"k":"ד","text":{"he":"קטיגוריאלי סודר (אורדינלי)","ar":"فئوي رتبي (ترتيبي)"}}],"explanation":{"he":".","ar":"."}},{"n":76,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"מתי נשתמש במושג \"משתנה בדיד\"?","ar":"متى نستخدم مصطلح «متغير متقطع»؟"},"opts":[{"k":"א","text":{"he":"כאשר המשתנה נמדד על רצף ויכול לקבל כל ערך (כמו משקל).","ar":"عندما يُقاس المتغير على متصل ويمكنه أن يأخذ أي قيمة (مثل الوزن)."}},{"k":"ב","text":{"he":"כאשר המשתנה מייצג ספירה של יחידות שלמות (כמו מספר מכוניות).","ar":"عندما يمثّل المتغير عدًّا لوحدات كاملة (مثل عدد السيارات)."}},{"k":"ג","text":{"he":"כאשר המשתנה הוא שמי בלבד.","ar":"عندما يكون المتغير اسميًا فقط."}},{"k":"ד","text":{"he":"כאשר יש רק שני ערכים אפשריים (כמו זכר/נקבה).","ar":"عندما تكون هناك قيمتان ممكنتان فقط (مثل ذكر/أنثى)."}}],"explanation":{"he":".","ar":"."}},{"n":77,"topic":"science","answer":"א","accepted":["א"],"stem":{"he":"איזה משפט מתאר נכונה את עקרון ה\"אמפיריות\" במדע?","ar":"أيّ عبارة تصف مبدأ «التجريبية» في العلم وصفًا صحيحًا؟"},"opts":[{"k":"א","text":{"he":"המחקר מבוסס על איסוף נתונים ותצפיות מהמציאות.","ar":"يستند البحث إلى جمع البيانات والملاحظات من الواقع."}},{"k":"ב","text":{"he":"המחקר חייב להיות אובייקטיבי לחלוטין.","ar":"يجب أن يكون البحث موضوعيًا تمامًا."}},{"k":"ג","text":{"he":"המחקר מתבצע רק במעבדה.","ar":"يُجرى البحث في المختبر فقط."}},{"k":"ד","text":{"he":"המחקר מבוסס על השערות שלא ניתן לבדוק.","ar":"يستند البحث إلى فرضيات لا يمكن اختبارها."}}],"explanation":{"he":".","ar":"."}},{"n":78,"topic":"validity","answer":"ב","accepted":["ב"],"stem":{"he":"מהו \"תוקף תוכן\" של מבחן בהיסטוריה?","ar":"ما «صدق المحتوى» لاختبار في التاريخ؟"},"opts":[{"k":"א","text":{"he":"המידה שבה המבחן מנבא הצלחה בלימודי היסטוריה באוניברסיטה.","ar":"المدى الذي يتنبأ فيه الاختبار بالنجاح في دراسة التاريخ في الجامعة."}},{"k":"ב","text":{"he":"המידה שבה שאלות המבחן מייצגות נאמנה את כלל החומר הנלמד בהיסטוריה.","ar":"المدى الذي تمثل فيه أسئلة الاختبار بأمانة مجمل المادة التي دُرست في التاريخ."}},{"k":"ג","text":{"he":"המידה שבה המבחן נראה כמו מבחן בהיסטוריה ולא מבחן אחר.","ar":"المدى الذي يبدو فيه الاختبار كاختبار في التاريخ لا كاختبار في موضوع آخر."}},{"k":"ד","text":{"he":"המתאם בין המבחן לבין מבחן אינטליגנציה.","ar":"معامل الارتباط بين الاختبار واختبار الذكاء."}}],"explanation":{"he":".","ar":"."}},{"n":79,"topic":"stats","answer":"ב","accepted":["ב"],"stem":{"he":"חוקר רוצה לבדוק קשר בין שביעות רצון (סולם 1-7) לבין ביצוע בעבודה (סולם 1-100). שניהם משתנים רציפים. באיזה מבחן סטטיסטי ישתמש?","ar":"يريد باحث فحص العلاقة بين الرضا (مقياس 1-7) والأداء في العمل (مقياس 1-100). كلاهما متغيران مستمران. أي اختبار إحصائي سيستخدم؟"},"opts":[{"k":"א","text":{"he":"מבחן t","ar":"اختبار t"}},{"k":"ב","text":{"he":"מתאם פירסון","ar":"ارتباط بيرسون"}},{"k":"ג","text":{"he":"מבחן חי-בריבוע","ar":"اختبار كاي تربيع"}},{"k":"ד","text":{"he":"ניתוח שונות (ANOVA)","ar":"تحليل التباين (ANOVA)"}}],"explanation":{"he":".","ar":"."}},{"n":80,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"מהי הגדרה אופרציונלית של המשתנה \"חרדה\"?","ar":"ما التعريف الإجرائي لمتغير «القلق»؟"},"opts":[{"k":"א","text":{"he":"תחושה של פחד ואי ודאות לגבי העתיד.","ar":"شعور بالخوف وعدم اليقين بشأن المستقبل."}},{"k":"ב","text":{"he":"ציון בשאלון ספילברגר לרמת חרדה.","ar":"درجة في استبيان سبيلبرغر لمستوى القلق."}},{"k":"ג","text":{"he":"מצב נפשי המאופיין בדופק מהיר.","ar":"حالة نفسية تتسم بتسارع ضربات القلب."}},{"k":"ד","text":{"he":"תגובה רגשית שלילית לגירוי מאיים.","ar":"استجابة انفعالية سلبية لمثير يهدد الفرد."}}],"explanation":{"he":".","ar":"."}},{"n":81,"topic":"stats","answer":"ג","accepted":["ג"],"stem":{"he":"במחקר נמצא שההבדל בין הקבוצות מובהק ברמה של P<.05. מה המשמעות?","ar":"وجدت الدراسة أن الفرق بين المجموعات دال إحصائيًا عند مستوى P<.05. ما معنى ذلك؟"},"opts":[{"k":"א","text":{"he":"יש סיכוי של יותר מ-95% שההבדל מקרי.","ar":"هناك احتمال يزيد على 95% أن يكون الفرق عشوائيًا."}},{"k":"ב","text":{"he":"התוצאה אינה חשובה מבחינה מדעית.","ar":"النتيجة ليست مهمة من الناحية العلمية."}},{"k":"ג","text":{"he":"יש סיכוי של פחות מ-5% שההבדל שנמצא במדגם נובע ממקריות בלבד (טעות דגימה).","ar":"هناك احتمال يقل عن 5% أن يكون الفرق الذي وُجد في العينة ناتجًا عن الصدفة وحدها (خطأ المعاينة)."}},{"k":"ד","text":{"he":"הוכחנו שההבדל קיים ב-100%.","ar":"لقد أثبتنا أن الفرق موجود بنسبة 100%."}}],"explanation":{"he":".","ar":"."}},{"n":82,"topic":"science","answer":"א","accepted":["א"],"stem":{"he":"מה ההבדל המרכזי בין מערך מחקר ניסויי למערך מתאמי?","ar":"ما الفرق الأساسي بين تصميم البحث التجريبي وتصميم البحث الارتباطي؟"},"opts":[{"k":"א","text":{"he":"במחקר ניסויי החוקר מתפעל את המשתנה הבלתי תלוי, ובמתאמי הוא רק מודד את המשתנים כפי שהם.","ar":"في البحث التجريبي، يتلاعب الباحث بالمتغير المستقل، بينما في البحث الارتباطي يكتفي بقياس المتغيرات كما هي."}},{"k":"ב","text":{"he":"מחקר ניסויי נעשה במעבדה ומחקר מתאמי בשטח.","ar":"يُجرى البحث التجريبي في المختبر، والبحث الارتباطي في الميدان."}},{"k":"ג","text":{"he":"במחקר מתאמי יש יותר נבדקים.","ar":"يضم البحث الارتباطي عددًا أكبر من المشاركين."}},{"k":"ד","text":{"he":"במחקר ניסויי אין משתנים תלויים.","ar":"لا توجد متغيرات تابعة في البحث التجريبي."}}],"explanation":{"he":".","ar":"."}},{"n":83,"topic":"stats","answer":"ב","accepted":["ב"],"stem":{"he":"איזה מבין המקדמים הבאים מייצג את הקשר החזק ביותר?","ar":"أيّ من المعاملات التالية يمثّل العلاقة الأقوى؟"},"opts":[{"k":"א","text":{"he":"0.60","ar":"0.60"}},{"k":"ב","text":{"he":"0.90 -","ar":"-0.90"}},{"k":"ג","text":{"he":"0.80","ar":"0.80"}},{"k":"ד","text":{"he":"0.01","ar":"0.01"}}],"explanation":{"he":".","ar":"."}},{"n":84,"topic":"variables","answer":"א","accepted":["א"],"stem":{"he":"משתנה \"מספר תעודת זהות\" הוא משתנה:","ar":"المتغير «رقم الهوية» هو متغير:"},"opts":[{"k":"א","text":{"he":"שמי (נומינלי)","ar":"اسمي (فئوي)"}},{"k":"ב","text":{"he":"סודר (דירוגי)","ar":"رتبي (ترتيبي)"}},{"k":"ג","text":{"he":"בדיד","ar":"متقطع"}},{"k":"ד","text":{"he":"רציף","ar":"متصل"}}],"explanation":{"he":".","ar":"."}},{"n":85,"topic":"validity","answer":"ב","accepted":["ב"],"stem":{"he":"מדוע חשוב ששאלון יהיה \"מהימן\"?","ar":"لماذا من المهم أن يتمتع الاستبيان بالثبات؟"},"opts":[{"k":"א","text":{"he":"כדי שנוכל לדעת שהוא מודד את המושג הנכון.","ar":"لكي نتمكن من معرفة أنه يقيس المفهوم الصحيح."}},{"k":"ב","text":{"he":"כדי להבטיח שהתוצאות לא יהיו מושפעות מרעשים וטעויות מדידה אקראיות.","ar":"لضمان ألا تتأثر النتائج بالتشويش وأخطاء القياس العشوائية."}},{"k":"ג","text":{"he":"כדי שהשאלון יהיה קצר וקל למילוי.","ar":"لكي يكون الاستبيان قصيرًا وسهل الإجابة."}},{"k":"ד","text":{"he":"כדי להוכיח סיבתיות.","ar":"لإثبات السببية."}}],"explanation":{"he":".","ar":"."}},{"n":86,"topic":"variables","answer":"ב","accepted":["ב"],"stem":{"he":"חוקר בדק את הקשר בין ותק בעבודה (בשנים) לבין שכר (בשקלים). הוותק הוא המשתנה הבלתי תלוי. איזה סוג משתנה הוא?","ar":"فحص باحث العلاقة بين الأقدمية في العمل (بالسنوات) والأجر (بالشيكل). الأقدمية هي المتغير المستقل. أي نوع من المتغيرات هي؟"},"opts":[{"k":"א","text":{"he":"משתנה איכותני","ar":"متغير نوعي"}},{"k":"ב","text":{"he":"משתנה כמותי רציף","ar":"متغير كمي متصل"}},{"k":"ג","text":{"he":"משתנה שמי","ar":"متغير اسمي"}},{"k":"ד","text":{"he":"משתנה סודר","ar":"متغير رتبي"}}],"explanation":{"he":".","ar":"."}}];
+/* ===== Data & helpers ===== */
+const HE_KEYS = ['א','ב','ג','ד'];
+const AR_KEYS = ['أ','ب','ج','د'];
+const QUIZ = QUIZ_DATA;
+const BY_ID = Object.fromEntries(QUIZ.map(q => [q.n, q]));
+
+const TOPICS = [
+  {id:'science',  icon:'microscope', he:'יסודות המחקר המדעי', ar:'أساسيات البحث العلمي', dhe:'תכונות המדע, שלבי המחקר, שאלה מול השערה, H0/H1', dar:'خصائص العلم، مراحل البحث، السؤال مقابل الفرضية، H0/H1'},
+  {id:'variables',icon:'sliders', he:'משתנים והגדרות', ar:'المتغيرات والتعريفات', dhe:'תיאורטי/אופרציונלי, ת״ל/ב״ת, שמי/דירוגי/רציף/בדיד', dar:'نظري/إجرائي، تابع/مستقل، اسمي/ترتيبي/متصل/منفصل'},
+  {id:'design',   icon:'layers', he:'מערכי מחקר', ar:'تصاميم البحث', dhe:'מתאמי, השוואתי, ניסויי, תוך־נבדקי', dar:'ارتباطي، مقارن، تجريبي، داخل الأفراد'},
+  {id:'validity', icon:'shield', he:'תוקף, מהימנות ומדגם', ar:'الصدق والثبات والعينة', dhe:'תוקף תוכן, תוקף מבנה, מהימנות, מדגם נוחות', dar:'صدق المحتوى، صدق البناء، الثبات، عينة الملاءمة'},
+  {id:'stats',    icon:'chart', he:'סטטיסטיקה ומבחנים', ar:'الإحصاء والاختبارات', dhe:'מובהקות, t, ANOVA, פירסון, כיוון ועוצמת מתאם', dar:'الدلالة، t، ANOVA، بيرسون، اتجاه الارتباط وقوته'}
+];
+const TOPIC_BY_ID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+
+const CONCEPTS = [
+  {icon:'layers', he:{title:'שלושת צירי המחקר', body:'לפני שפותרים — מזהים את הציר הנכון.', bullets:['עיוני מול אמפירי: עיוני אינו אוסף נתונים; אמפירי מתבסס על תצפיות ונתונים.','איכותני מול כמותי: משמעות ותהליך מול מספרים, קשרים והכללות.','מתאמי ← השוואתי ← ניסויי: בלי התערבות ← קבוצות קיימות ← מניפולציה של החוקר.']}, ar:{title:'محاور البحث الثلاثة', body:'قبل الإجابة — حدّدوا المحور الصحيح.', bullets:['نظري مقابل تجريبي: النظري لا يجمع بيانات؛ التجريبي يعتمد على الملاحظات والبيانات.','نوعي مقابل كمي: المعنى والعملية مقابل الأرقام والعلاقات والتعميم.','ارتباطي ← مقارن ← تجريبي: دون تدخل ← مجموعات قائمة ← تلاعب من الباحث.']}},
+  {icon:'sliders', he:{title:'משתנה: תיאורטית מול אופרציונלית', body:'הגדרה תיאורטית = מה המושג במהות; הגדרה אופרציונלית = איך מודדים אותו בפועל.', bullets:['לאינטליגנציה יש הגדרה תיאורטית אחת וכמה דרכים למדוד (אופרציונליות).','"אני חש שאין לי חברים בכיתה" = פריט בשאלון → מדידה בפועל.','"יציאה להפגנה" יכולה להיות אינדיקטור לנטייה פוליטית.']}, ar:{title:'المتغير: نظري مقابل إجرائي', body:'التعريف النظري = ماهية المفهوم؛ التعريف الإجرائي = كيفية قياسه فعليًا.', bullets:['للذكاء تعريف نظري واحد وعدة طرق للقياس (إجرائية).','«أشعر بأنه ليس لدي أصدقاء في الصف» = بند في استبيان → قياس فعلي.','«الخروج إلى مظاهرة» قد يكون مؤشرًا على الميول السياسية.']}},
+  {icon:'link', he:{title:'מי תלוי ומי בלתי תלוי?', body:'המשתנה התלוי = מה שנמדד/התוצאה; הבלתי תלוי = הגורם או המשתנה שמבדיל בין הקבוצות.', bullets:['בשאלת קשר: ב״ת = המשתנה המסביר; תלוי = המשתנה שמנבאים.','בשאלת הבדל: ב״ת שמי/קטגוריאלי (מגדר, סוג קבוצה, סוג טיפול); תלוי כמותי.','"ילדי חינוך מיוחד" הוא ערך בתוך המשתנה "סוג הקבוצה" — לא משתנה בפני עצמו.']}, ar:{title:'ما هو التابع وما هو المستقل؟', body:'المتغير التابع = ما يُقاس/النتيجة؛ المستقل = السبب أو المتغير الذي يفرّق بين المجموعات.', bullets:['في سؤال الارتباط: المستقل = المتغير المفسر؛ التابع = المتغير المتنبأ به.','في سؤال الفرق: المستقل اسمي/فئوي (الجنس، نوع المجموعة، نوع العلاج)؛ التابع كمي.','«أطفال التعليم الخاص» قيمة داخل متغير «نوع المجموعة» — وليس متغيرًا مستقلًا بحد ذاته.']}},
+  {icon:'hash', he:{title:'ארבע מדרגות המדידה', body:'שמי → דירוגי → כמותי בדיד → כמותי רציף.', bullets:['שמי: קטגוריות בלי סדר (צבע עיניים, סוג דם, מגדר, מספר קו/ת״ז).','דירוגי: יש סדר, המרווחים לא שווים (ותק בקטגוריות, השכלה, דירוג 1-2-3).','בדיד: ספירה בשלמים (מספר ילדים/בתים/אחים).','רציף: מדידה על רצף, כולל שברים (זמן, גובה, ציון, משקל).']}, ar:{title:'مستويات القياس الأربعة', body:'اسمي ← ترتيبي ← كمي منفصل ← كمي متصل.', bullets:['اسمي: فئات بلا ترتيب (لون العين، فصيلة الدم، الجنس، رقم الخط/الهوية).','ترتيبي: يوجد ترتيب، لكن الفروق غير متساوية (الأقدمية بفئات، التعليم، ترتيب 1-2-3).','منفصل: عدّ بأعداد صحيحة (عدد الأبناء/المنازل/الإخوة).','متصل: قياس على متصل يشمل الكسور (الزمن، الطول، العلامة، الوزن).']}},
+  {icon:'flask', he:{title:'שלושת המערכים', body:'המניפולציה היא קו הגבול בין מתאמי לבין ניסויי.', bullets:['מתאמי: בודק קשר וניבוי בין משתנים כמותיים; אין התערבות → אין הסקת סיבתיות.','השוואתי לא ניסויי: משווים קבוצות קיימות מראש (דתיים/לא דתיים, פרונטלי/מרחוק).','ניסויי: החוקר מחלק באקראי לקבוצות ויוצר מניפולציה; קבוצת ביקורת/פלסבו מסייעת להסיק סיבתיות.','תוך־נבדקי: אותו אדם נמדד בכמה תנאים (למשל חשבון מול קריאה בקרב אותם תלמידים).']}, ar:{title:'التصاميم الثلاثة', body:'التلاعب هو خط الفصل بين الارتباطي والتجريبي.', bullets:['ارتباطي: يفحص العلاقة والتنبؤ بين متغيرات كميّة؛ لا تدخل → لا استنتاج سببي.','مقارن غير تجريبي: مقارنة مجموعات قائمة مسبقًا (ديني/غير ديني، وجهًا لوجه/عن بُعد).','تجريبي: الباحث يوزّع عشوائيًا على مجموعات ويصنع تلاعبًا؛ مجموعة الضبط/الغفل تساعد على الاستنتاج السببي.','داخل الأفراد: الشخص نفسه يُقاس في أكثر من شرط (الحساب مقابل القراءة لدى الطلاب أنفسهم).']}},
+  {icon:'target', he:{title:'שאלת מחקר מול השערה', body:'שאלה = "האם יש קשר/הבדל?"; השערה = ניבוי כיווני שאפשר לאשר או להפריך.', bullets:['השערת H0: אין קשר / אין הבדל באוכלוסייה.','השערת H1 (מחקר): קיים קשר/הבדל, ולעיתים גם כיוון (חיובי/שלילי, גבוה מ...).','"מחקר מדעי" = מבוסס על נתונים אמפיריים, לא על דעה אישית או טענה נורמטיבית ("חייב").']}, ar:{title:'سؤال البحث مقابل الفرضية', body:'السؤال = «هل توجد علاقة/فروق؟»؛ الفرضية = تنبؤ اتجاهي يمكن تأكيده أو دحضه.', bullets:['الفرضية الصفرية H0: لا توجد علاقة / لا توجد فروق في المجتمع.','الفرضية البديلة H1 (فرضية البحث): توجد علاقة/فروق، وأحيانًا اتجاه (طردي/عكسي، أعلى من...).','«البحث العلمي» = قائم على بيانات تجريبية، لا على رأي شخصي أو حكم معياري («يجب»).']}},
+  {icon:'chart', he:{title:'מובהקות: מה אומר p<.05?', body:'מובהקות = עד כמה התוצאה שראינו תהיה נדירה אם H0 נכונה.', bullets:['p<.05: סיכוי קטן מ־5% לטעות מסוג ראשון — לדחות H0 כשהיא נכונה.','כוכבית אחת ליד מתאם או תוצאה = לרוב p<.05 (מובהק).','"לא מובהק" = לא ניתן לדחות H0; זו אינה הוכחה שאין קשר/הבדל במציאות.','"מובהק" אינו אומר "חשוב" או "חזק" — זה נפרד מגודל האפקט.']}, ar:{title:'الدلالة: ماذا يعني p<.05؟', body:'الدلالة = مدى ندرة النتيجة التي رأيناها لو كانت H0 صحيحة.', bullets:['p<.05: احتمال أقل من 5% لخطأ من النوع الأول — رفض H0 وهي صحيحة.','نجمة واحدة بجانب ارتباط أو نتيجة = غالبًا p<.05 (دال).','«غير دال» = لا يمكن رفض H0؛ وهذا ليس إثباتًا لعدم وجود علاقة/فروق في الواقع.','«دال» لا يعني «مهم» أو «قوي» — فهذا منفصل عن حجم الأثر.']}},
+  {icon:'activity', he:{title:'מתאם: סימן מול עוצמה', body:'r נע בין 1- ל־1+. הסימן נותן כיוון; הערך המוחלט נותן עוצמה.', bullets:['r שלילי = ככל שאחד עולה, השני יורד; r חיובי = שניהם עולים/יורדים יחד.','בעוצמה מסתכלים על המרחק מ־0: 0.05 ≈ אפסי; 0.30 נמוך/בינוני־נמוך; 0.67–0.85 חזק.','אין "מתאם של 60%" — r=0.60 חזק יותר מ־r=0.50, אבל חלש מ־0.85.','מתאם חזק ≠ סיבתיות. רק מערך ניסויי עם מניפולציה תומך בהסקה סיבתית.']}, ar:{title:'الارتباط: الإشارة مقابل القوة', body:'r بين 1- و1+. الإشارة تحدد الاتجاه؛ القيمة المطلقة تحدد القوة.', bullets:['r سالب = كلما ارتفع أحدهما انخفض الآخر؛ r موجب = يرتفعان/ينخفضان معًا.','لقوة الارتباط ننظر إلى البعد عن 0: 0.05 ≈ صفر؛ 0.30 ضعيف/ضعيف إلى متوسط؛ 0.67–0.85 قوي.','لا يوجد «ارتباط 60%» — r=0.60 أقوى من 0.50، لكنه أضعف من 0.85.','الارتباط القوي ≠ السببية. التصميم التجريبي ذو التلاعب فقط يدعم الاستنتاج السببي.']}},
+  {icon:'shield', he:{title:'תוקף: תוכן, מבנה וכלי', body:'שלוש שאלות שונות — לא להתבלבל.', bullets:['תוקף תוכן: האם הפריטים מכסים את כל ההיבטים של עולם התוכן? (חסרים פריטים על חומרי למידה → בעיה בתוכן).','תוקף מבנה: האם המבנה הפנימי/גורמים תואם את התיאוריה (למשל תת־קטגוריות perceptions).','תוקף כלי/מבחן: האם הכלי מודד את המשתנה התיאורטי שהוא אמור למדוד?','מבחן מתמטיקה שדורש קריאה גבוהה → נפגע התוקף (לא מודד את היכולת שייעדו לו).']}, ar:{title:'الصدق: المحتوى والبناء والأداة', body:'ثلاثة أسئلة مختلفة — لا تختلطوا بينها.', bullets:['صدق المحتوى: هل تغطي البنود جميع جوانب مجال المحتوى؟ (نقص بنود عن مواد التعلم → مشكلة محتوى).','صدق البناء: هل البنية الداخلية/العوامل تتوافق مع النظرية (مثل التصنيفات الفرعية)؟','صدق الأداة/الاختبار: هل تقيس الأداة المتغير النظري الذي صُممت لقياسه؟','اختبار رياضيات يتطلب قراءة عالية → يتضرر الصدق (لا يقيس القدرة المقصودة).']}},
+  {icon:'repeat', he:{title:'מהימנות: יציבות ועקביות', body:'מהימן = אם מודדים שוב, מקבלים תוצאה דומה; נקי מטעויות מקריות.', bullets:['מהימנות אינה תוקף: שאלון יכול להיות יציב אבל מודד את הדבר הלא נכון.','עקיבות פנימית (אלפא של קרונבך): באיזו מידה הפריטים/מבחנים מודדים את אותו משתנה ומתאמים זה עם זה.','"מהימן" = יציב, עקבי, פחות טעויות מקריות — לא בהכרח "נכון".']}, ar:{title:'الثبات: الاستقرار والاتساق', body:'ثابت = إذا أعدت القياس تحصل على نتيجة مشابهة؛ خالٍ من الأخطاء العشوائية.', bullets:['الثبات ليس الصدق: قد يكون الاستبيان ثابتًا لكنه يقيس الشيء الخطأ.','الاتساق الداخلي (ألفا كرونباخ): إلى أي مدى تقيس البنود/الاختبارات المتغير نفسه وتترابط معًا.','«ثابت» = مستقر، متسق، أقل من الأخطاء العشوائية — وليس بالضرورة «صحيحًا».']}},
+  {icon:'users', he:{title:'מדגם: איך בוחרים נבדקים?', body:'במבחן almost always בודקים את סוג הדגימה.', bullets:['מדגם נוחות: מי שזמין ונגיש (חברים, תלמידים בכיתה שלי) — בלי אקראיות.','מדגם מקרי/אקראי: לכל אחד באוכלוסייה סיכוי ידוע להיבחר; דרושה מסגרת דגימה.','דגימת שכבות: מחלקים לתת־קבוצות (למשל מגדר/שכבה) ודוגמים מכל שכבה.','אם נאספו טווחי גיל (20-30), המידע המדויק אבד — אי אפשר "להפוך" זאת בחזרה לרציף.']}, ar:{title:'العينة: كيف نختار المشاركين؟', body:'في الامتحان غالبًا نفحص نوع العينة.', bullets:['عينة الملاءمة: من هو متاح وقريب (أصدقاء، طلاب صفي) — بلا عشوائية.','عينة عشوائية: لكل فرد في المجتمع احتمال معروف للاختيار؛ تحتاج إطار معاينة.','عينة طبقية: نقسم إلى مجموعات فرعية (الجنس/الطبقة) ونسحب من كل طبقة.','إذا جُمعت فئات عمرية (20-30)، فُقدت المعلومة الدقيقة — لا يمكن «إعادتها» إلى متصل.']}},
+  {icon:'percent', he:{title:'מלכודות מבחן מהירות', body:'ארבע בדיקות שחוסכות טעויות מיותרות.', bullets:['"מספר קו", ת״ז, סוג דם, מין = שמי — גם אם כתוב במספרים.','"ותק": אם נמדד לפי années מדויקות → רציף/כמותי; אם לפי טווחים → דירוגי.','"כמה בתים" = בדיד (ספירה); "כמה זמן" = רציף (מדידה).','בשאלת הבדל: הב״ת הוא זה שמחלק לקבוצות; בשאלת קשר: שימו לב מי המשתנה שנמדד.']}, ar:{title:'مصائد امتحانية سريعة', body:'أربع تحققات تمنع أخطاء غير ضرورية.', bullets:['«رقم الخط»، الهوية، فصيلة الدم، الجنس = اسمي — حتى لو كُتبت كأرقام.','«الأقدمية»: إذا قيست بالسنوات الدقيقة → متصل/كمي؛ إذا قيست بفئات → ترتيبي.','«كم عدد المنازل» = منفصل (عدّ)؛ «كم من الوقت» = متصل (قياس).','في سؤال الفرق: المستقل هو الذي يقسم مجموعات؛ في سؤال الارتباط: انتبهوا أي متغير يُقاس.']}}
+];
+
+const SPSS_PATHS = [
+  {he:'t לבלתי תלויים — שתי קבוצות שונות', ar:'اختبار t لمجموعتين مستقلتين', path:'Analyze → Compare Means → Independent-Samples T Test'},
+  {he:'ANOVA חד־כיווני — שלוש קבוצות ומעלה', ar:'ANOVA أحادي الاتجاه — ثلاث مجموعات أو أكثر', path:'Analyze → Compare Means → One-Way ANOVA'},
+  {he:'מתאם פירסון — קשר בין שני משתנים כמותיים', ar:'ارتباط بيرسون — علاقة بين متغيرين كميين', path:'Analyze → Correlate → Bivariate'},
+  {he:'מהימנות פנימית — אלפא של קרונבך', ar:'الاتساق الداخلي — ألفا كرونباخ', path:'Analyze → Scale → Reliability Analysis → Cronbach’s Alpha'},
+  {he:'t למדגמים תלויים — אותם נבדקים בשני מצבים', ar:'t لعينات مرتبطة — الأفراد أنفسهم في حالتين', path:'Analyze → Compare Means → Paired-Samples T Test'},
+  {he:'מיתון/סינון לפי משתנה — שימושי לבדיקת תתי־קבוצות', ar:'تصفية/تحديد وفق متغير — مفيد لفحص المجموعات الفرعية', path:'Data → Select Cases'}
+];
+
+const UI = {
+  he: {
+    brand:'חזרה למבחן', brandSub:'מחקר כמותי · SPSS',
+    navHome:'בית', navStudy:'למידה', navPractice:'תרגול', navExam:'מבחן', navConcepts:'מושגים',
+    searchHint:'זכוכית מגדלת: חפשו שאלה לפי מילה…',
+    themeToggle:'מצב כהה / בהיר',
+    heroEyebrow:'לומדה אינטראקטיבית · 86 שאלות',
+    heroTitle:'שליטה בשיטות מחקר כמותי — שאלה אחר שאלה',
+    heroDesc:'86 שאלות מהמבחן עם תשובות מסומנות, הסברים קצרים, תרגול חכם ומצב מבחן. הכול נשמר אוטומטית, בעברית ובערבית.',
+    heroPractice:'מתחילים לתרגל', heroStudy:'למידה לפי נושא', heroExam:'מצב מבחן', heroConcepts:'כרטיסיות מושגים',
+    statQuestions:'86 שאלות', statTopics:'5 נושאים', statBilingual:'עברית + العربية', statSaved:'שמירה אוטומטית',
+    ringLabel:'שאלות שנענו', ringPct:'מהמאגר', ringCaption:'כל תשובה נכונה מקדמת את השליטה שלך',
+    modesTitle:'איך לומדים היום?', modesSub:'בחרו מסלול — הכול עובד גם בנייד.',
+    modePracticeTitle:'תרגול חכם', modePracticeDesc:'שאלה אחרי שאלה, עם משוב מיידי והסבר. טעויות נשמרות לתרגול חוזר.',
+    modeStudyTitle:'למידה מסודרת', modeStudyDesc:'כל 86 השאלות לפי נושא, עם תשובה מסומנת והסבר מלא.',
+    modeExamTitle:'מצב מבחן', modeExamDesc:'מבחן בזמן אמת, בלי משוב עד להגשה, עם דוח תוצאות.',
+    modeConceptsTitle:'מושגים בקצרה', modeConceptsDesc:'14 כרטיסיות ממוקדות שסוגרות את כל מה שחוזר במבחן.',
+    topicsTitle:'5 נושאים, בלי ללכת לאיבוד', topicsSub:'לחצו על נושא כדי לראות את ההתקדמות שלו.',
+    topicDone:'{done}/{total}', topicStart:'תרגול', topicStudy:'למידה',
+    continueTitle:'ממשיכים מאיפה שעצרת', continueDesc:'שאלה {n}: {stem}', continueBtn:'פתח שאלה',
+    bookmarksTitle:'השאלות שסימנת', noBookmarks:'עדיין לא סימנת שאלות. לחצו על הסימנייה בכל שאלה כדי לחזור אליה.',
+    tipTitle:'טיפ למבחן', tipBody:'בכל שאלת תרחיש: קודם מזהים את המשתנה התלוי (מה נמדד), אחר כך את הבלתי תלוי (מה מחלק לקבוצות), ורק אז את המערך. אם יש מניפולציה — זה ניסוי; אם רק שאלון/מדידה — מתאמי או השוואתי.',
+    studyTitle:'למידה לפי שאלות', studyDesc:'כל השאלות במקום אחד. פתחו שאלה כדי לראות תשובה והסבר, או סמנו לחזרה.',
+    allTopics:'הכול', showAnswer:'הצג תשובה', hideAnswer:'הסתר תשובה', correctAnswer:'תשובה נכונה', explanation:'הסבר', practiceFiltered:'תרגל את הסינון', bookmarkAdd:'שמור לחזרה', bookmarkRemove:'הסר מהשמורים',
+    practiceTitle:'תרגול חכם', practiceDesc:'בחרו תשובה וקבלו משוב מיד. אפשר לחזור על טעויות בסוף.',
+    questionOf:'שאלה {i} מתוך {n}', practiceScore:'נכון: {c} · טעות: {w}', next:'הבא', finish:'סיום', restart:'התחל מחדש', practiceWrong:'תרגל טעויות', practiceAll:'תרגול כל השאלות', backHome:'חזרה לבית',
+    correctFeedback:'נכון!', wrongFeedback:'לא נכון', correctAnswerIs:'התשובה הנכונה: {k}', yourAnswer:'התשובה שלך: {k}', noPracticeQuestions:'אין שאלות בסינון הזה.',
+    doneTitle:'סבב תרגול הושלם', doneHigh:'מצוין! שליטה גבוהה.', doneMid:'בדרך הנכונה — עוד סבב וזה שם.', doneLow:'כדאי לחזור על הכרטיסיות ואז לתרגל שוב.',
+    accuracyLabel:'דיוק', correctLabel:'נכונות', wrongLabel:'טעויות', retryAll:'תרגול חדש', retryWrong:'תרגול הטעויות', home:'בית',
+    examTitle:'מצב מבחן', examDesc:'בחרו אורך מבחן. התשובות נשמרות במהלך המבחן, וההסברים נפתחים רק אחרי ההגשה.',
+    examQuickTitle:'מבחן מהיר', examQuickDesc:'20 שאלות אקראיות · 15 דקות', examStdTitle:'מבחן סטנדרטי', examStdDesc:'40 שאלות אקראיות · 30 דקות', examFullTitle:'מבחן מלא', examFullDesc:'כל 86 השאלות · 60 דקות', startExam:'התחל מבחן', examSetupNote:'אין משוב תוך כדי המבחן. אפשר לסמן שאלות, לחזור אחורה ולהגיש בסוף.',
+    examRunning:'מבחן בעיצומו', questionNav:'מפת שאלות', submitExam:'הגש מבחן', confirmSubmit:'להגיש את המבחן? לא ניתן לשנות לאחר ההגשה.', prevQuestion:'הקודם', nextQuestion:'הבא', unanswered:'לא נענתה',
+    examResultTitle:'דוח תוצאות', examScore:'ניקוד', examCorrect:'נכונות', examWrong:'שגויות', examSkipped:'לא נענו', reviewTitle:'סגירת פערים', reviewSub:'שאלות שטעית או דילגת עליהן — עם ההסבר המלא.', newExam:'מבחן חדש', tryMistakes:'תרגל את הטעויות', examNoTime:'נגמר הזמן — המבחן הוגש אוטומטית', examGreat:'מעולה!', examGood:'עבודה טובה', examKeep:'עוד קצת תרגול',
+    conceptsTitle:'מושגים בקצרה', conceptsDesc:'14 כרטיסיות לחזרה מהירה לפני המבחן. סמנו את מה שאתם צריכים לחזור אליו.', spssTitle:'SPSS — מסלולים מהירים', spssDesc:'איפה לוחצים כשצריך להריץ את הבדיקה הנכונה.',
+    modalTitle:'שאלה {n}', reveal:'הצג תשובה', hide:'הסתר תשובה', close:'סגור', prev:'הקודמת', next:'הבאה',
+    searchTitle:'זכוכית מגדלת', searchSub:'חפשו שאלה לפי מילה — בשאלה, בתשובות ובהסבר.', searchPlaceholder:'כתבו מילה: תוקף, מתאם, משתנה, H0…', searchIntro:'החיפוש סורק את 86 השאלות בעברית ובערבית, כולל האפשרויות וההסברים.', searchResults:'נמצאו {n} שאלות', searchOne:'נמצאה שאלה אחת', searchNoneTitle:'לא נמצאו תוצאות', searchNoneDesc:'נסו מילה אחרת, צורה מקוצרת או מילה מהתשובה.', searchMatchStem:'התאמה בשאלה', searchMatchOpt:'התאמה באפשרות', searchMatchExp:'התאמה בהסבר', searchCross:'החיפוש עובד בעברית ובערבית גם יחד',
+    footerNote:'נבנה מתוך סרטון החזרה למבחן ומאגר 86 השאלות · ההתקדמות נשמרת מקומית בדפדפן.',
+    toastBookmark:'נשמר לחזרה', toastUnbookmark:'הוסר מהשמורים', toastLang:'שפת הממשק עודכנה', question:'שאלה {n}', topicLabel:'נושא'
+  },
+  ar: {
+    brand:'مراجعة للامتحان', brandSub:'البحث الكمي · SPSS',
+    navHome:'الرئيسية', navStudy:'تعلّم', navPractice:'تدريب', navExam:'امتحان', navConcepts:'مفاهيم',
+    searchHint:'عدسة مكبرة: ابحثوا عن سؤال بكلمة…',
+    themeToggle:'الوضع الداكن / الفاتح',
+    heroEyebrow:'تطبيق تفاعلي · 86 سؤالاً',
+    heroTitle:'إتقان مناهج البحث الكمي — سؤالاً بعد سؤال',
+    heroDesc:'86 سؤالاً من الامتحان مع إجابات مؤشَّرة، شروح قصيرة، تدريب ذكي ووضع امتحان. كل شيء يُحفظ تلقائيًا، بالعبرية والعربية.',
+    heroPractice:'ابدأ التدريب', heroStudy:'تعلّم حسب الموضوع', heroExam:'وضع الامتحان', heroConcepts:'بطاقات المفاهيم',
+    statQuestions:'86 سؤالاً', statTopics:'5 مواضيع', statBilingual:'بالعبرية + العربية', statSaved:'حفظ تلقائي',
+    ringLabel:'أسئلة أُجيب عنها', ringPct:'من البنك', ringCaption:'كل إجابة صحيحة ترفع مستوى إتقانك',
+    modesTitle:'كيف نتعلّم اليوم؟', modesSub:'اختاروا مسارًا — كل شيء يعمل أيضًا على الهاتف.',
+    modePracticeTitle:'تدريب ذكي', modePracticeDesc:'سؤالًا بعد سؤال، مع تغذية راجعة فورية وشرح. الأخطاء تُحفظ لإعادة التدريب.',
+    modeStudyTitle:'تعلّم منظّم', modeStudyDesc:'كل الأسئلة الـ86 حسب الموضوع، مع الإجابة المؤشَّرة والشرح الكامل.',
+    modeExamTitle:'وضع الامتحان', modeExamDesc:'امتحان بمؤقّت، بلا تغذية راجعة حتى التسليم، مع تقرير نتائج.',
+    modeConceptsTitle:'مفاهيم باختصار', modeConceptsDesc:'14 بطاقة مركّزة تغطي كل ما يتكرر في الامتحان.',
+    topicsTitle:'5 مواضيع بلا تشتّت', topicsSub:'اضغطوا على موضوع لرؤية تقدّمكم فيه.',
+    topicDone:'{done}/{total}', topicStart:'تدريب', topicStudy:'تعلّم',
+    continueTitle:'أكملوا من حيث توقفتم', continueDesc:'السؤال {n}: {stem}', continueBtn:'فتح السؤال',
+    bookmarksTitle:'الأسئلة التي وضعتم عليها علامة', noBookmarks:'لم تضعوا علامة على أسئلة بعد. اضغطوا على الإشارة المرجعية في أي سؤال للعودة إليه.',
+    tipTitle:'نصيحة للامتحان', tipBody:'في كل سؤال سيناريو: أولًا حدّدوا المتغير التابع (ما يُقاس)، ثم المستقل (ما يقسم المجموعات)، ثم التصميم. إذا وُجد تلاعب فهو تجريبي؛ وإذا كان استبيانًا/قياسًا فقط فهو ارتباطي أو مقارن.',
+    studyTitle:'تعلّم حسب الأسئلة', studyDesc:'كل الأسئلة في مكان واحد. افتحوا سؤالًا لرؤية الإجابة والشرح، أو ضعوا علامة للعودة.',
+    allTopics:'الكل', showAnswer:'إظهار الإجابة', hideAnswer:'إخفاء الإجابة', correctAnswer:'الإجابة الصحيحة', explanation:'الشرح', practiceFiltered:'تدرّب على هذا التصنيف', bookmarkAdd:'احفظ للمراجعة', bookmarkRemove:'إزالة من المحفوظات',
+    practiceTitle:'تدريب ذكي', practiceDesc:'اختاروا إجابة واحصلوا على تغذية راجعة فورية. يمكن إعادة تدريب الأخطاء في النهاية.',
+    questionOf:'السؤال {i} من {n}', practiceScore:'صحيح: {c} · خطأ: {w}', next:'التالي', finish:'إنهاء', restart:'ابدأ من جديد', practiceWrong:'درّب الأخطاء', practiceAll:'تدريب كل الأسئلة', backHome:'العودة للرئيسية',
+    correctFeedback:'إجابة صحيحة!', wrongFeedback:'إجابة غير صحيحة', correctAnswerIs:'الإجابة الصحيحة: {k}', yourAnswer:'إجابتك: {k}', noPracticeQuestions:'لا أسئلة في هذا التصنيف.',
+    doneTitle:'انتهت جولة التدريب', doneHigh:'ممتاز! مستوى إتقان عالٍ.', doneMid:'في الطريق الصحيح — جولة أخرى وتصلون.', doneLow:'من الأفضل مراجعة البطاقات ثم التدريب مرة أخرى.',
+    accuracyLabel:'الدقة', correctLabel:'صحيحة', wrongLabel:'أخطاء', retryAll:'تدريب جديد', retryWrong:'تدريب الأخطاء', home:'الرئيسية',
+    examTitle:'وضع الامتحان', examDesc:'اختاروا طول الامتحان. تُحفظ الإجابات أثناء الامتحان، وتُفتح الشروح فقط بعد التسليم.',
+    examQuickTitle:'امتحان سريع', examQuickDesc:'20 سؤالًا عشوائيًا · 15 دقيقة', examStdTitle:'امتحان قياسي', examStdDesc:'40 سؤالًا عشوائيًا · 30 دقيقة', examFullTitle:'امتحان كامل', examFullDesc:'كل الأسئلة الـ86 · 60 دقيقة', startExam:'ابدأ الامتحان', examSetupNote:'لا توجد تغذية راجعة أثناء الامتحان. يمكنكم وضع علامات، والعودة للخلف، والتسليم في النهاية.',
+    examRunning:'الامتحان جارٍ', questionNav:'خريطة الأسئلة', submitExam:'سلّم الامتحان', confirmSubmit:'هل تريدون تسليم الامتحان؟ لا يمكن التعديل بعد التسليم.', prevQuestion:'السابق', nextQuestion:'التالي', unanswered:'بلا إجابة',
+    examResultTitle:'تقرير النتائج', examScore:'الدرجة', examCorrect:'صحيحة', examWrong:'خاطئة', examSkipped:'بلا إجابة', reviewTitle:'سدّ الفجوات', reviewSub:'الأسئلة التي أخطأتم فيها أو تخطيتموها — مع الشرح الكامل.', newExam:'امتحان جديد', tryMistakes:'درّب الأخطاء', examNoTime:'انتهى الوقت — تم تسليم الامتحان تلقائيًا', examGreat:'ممتاز!', examGood:'عمل جيد', examKeep:'مزيد من التدريب',
+    conceptsTitle:'مفاهيم باختصار', conceptsDesc:'14 بطاقة للمراجعة السريعة قبل الامتحان. علّموا ما تحتاجون لمراجعته.', spssTitle:'SPSS — مسارات سريعة', spssDesc:'أين تضغطون عندما تحتاجون لتشغيل الاختبار الصحيح.',
+    modalTitle:'السؤال {n}', reveal:'إظهار الإجابة', hide:'إخفاء الإجابة', close:'إغلاق', prev:'السابق', next:'التالي',
+    searchTitle:'العدسة المكبّرة', searchSub:'ابحثوا عن سؤال بكلمة — في السؤال والخيارات والشرح.', searchPlaceholder:'اكتبوا كلمة: الصدق، الارتباط، المتغير، H0…', searchIntro:'البحث يمسح الأسئلة الـ86 بالعبرية والعربية، بما في ذلك الخيارات والشروح.', searchResults:'تم العثور على {n} سؤالًا', searchOne:'تم العثور على سؤال واحد', searchNoneTitle:'لا توجد نتائج', searchNoneDesc:'جرّبوا كلمة أخرى، صيغة أقصر أو كلمة من الإجابة.', searchMatchStem:'تطابق في السؤال', searchMatchOpt:'تطابق في الخيار', searchMatchExp:'تطابق في الشرح', searchCross:'البحث يعمل بالعبرية والعربية معًا',
+    footerNote:'بُني من فيديو المراجعة للامتحان ومن بنك 86 سؤالًا · يُحفظ التقدم محليًا في المتصفح.',
+    toastBookmark:'تم الحفظ للمراجعة', toastUnbookmark:'تمت الإزالة من المحفوظات', toastLang:'تم تحديث لغة الواجهة', question:'السؤال {n}', topicLabel:'الموضوع'
+  }
+};
+
+const ICONS = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22z"/>',
+  bolt:'<path d="m13 2-8 12h7l-1 8 8-12h-7z"/>',
+  clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6"/>',
+  sparkles:'<path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1L6.5 8.5l4.1-1.4z"/><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+  moon:'<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arrowLeft:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>',
+  bookmark:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  x:'<path d="m6 6 12 12M18 6 6 18"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  shield:'<path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  microscope:'<path d="M6 18h12M8 18a6 6 0 0 0 10-6M11 4h3v8h-3zM12.5 4V2M9 8h7"/>',
+  sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h7M15 18h5"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="13" cy="18" r="2"/>',
+  activity:'<path d="M3 12h4l2.5-7 5 14 2.5-7h4"/>',
+  repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V8a2 2 0 0 1 2-2h16"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v3a2 2 0 0 1-2 2H3"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2"/><path d="M16 15a4 4 0 0 1 5 4"/>',
+  percent:'<path d="m19 5-14 14"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
+};
+function icon(name, size=20, cls=''){ return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||ICONS.sparkles}</svg>`; }
+
+function t(k){ return (UI[lang] && UI[lang][k]) || UI.he[k] || k; }
+function fmt(k, vars){ let s=t(k); for(const [a,b] of Object.entries(vars||{})) s=s.split('{'+a+'}').join(String(b)); return s; }
+function loc(o){ return (o && (o[lang] || o.he)) || ''; }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function shuffle(a){ const x=[...a]; for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
+function norm(s){
+  return String(s??'').toLowerCase()
+    .replace(/[\u0591-\u05C7]/g,'')
+    .replace(/[\u064B-\u065F\u0670]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function arrowDir(){ return lang==='he' ? 'chev' : 'chev'; }
+function topicMeta(id){ return TOPIC_BY_ID[id] || TOPICS[0]; }
+function topicBadge(id){ const m=topicMeta(id); return `<span class="badge topic tc-${id}">${esc(loc({he:m.he,ar:m.ar}))}</span>`; }
+function optionLetter(i){ return lang==='he' ? HE_KEYS[i] : AR_KEYS[i]; }
+function answerLetter(k){ const i=HE_KEYS.indexOf(k); return i>=0 ? optionLetter(i) : k; }
+
+/* ===== Persistent state ===== */
+const STORE_KEY='quantExamGuide_v1';
+let prog = {stats:{}, bookmarks:[], last:null, lang:'he', theme:'light'};
+let lang='he', theme='light', view='home';
+let studyTopic='all', openStudy=null;
+let practice=null;
+let exam=null, examTimer=null;
+let modal=null;
+let searchIndex=null;
+let toastTimer=null;
+
+function loadProg(){
+  try{ const x=JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); prog=Object.assign(prog,x||{}); if(!prog.stats||typeof prog.stats!=='object') prog.stats={}; if(!Array.isArray(prog.bookmarks)) prog.bookmarks=[]; lang=prog.lang==='ar'?'ar':'he'; theme=prog.theme==='dark'?'dark':'light'; }catch(e){ lang='he'; theme='light'; }
+}
+function saveProg(){ prog.lang=lang; prog.theme=theme; try{ localStorage.setItem(STORE_KEY, JSON.stringify(prog)); }catch(e){} }
+function recordAnswer(n, ok){ const s=prog.stats[n]||{seen:0,correct:0,wrong:0}; s.seen++; if(ok){s.correct++;s.last='correct';}else{s.wrong++;s.last='wrong';} prog.stats[n]=s; saveProg(); }
+function summary(){
+  const vals=Object.values(prog.stats); const answered=vals.length; const mastered=vals.filter(s=>s.last==='correct').length;
+  const c=vals.reduce((a,s)=>a+(s.correct||0),0), w=vals.reduce((a,s)=>a+(s.wrong||0),0);
+  return {answered, mastered, pct: Math.round(answered/QUIZ.length*100), masteryPct: Math.round(mastered/QUIZ.length*100), acc: (c+w)?Math.round(c/(c+w)*100):0, correct:c, wrong:w};
+}
+function overline(id){ let n=0; for(const q of QUIZ){ if(q.topic===id && prog.stats[q.n] && prog.stats[q.n].last==='correct') n++; } return n; }
+function bookmarked(n){ return prog.bookmarks.includes(n); }
+function toggleBookmark(n){ const i=prog.bookmarks.indexOf(n); if(i>=0){ prog.bookmarks.splice(i,1); toast(t('toastUnbookmark')); } else { prog.bookmarks.push(n); toast(t('toastBookmark')); } saveProg(); if(modal) renderModal(); render(); }
+function toast(msg){ const el=document.getElementById('toast'); if(!el) return; el.querySelector('span').textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1900); }
+
+/* ===== Shell ===== */
+function mountShell(){
+  document.getElementById('root').innerHTML = `
+  <header class="topbar">
+    <button class="brand" onclick="go('home')" aria-label="${esc(t('brand'))}">
+      <span class="brand-mark">∑</span>
+      <span class="brand-text"><span class="brand-title" data-i18n="brand"></span><span class="brand-sub" data-i18n="brandSub"></span></span>
+    </button>
+    <nav class="main-nav" aria-label="Primary">
+      <button class="nav-btn" data-nav="home" onclick="go('home')"><span data-i18n="navHome"></span></button>
+      <button class="nav-btn" data-nav="study" onclick="go('study')"><span data-i18n="navStudy"></span></button>
+      <button class="nav-btn" data-nav="practice" onclick="go('practice')"><span data-i18n="navPractice"></span></button>
+      <button class="nav-btn" data-nav="exam" onclick="go('exam')"><span data-i18n="navExam"></span></button>
+      <button class="nav-btn" data-nav="concepts" onclick="go('concepts')"><span data-i18n="navConcepts"></span></button>
+    </nav>
+    <button class="search-trigger" onclick="openSearch()" aria-label="${esc(t('searchTitle'))}">
+      ${icon('search',18)}<span class="st-label" data-i18n="searchHint"></span><kbd>⌘ K</kbd>
+    </button>
+    <div class="top-actions">
+      <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="${esc(t('themeToggle'))}"></button>
+      <div class="lang-switch" aria-label="language">
+        <button data-lang-btn="he" onclick="setLang('he')">עב</button>
+        <button data-lang-btn="ar" onclick="setLang('ar')">عرب</button>
+      </div>
+    </div>
+  </header>
+  <main id="app"></main>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mnav-btn" data-nav="home" onclick="go('home')">${icon('home',21)}<span data-i18n="navHome"></span></button>
+    <button class="mnav-btn" data-nav="study" onclick="go('study')">${icon('book',21)}<span data-i18n="navStudy"></span></button>
+    <button class="mnav-btn" data-nav="practice" onclick="go('practice')">${icon('bolt',21)}<span data-i18n="navPractice"></span></button>
+    <button class="mnav-btn" data-nav="exam" onclick="go('exam')">${icon('clipboard',21)}<span data-i18n="navExam"></span></button>
+    <button class="mnav-btn" data-nav="concepts" onclick="go('concepts')">${icon('sparkles',21)}<span data-i18n="navConcepts"></span></button>
+  </nav>
+  <div id="modal-root" class="overlay" hidden onclick="if(event.target===this) closeModal()"><div id="modal-card" class="modal"></div></div>
+  <div id="search-root" class="overlay search-overlay" hidden onclick="if(event.target===this) closeSearch()">
+    <div class="search-panel">
+      <div class="search-head">
+        <div class="search-title-row">${icon('search',24)}<h2 data-i18n="searchTitle"></h2><button class="icon-btn" onclick="closeSearch()">${icon('x',18)}</button></div>
+        <div class="search-box">${icon('search',22,'lens')}<input id="search-input" autocomplete="off" spellcheck="false" oninput="onSearchInput(this.value)" aria-label="search"><button class="search-clear" onclick="clearSearch()" aria-label="clear">${icon('x',15)}</button></div>
+        <div class="search-chips" id="search-chips"></div>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"><span></span></div>`;
+  updateChrome();
+  buildSearchIndex();
+}
+
+function updateChrome(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = 'rtl';
+  document.documentElement.dataset.theme = theme;
+  document.body.dataset.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-nav]').forEach(el=>{ el.classList.toggle('active', el.dataset.nav===view); });
+  document.querySelectorAll('[data-lang-btn]').forEach(el=>{ el.classList.toggle('active', el.dataset.langBtn===lang); });
+  const th=document.getElementById('theme-btn'); if(th) th.innerHTML=icon(theme==='dark'?'sun':'moon',19);
+  const si=document.getElementById('search-input'); if(si) si.placeholder=t('searchPlaceholder');
+}
+
+function setLang(l){ if(l!==lang){ lang=l; saveProg(); updateChrome(); if(document.getElementById('search-root') && !document.getElementById('search-root').hidden) { renderChips(); renderSearch(document.getElementById('search-input').value); } if(view==='home'||view==='study'||view==='concepts'||view==='exam') render(); else if(view==='practice') render(); if(modal) renderModal(); toast(t('toastLang')); } }
+function toggleTheme(){ theme = theme==='dark'?'light':'dark'; saveProg(); updateChrome(); }
+
+function go(v){
+  if(v==='practice' && !practice){ startPractice('all'); return; }
+  if(v==='exam' && !exam){ exam={phase:'setup'}; }
+  if(v!=='exam' && examTimer){ clearInterval(examTimer); examTimer=null; }
+  view=v; if(v!=='study') openStudy=null; updateChrome(); render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function render(){
+  const app=document.getElementById('app'); if(!app) return;
+  if(view==='home') app.innerHTML=renderHome();
+  else if(view==='study') app.innerHTML=renderStudy();
+  else if(view==='practice') app.innerHTML=renderPractice();
+  else if(view==='exam') app.innerHTML=renderExam();
+  else if(view==='concepts') app.innerHTML=renderConcepts();
+  else app.innerHTML=renderHome();
+  updateChrome();
+  if(view==='exam' && exam && exam.phase==='running') ensureExamTimer();
+}
+
+
+/* ===== Home ===== */
+function renderHome(){
+  const s=summary();
+  const lastQ = prog.last ? BY_ID[prog.last] : null;
+  const bm = prog.bookmarks.map(n=>BY_ID[n]).filter(Boolean);
+  const modeCards = `
+    <button class="mode-card" style="--mode-bg:var(--primary-soft);--mode-fg:var(--primary);--mode-glow:rgba(36,91,219,.10)" onclick="startPractice('all')">
+      <div class="mode-icon">${icon('bolt',23)}</div><h3>${esc(t('modePracticeTitle'))}</h3><p>${esc(t('modePracticeDesc'))}</p><span class="mode-arrow">${icon(lang==='he'?'arrowLeft':'arrow',19)}</span>
+    </button>
+    <button class="mode-card" style="--mode-bg:var(--accent-soft);--mode-fg:var(--accent);--mode-glow:rgba(13,155,151,.10)" onclick="go('study')">
+      <div class="mode-icon">${icon('book',23)}</div><h3>${esc(t('modeStudyTitle'))}</h3><p>${esc(t('modeStudyDesc'))}</p><span class="mode-arrow">${icon(lang==='he'?'arrowLeft':'arrow',19)}</span>
+    </button>
+    <button class="mode-card" style="--mode-bg:var(--gold-soft);--mode-fg:#B9770A;--mode-glow:rgba(241,184,75,.14)" onclick="go('exam')">
+      <div class="mode-icon">${icon('clipboard',23)}</div><h3>${esc(t('modeExamTitle'))}</h3><p>${esc(t('modeExamDesc'))}</p><span class="mode-arrow">${icon(lang==='he'?'arrowLeft':'arrow',19)}</span>
+    </button>
+    <button class="mode-card" style="--mode-bg:#F2ECFF;--mode-fg:#7C3AED;--mode-glow:rgba(124,58,237,.10)" onclick="go('concepts')">
+      <div class="mode-icon">${icon('sparkles',23)}</div><h3>${esc(t('modeConceptsTitle'))}</h3><p>${esc(t('modeConceptsDesc'))}</p><span class="mode-arrow">${icon(lang==='he'?'arrowLeft':'arrow',19)}</span>
+    </button>`;
+  const topics = TOPICS.map(tp=>{
+    const total=QUIZ.filter(q=>q.topic===tp.id).length; const done=overline(tp.id); const pct=Math.round(done/total*100);
+    return `<button class="topic-card tc-${tp.id}" onclick="studyTopic='${tp.id}';go('study')">
+      <div class="t-top"><h3>${esc(lang==='he'?tp.he:tp.ar)}</h3><span class="topic-count">${fmt('topicDone',{done,total})}</span></div>
+      <p style="margin:0;color:var(--muted);font-size:11.5px;line-height:1.55">${esc(lang==='he'?tp.dhe:tp.dar)}</p>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <span class="t-foot">${done===total?'✓ ':''}${esc(t('topicStudy'))} ←</span>
+    </button>`;
+  }).join('');
+  const cont = lastQ ? `<div class="continue-strip"><div><b>${esc(t('continueTitle'))}</b><span>${esc(fmt('continueDesc',{n:lastQ.n,stem:loc(lastQ.stem).slice(0,120)+(loc(lastQ.stem).length>120?'…':'')}))}</span></div><button class="btn primary small" onclick="openQuestion(${lastQ.n})">${esc(t('continueBtn'))}</button></div>` : '';
+  const bmHTML = bm.length ? `<div class="section"><div class="section-head"><div><h2>${esc(t('bookmarksTitle'))}</h2></div></div><div class="toolbar">${bm.map(q=>`<button class="filter-chip" onclick="openQuestion(${q.n})">${esc(t('question'))} ${q.n} · ${esc(loc(q.stem).slice(0,45))}${loc(q.stem).length>45?'…':''}</button>`).join('')}</div></div>` : '';
+  return `<div class="view">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i>${esc(t('heroEyebrow'))}</div>
+        <h1>${esc(t('heroTitle'))}</h1>
+        <p>${esc(t('heroDesc'))}</p>
+        <div class="hero-actions">
+          <button class="btn white" onclick="startPractice('all')">${icon('bolt',17)} ${esc(t('heroPractice'))}</button>
+          <button class="btn glass" onclick="go('study')">${icon('book',17)} ${esc(t('heroStudy'))}</button>
+          <button class="btn glass" onclick="go('exam')">${icon('clipboard',17)} ${esc(t('heroExam'))}</button>
+          <button class="btn glass" onclick="go('concepts')">${icon('sparkles',17)} ${esc(t('heroConcepts'))}</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>86</b>${esc(t('statQuestions'))}</div>
+          <div class="hero-stat"><b>5</b>${esc(t('statTopics'))}</div>
+          <div class="hero-stat"><b>עב · عرب</b>${esc(t('statBilingual'))}</div>
+          <div class="hero-stat"><b>${s.mastered}/86</b>${esc(t('statSaved'))}</div>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="ring-panel">
+          <div class="ring" style="--pct:${s.pct}"><div class="ring-inner"><b>${s.answered}</b><span>/${QUIZ.length}</span></div></div>
+          <div class="ring-caption"><b style="color:#fff;font-size:13px">${esc(t('ringLabel'))}</b><br>${s.masteryPct}% ${esc(t('ringPct'))}<br>${esc(t('ringCaption'))}</div>
+          <div class="ring-mini"><span class="mini-pill">${esc(t('correctLabel'))} ${s.correct}</span><span class="mini-pill">${esc(t('wrongLabel'))} ${s.wrong}</span></div>
+        </div>
+      </div>
+    </section>
+    ${cont}
+    <section class="section">
+      <div class="section-head"><div><h2>${esc(t('modesTitle'))}</h2><p>${esc(t('modesSub'))}</p></div></div>
+      <div class="mode-grid">${modeCards}</div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><h2>${esc(t('topicsTitle'))}</h2><p>${esc(t('topicsSub'))}</p></div><button class="btn soft small" onclick="studyTopic='all';go('study')">${esc(t('allTopics'))} ←</button></div>
+      <div class="topic-grid">${topics}</div>
+    </section>
+    ${bmHTML}
+    <div class="tip-strip"><b>${esc(t('tipTitle'))}:</b> ${esc(t('tipBody'))}</div>
+    <div class="footer-note">${esc(t('footerNote'))}</div>
+  </div>`;
+}
+
+/* ===== Study ===== */
+function onStudyToggle(n, el){ if(el.open){ openStudy=n; } else if(openStudy===n){ openStudy=null; } }
+function renderStudy(){
+  const list=QUIZ.filter(q=>studyTopic==='all'||q.topic===studyTopic);
+  const chips=`<button class="filter-chip ${studyTopic==='all'?'active':''}" onclick="studyTopic='all';openStudy=null;render()">${esc(t('allTopics'))}</button>`+
+    TOPICS.map(tp=>`<button class="filter-chip tc-${tp.id} ${studyTopic===tp.id?'active':''}" onclick="studyTopic='${tp.id}';openStudy=null;render()">${esc(lang==='he'?tp.he:tp.ar)} <span style="opacity:.65">${QUIZ.filter(q=>q.topic===tp.id).length}</span></button>`).join('');
+  const items=list.map(q=>{
+    const opts=q.opts.map((o,i)=>`<div class="option ${q.answer===o.k?'correct':''}"><span class="opt-letter">${optionLetter(i)}</span><span class="opt-text">${esc(loc(o.text))}</span></div>`).join('');
+    const today=q.answer ? `<span class="badge ok">✓ ${esc(t('correctAnswer'))}: ${esc(answerLetter(q.answer))}</span>` : '';
+    const st=prog.stats[q.n];
+    return `<details class="study-item" ${openStudy===q.n?'open':''} ontoggle="onStudyToggle(${q.n},this)">
+      <summary>
+        <span class="q-num">#${q.n}</span>
+        <span class="study-q"><span class="q-text">${esc(loc(q.stem))}</span><span class="q-meta">${topicBadge(q.topic)} ${st?(st.last==='correct'?`<span class="badge ok">✓ ${esc(t('correctLabel'))}</span>`:`<span class="badge bad">↻ ${esc(t('wrongLabel'))}</span>`):''} ${bookmarked(q.n)?'<span class="badge">★</span>':''}</span></span>
+        <span class="chev">${icon('chev',16)}</span>
+      </summary>
+      <div class="study-body">
+        <div class="option-list">${opts}</div>
+        <div class="answer-box"><b>${esc(t('explanation'))}:</b> ${esc(loc(q.explanation))}</div>
+        <div class="study-actions">
+          <button class="btn soft small" onclick="toggleBookmark(${q.n})">${icon('bookmark',15)} ${esc(bookmarked(q.n)?t('bookmarkRemove'):t('bookmarkAdd'))}</button>
+          <button class="btn soft small" onclick="startPractice('all',[${q.n}])">${icon('bolt',15)} ${esc(t('practiceFiltered'))}</button>
+          ${today}
+        </div>
+      </div>
+    </details>`;
+  }).join('');
+  return `<div class="view">
+    <div class="page-head"><div><h1>${esc(t('studyTitle'))}</h1><p>${esc(t('studyDesc'))}</p></div><button class="btn primary" onclick="startPractice('${studyTopic==='all'?'all':studyTopic}')">${icon('bolt',17)} ${esc(t('practiceFiltered'))}</button></div>
+    <div class="toolbar">${chips}</div>
+    <div class="study-list">${items || `<div class="done-card"><h2>${esc(t('noPracticeQuestions'))}</h2></div>`}</div>
+    <div class="footer-note">${esc(t('footerNote'))}</div>
+  </div>`;
+}
+
+/* ===== Practice ===== */
+function startPractice(topic='all', ids=null){
+  let list = Array.isArray(ids) && ids.length ? ids.map(n=>BY_ID[n]).filter(Boolean) : QUIZ.filter(q=>topic==='all'||q.topic===topic);
+  if(!list.length){ toast(t('noPracticeQuestions')); return; }
+  const shuffled=shuffle(list.map(q=>q.n));
+  practice={ids:shuffled, idx:0, selected:null, answered:false, correctCount:0, wrongCount:0, wrongIds:[], topic: Array.isArray(ids)?'custom':topic, done:false};
+  view='practice'; updateChrome(); render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function currentPracticeQ(){ if(!practice||!practice.ids.length) return null; return BY_ID[practice.ids[practice.idx]]; }
+function selectPractice(k){
+  if(!practice||practice.answered) return; const q=currentPracticeQ(); if(!q) return;
+  const ok=q.accepted.includes(k); practice.selected=k; practice.answered=true;
+  if(ok) practice.correctCount++; else { practice.wrongCount++; practice.wrongIds.push(q.n); }
+  prog.last=q.n; recordAnswer(q.n,ok); saveProg(); render();
+}
+function nextPractice(){
+  if(!practice) return;
+  if(practice.idx >= practice.ids.length-1){ practice.done=true; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  practice.idx++; practice.selected=null; practice.answered=false; render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function retryWrongPractice(){ if(practice && practice.wrongIds.length) startPractice('all', practice.wrongIds); }
+function renderPractice(){
+  if(!practice) return `<div class="view"><div class="done-card"><h2>...</h2></div></div>`;
+  if(practice.done) return renderPracticeDone();
+  const q=currentPracticeQ(); if(!q) return `<div class="view"><div class="done-card"><h2>${esc(t('noPracticeQuestions'))}</h2><button class="btn primary" onclick="startPractice('all')">${esc(t('retryAll'))}</button></div></div>`;
+  const total=practice.ids.length; const pct=Math.round((practice.idx+1)/total*100);
+  const selected=practice.selected; const answered=practice.answered;
+  const opts=q.opts.map((o,i)=>{
+    let cls='option';
+    if(answered){ if(q.answer===o.k) cls+=' correct'; else if(o.k===selected && !q.accepted.includes(o.k)) cls+=' wrong'; else if(o.k===selected) cls+=' correct'; else cls+=' dim'; }
+    return `<button class="${cls}" onclick="selectPractice('${o.k}')" ${answered?'disabled':''}><span class="opt-letter">${optionLetter(i)}</span><span class="opt-text">${esc(loc(o.text))}</span></button>`;
+  }).join('');
+  let fb='';
+  if(answered){
+    const ok=q.accepted.includes(selected);
+    fb=`<div class="feedback ${ok?'good':'bad'}"><div class="fb-icon">${ok?'✓':'✕'}</div><div><b>${esc(ok?t('correctFeedback'):t('wrongFeedback'))}</b><p>${ok?'':esc(fmt('correctAnswerIs',{k:answerLetter(q.answer)}))+' · '}${esc(loc(q.explanation))}</p></div></div>`;
+  }
+  return `<div class="view"><div class="practice-wrap">
+    <div class="page-head"><div><h1>${esc(t('practiceTitle'))}</h1><p>${esc(t('practiceDesc'))}</p></div><button class="btn soft" onclick="go('home')">${esc(t('backHome'))}</button></div>
+    <div class="practice-top"><span class="practice-meta">${esc(fmt('questionOf',{i:practice.idx+1,n:total}))} · ${esc(loc({he:'סבב',ar:'جولة'}))} ${esc(practice.topic==='all'?t('allTopics'):(TOPIC_BY_ID[practice.topic]? (lang==='he'?TOPIC_BY_ID[practice.topic].he:TOPIC_BY_ID[practice.topic].ar):t('allTopics')))}</span><span class="practice-score">${esc(fmt('practiceScore',{c:practice.correctCount,w:practice.wrongCount}))}</span></div>
+    <div class="practice-bar"><i style="width:${pct}%"></i></div>
+    <div class="question-card">
+      <div class="question-head"><span class="q-num">#${q.n}</span>${topicBadge(q.topic)}<span class="spacer"></span><button class="bookmark-btn ${bookmarked(q.n)?'on':''}" onclick="toggleBookmark(${q.n})" aria-label="bookmark">${icon('bookmark',20)}</button></div>
+      <h2 class="question-stem">${esc(loc(q.stem))}</h2>
+      <div class="option-list">${opts}</div>
+      ${fb}
+      <div class="practice-actions">
+        <button class="btn soft small" onclick="toggleBookmark(${q.n})">${icon('bookmark',15)} ${esc(bookmarked(q.n)?t('bookmarkRemove'):t('bookmarkAdd'))}</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${answered?`<button class="btn primary" onclick="nextPractice()">${esc(practice.idx>=total-1?t('finish'):t('next'))} ←</button>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="footer-note">${esc(t('footerNote'))}</div>
+  </div></div>`;
+}
+function renderPracticeDone(){
+  const total=practice.correctCount+practice.wrongCount; const pct=total?Math.round(practice.correctCount/total*100):0;
+  const title=pct>=85?t('doneHigh'):pct>=60?t('doneMid'):t('doneLow');
+  return `<div class="view"><div class="practice-wrap"><div class="done-card">
+    <div class="done-ring" style="--pct:${pct}"><b>${pct}%</b></div>
+    <h2>${esc(t('doneTitle'))}</h2><p>${esc(title)}</p>
+    <div class="done-stats"><div class="done-stat"><b>${practice.correctCount}</b><span>${esc(t('correctLabel'))}</span></div><div class="done-stat"><b>${practice.wrongCount}</b><span>${esc(t('wrongLabel'))}</span></div><div class="done-stat"><b>${pct}%</b><span>${esc(t('accuracyLabel'))}</span></div></div>
+    <div class="done-actions">
+      <button class="btn primary" onclick="startPractice('all')">${icon('bolt',17)} ${esc(t('retryAll'))}</button>
+      ${practice.wrongIds.length?`<button class="btn accent" onclick="retryWrongPractice()">${icon('repeat',17)} ${esc(t('retryWrong'))} (${practice.wrongIds.length})</button>`:''}
+      <button class="btn soft" onclick="go('home')">${esc(t('backHome'))}</button>
+    </div>
+  </div></div></div>`;
+}
+
+/* ===== Question modal ===== */
+function openQuestion(n, opts){
+  const q=BY_ID[n]; if(!q) return;
+  modal={n, revealed:!!(opts&&opts.revealed), selected:null};
+  document.getElementById('modal-root').hidden=false; document.body.classList.add('modal-open');
+  prog.last=n; saveProg(); renderModal();
+}
+function closeModal(){ modal=null; const r=document.getElementById('modal-root'); if(r) r.hidden=true; const sr=document.getElementById('search-root'); if(!sr || sr.hidden) document.body.classList.remove('modal-open'); }
+function selectModal(k){ if(!modal) return; modal.selected=k; modal.revealed=true; renderModal(); }
+function toggleModalReveal(){ if(!modal) return; modal.revealed=!modal.revealed; if(!modal.revealed) modal.selected=null; renderModal(); }
+function modalStep(d){ if(!modal) return; let n=modal.n+d; if(n<1)n=1; if(n>QUIZ.length)n=QUIZ.length; modal={n,revealed:false,selected:null}; prog.last=n; saveProg(); renderModal(); }
+function renderModal(){
+  if(!modal) return; const q=BY_ID[modal.n]; if(!q) return;
+  const opts=q.opts.map((o,i)=>{
+    let cls='option';
+    if(modal.revealed){ if(q.answer===o.k) cls+=' correct'; else if(modal.selected===o.k && !q.accepted.includes(o.k)) cls+=' wrong'; else if(modal.selected===o.k) cls+=' correct'; else cls+=' dim'; return `<div class="${cls}"><span class="opt-letter">${optionLetter(i)}</span><span class="opt-text">${esc(loc(o.text))}</span></div>`; }
+    return `<button class="option" onclick="selectModal('${o.k}')"><span class="opt-letter">${optionLetter(i)}</span><span class="opt-text">${esc(loc(o.text))}</span></button>`;
+  }).join('');
+  const exp=modal.revealed?`<div class="answer-box"><b>${esc(t('correctAnswer'))}: ${esc(answerLetter(q.answer))} · ${esc(t('explanation'))}:</b> ${esc(loc(q.explanation))}</div>`:'';
+  document.getElementById('modal-card').innerHTML = `
+    <div class="modal-head"><span class="q-num">#${q.n}</span>${topicBadge(q.topic)}<span class="modal-title">${esc(fmt('modalTitle',{n:q.n}))}</span><button class="bookmark-btn ${bookmarked(q.n)?'on':''}" onclick="toggleBookmark(${q.n})">${icon('bookmark',20)}</button><button class="icon-btn" onclick="closeModal()" aria-label="${esc(t('close'))}">${icon('x',18)}</button></div>
+    <div class="modal-body"><h2 class="question-stem">${esc(loc(q.stem))}</h2><div class="option-list">${opts}</div>${exp}</div>
+    <div class="modal-foot">
+      <div style="display:flex;gap:7px"><button class="btn soft small" onclick="modalStep(-1)" ${q.n<=1?'disabled':''}>${icon(lang==='he'?'arrow':'arrowLeft',15)} ${esc(t('prev'))}</button><button class="btn soft small" onclick="modalStep(1)" ${q.n>=QUIZ.length?'disabled':''}>${esc(t('next'))} ${icon(lang==='he'?'arrowLeft':'arrow',15)}</button></div>
+      <div style="display:flex;gap:7px"><button class="btn primary small" onclick="toggleModalReveal()">${esc(modal.revealed?t('hide'):t('reveal'))}</button><button class="btn soft small" onclick="startPractice('all',[${q.n}]);closeModal()">${icon('bolt',15)} ${esc(t('practiceFiltered'))}</button></div>
+    </div>`;
+}
+
+/* ===== Search (magnifier) ===== */
+function buildSearchIndex(){
+  searchIndex=QUIZ.map(q=>({n:q.n, all:norm([q.stem.he,q.stem.ar,...q.opts.flatMap(o=>[o.text.he,o.text.ar]),q.explanation.he,q.explanation.ar,'שאלה '+q.n,'question '+q.n].join(' '))}));
+}
+function renderChips(){
+  const box=document.getElementById('search-chips'); if(!box) return;
+  const words=lang==='he'?['תוקף','מהימנות','מתאם','משתנה','ניסוי','H0']:['الصدق','الثبات','الارتباط','المتغير','التجربة','H0'];
+  box.innerHTML=words.map(w=>`<button class="search-chip" onclick="setSearchQuery('${w}')">${esc(w)}</button>`).join('');
+}
+function openSearch(){ const r=document.getElementById('search-root'); if(!r) return; r.hidden=false; document.body.classList.add('modal-open'); const i=document.getElementById('search-input'); i.value=''; renderChips(); renderSearch(''); setTimeout(()=>i.focus(),40); }
+function closeSearch(){ const r=document.getElementById('search-root'); if(r) r.hidden=true; const mr=document.getElementById('modal-root'); if(!mr || mr.hidden) document.body.classList.remove('modal-open'); }
+function clearSearch(){ const i=document.getElementById('search-input'); if(i){ i.value=''; renderSearch(''); i.focus(); } }
+function setSearchQuery(q){ const i=document.getElementById('search-input'); if(i){ i.value=q; renderSearch(q); i.focus(); } }
+function onSearchInput(v){ renderSearch(v); }
+function escapeReg(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function hl(text, q){
+  const toks=(q||'').trim().split(/\s+/).filter(x=>x.length>=2).map(escapeReg);
+  if(!toks.length) return esc(text);
+  try{ return esc(text).replace(new RegExp('('+toks.join('|')+')','gi'),'<mark>$1</mark>'); }catch(e){ return esc(text); }
+}
+function fieldHas(text, tokens){ const n=norm(text); return tokens.every(tok=>n.includes(tok)); }
+function renderSearch(raw){
+  const box=document.getElementById('search-results'); if(!box) return;
+  const q=(raw||'').trim(); if(!q){ box.innerHTML=`<div class="search-info">${esc(t('searchIntro'))}<br><span style="opacity:.8">✦ ${esc(t('searchCross'))}</span></div>`; return; }
+  const tokens=norm(q).split(' ').filter(Boolean); if(!tokens.length){ box.innerHTML=''; return; }
+  const scored=[];
+  for(const qq of QUIZ){ const idx=searchIndex&&searchIndex.find(x=>x.n===qq.n); const hay=idx?idx.all:norm([qq.stem.he,qq.stem.ar,...qq.opts.flatMap(o=>[o.text.he,o.text.ar]),qq.explanation.he,qq.explanation.ar].join(' ')); if(!tokens.every(tok=>hay.includes(tok))) continue; let score=0; const hs=norm(qq.stem.he+' '+qq.stem.ar); if(tokens.every(tok=>hs.includes(tok))) score+=20; else score+=tokens.filter(tok=>hs.includes(tok)).length*4; const ho=norm(qq.opts.map(o=>o.text.he+' '+o.text.ar).join(' ')); const hx=norm(qq.explanation.he+' '+qq.explanation.ar); score+=tokens.filter(tok=>ho.includes(tok)).length*2+tokens.filter(tok=>hx.includes(tok)).length; scored.push({q:qq,score}); }
+  scored.sort((a,b)=>b.score-a.score||a.q.n-b.q.n);
+  if(!scored.length){ box.innerHTML=`<div class="search-empty"><div class="big-lens">${icon('search',30)}</div><b>${esc(t('searchNoneTitle'))}</b><p>${esc(t('searchNoneDesc'))}</p></div>`; return; }
+  const head=`<div class="search-info">${esc(scored.length===1?t('searchOne'):fmt('searchResults',{n:scored.length}))}</div>`;
+  const rows=scored.slice(0,50).map(({q:qq})=>{
+    const stem=loc(qq.stem); const stemHit=fieldHas(stem,tokens); const optHit=qq.opts.find(o=>fieldHas(o.text[lang]||o.text.he,tokens)) || qq.opts.find(o=>fieldHas(o.text.he,tokens)||fieldHas(o.text.ar,tokens)); const expHit=fieldHas(loc(qq.explanation),tokens)||fieldHas(qq.explanation.he,tokens)||fieldHas(qq.explanation.ar,tokens);
+    let snip='', snipLabel='';
+    if(!stemHit && optHit){ snip=loc(optHit.text); snipLabel=t('searchMatchOpt'); }
+    else if(!stemHit && expHit){ snip=loc(qq.explanation); snipLabel=t('searchMatchExp'); }
+    else if(stemHit) snipLabel=t('searchMatchStem');
+    return `<button class="search-result" onclick="openQuestion(${qq.n});closeSearch()">
+      <span class="q-num sr-num">#${qq.n}</span>
+      <span class="sr-body"><span class="sr-stem">${hl(stem,q)}</span><span class="sr-meta">${topicBadge(qq.topic)} <span class="badge">${esc(snipLabel)}</span></span>${snip?`<span class="sr-snip">${hl(snip.length>170?snip.slice(0,170)+'…':snip,q)}</span>`:''}</span>
+    </button>`;
+  }).join('');
+  box.innerHTML=head+rows;
+}
+
+
+/* ===== Exam ===== */
+function renderExam(){
+  if(!exam || exam.phase==='setup') return renderExamSetup();
+  if(exam.phase==='running') return renderExamRunning();
+  return renderExamResult();
+}
+function renderExamSetup(){
+  const cards=[
+    {n:20,m:15,key:'examQuickTitle',dk:'examQuickDesc',ic:'bolt'},
+    {n:40,m:30,key:'examStdTitle',dk:'examStdDesc',ic:'clipboard'},
+    {n:QUIZ.length,m:60,key:'examFullTitle',dk:'examFullDesc',ic:'trophy'}
+  ].map(x=>`<button class="exam-option" onclick="startExam(${x.n},${x.m})">
+    <div class="ex-icon">${icon(x.ic,24)}</div><h3>${esc(t(x.key))}</h3><p>${esc(t(x.dk))}</p>
+    <div class="ex-meta"><span class="badge">${x.n} ${esc(t('statQuestions').replace(/^\d+\s*/,''))}</span><span class="badge">${x.m} ${lang==='he'?'דקות':'دقيقة'}</span></div>
+    <div class="ex-go">${esc(t('startExam'))} ${icon(lang==='he'?'arrowLeft':'arrow',17)}</div>
+  </button>`).join('');
+  return `<div class="view"><div class="exam-setup">
+    <div class="page-head"><div><h1>${esc(t('examTitle'))}</h1><p>${esc(t('examDesc'))}</p></div></div>
+    <div class="tip-strip"><b>${esc(t('tipTitle'))}:</b> ${esc(t('examSetupNote'))}</div>
+    <div class="exam-options">${cards}</div>
+    <div class="footer-note">${esc(t('footerNote'))}</div>
+  </div></div>`;
+}
+function formatTime(sec){ sec=Math.max(0,Math.floor(sec)); const m=Math.floor(sec/60), s=sec%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
+function startExam(count, mins){
+  const ids=shuffle(QUIZ.map(q=>q.n)).slice(0,Math.min(count,QUIZ.length));
+  exam={phase:'running',ids,idx:0,answers:{},startedAt:Date.now(),endAt:Date.now()+mins*60000,durationMins:mins};
+  view='exam'; updateChrome(); render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function ensureExamTimer(){ if(!exam || exam.phase!=='running') return; if(!examTimer) examTimer=setInterval(examTick,1000); examTick(); }
+function examTick(){
+  if(!exam || exam.phase!=='running'){ if(examTimer){clearInterval(examTimer);examTimer=null;} return; }
+  const rem=Math.floor((exam.endAt-Date.now())/1000); const el=document.getElementById('exam-timer');
+  if(el){ el.textContent=formatTime(rem); const c=el.closest('.exam-clock'); if(c) c.classList.toggle('low',rem<=300); }
+  const el2=document.getElementById('exam-timer-side'); if(el2) el2.textContent=formatTime(rem);
+  if(rem<=0) submitExam(true);
+}
+function selectExam(k){ if(!exam||exam.phase!=='running') return; const q=BY_ID[exam.ids[exam.idx]]; if(!q) return; exam.answers[q.n]=k; render(); }
+function jumpExam(i){ if(!exam||exam.phase!=='running') return; if(i>=0&&i<exam.ids.length){ exam.idx=i; render(); window.scrollTo({top:0,behavior:'smooth'}); } }
+function examStep(d){ if(!exam||exam.phase!=='running') return; let n=exam.idx+d; if(n<0)n=0; if(n>=exam.ids.length)n=exam.ids.length-1; exam.idx=n; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function submitExam(auto){
+  if(!exam || exam.phase!=='running') return;
+  if(!auto && !confirm(t('confirmSubmit'))) return;
+  let correct=0,wrong=0,skipped=0;
+  for(const id of exam.ids){ const q=BY_ID[id]; const a=exam.answers[id]; if(!a){ skipped++; recordAnswer(id,false); } else if(q.accepted.includes(a)){ correct++; recordAnswer(id,true); } else { wrong++; recordAnswer(id,false); } }
+  exam.result={correct,wrong,skipped,total:exam.ids.length,auto:!!auto,pct:Math.round(correct/exam.ids.length*100)};
+  exam.phase='result'; if(examTimer){clearInterval(examTimer);examTimer=null;} render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderExamRunning(){
+  const q=BY_ID[exam.ids[exam.idx]]; const total=exam.ids.length; const ans=exam.answers[q.n]; const answeredCount=Object.keys(exam.answers).length; const pct=Math.round(answeredCount/total*100);
+  const rem=Math.floor((exam.endAt-Date.now())/1000);
+  const opts=q.opts.map((o,i)=>`<button class="option ${ans===o.k?'selected':''}" onclick="selectExam('${o.k}')"><span class="opt-letter">${optionLetter(i)}</span><span class="opt-text">${esc(loc(o.text))}</span></button>`).join('');
+  const dots=exam.ids.map((id,i)=>`<button class="exam-dot ${i===exam.idx?'current':''} ${exam.answers[id]?'answered':''}" onclick="jumpExam(${i})">${i+1}</button>`).join('');
+  return `<div class="view"><div class="page-head"><div><h1>${esc(t('examRunning'))}</h1><p>${esc(t('examDesc'))}</p></div></div>
+  <div class="exam-layout">
+    <div class="exam-main">
+      <div class="exam-bar"><span class="practice-meta">${esc(fmt('questionOf',{i:exam.idx+1,n:total}))}</span><span class="exam-clock ${rem<=300?'low':''}">${icon('clock',18)} <span id="exam-timer">${formatTime(rem)}</span></span></div>
+      <div class="practice-bar"><i style="width:${pct}%"></i></div>
+      <div class="question-head"><span class="q-num">#${q.n}</span>${topicBadge(q.topic)}<span class="spacer"></span><button class="bookmark-btn ${bookmarked(q.n)?'on':''}" onclick="toggleBookmark(${q.n})">${icon('bookmark',20)}</button></div>
+      <h2 class="question-stem">${esc(loc(q.stem))}</h2>
+      <div class="option-list">${opts}</div>
+      <div class="practice-actions">
+        <button class="btn soft small" onclick="examStep(-1)" ${exam.idx===0?'disabled':''}>${icon(lang==='he'?'arrow':'arrowLeft',16)} ${esc(t('prevQuestion'))}</button>
+        <span style="font-size:12px;color:var(--muted);align-self:center">${answeredCount}/${total} ${lang==='he'?'נענו':'أُجيب'}</span>
+        <button class="btn primary small" onclick="examStep(1)" ${exam.idx>=total-1?'disabled':''}>${esc(t('nextQuestion'))} ${icon(lang==='he'?'arrowLeft':'arrow',16)}</button>
+      </div>
+    </div>
+    <aside class="exam-side">
+      <h3>${esc(t('questionNav'))}</h3>
+      <div class="exam-grid">${dots}</div>
+      <div class="side-actions"><button class="btn primary" onclick="submitExam(false)">${icon('check',17)} ${esc(t('submitExam'))}</button></div>
+    </aside>
+  </div></div>`;
+}
+function missedIds(){ if(!exam||!exam.result) return []; return exam.ids.filter(id=>{ const a=exam.answers[id]; return !a || !BY_ID[id].accepted.includes(a); }); }
+function examMistakesPractice(){ const ids=missedIds(); if(ids.length) startPractice('all', ids); else toast(t('examGreat')); }
+function newExam(){ exam={phase:'setup'}; view='exam'; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function renderExamResult(){
+  const r=exam.result; const pct=r.pct; const title=pct>=85?t('examGreat'):pct>=60?t('examGood'):t('examKeep');
+  const missed=missedIds();
+  const review=missed.map(id=>{
+    const q=BY_ID[id]; const a=exam.answers[id]; const your=a?answerLetter(a):t('unanswered'); const right=answerLetter(q.answer);
+    return `<div class="review-item"><div class="review-summary"><span class="q-num">#${q.n}</span><div style="flex:1;min-width:0"><div class="q-text">${esc(loc(q.stem))}</div><div class="answer-line"><b>${esc(t('yourAnswer'))}:</b> ${esc(your)} · <b>${esc(t('correctAnswer'))}:</b> ${esc(right)} <span style="color:var(--muted)">· ${esc(loc(q.explanation))}</span></div></div><button class="icon-btn" onclick="openQuestion(${q.n},{revealed:true})" aria-label="open">${icon('chev',16)}</button></div></div>`;
+  }).join('');
+  return `<div class="view"><div class="exam-result">
+    <div class="result-hero"><div class="done-ring" style="--pct:${pct}"><b>${pct}%</b></div><div class="result-copy"><h1 style="margin:0 0 7px;font-size:28px">${esc(t('examResultTitle'))}</h1><p>${esc(title)} · ${esc(fmt('questionOf',{i:r.correct,n:r.total}))}</p><div class="done-stats" style="justify-content:flex-start;margin:15px 0 0"><div class="done-stat"><b>${r.correct}</b><span>${esc(t('examCorrect'))}</span></div><div class="done-stat"><b>${r.wrong}</b><span>${esc(t('examWrong'))}</span></div><div class="done-stat"><b>${r.skipped}</b><span>${esc(t('examSkipped'))}</span></div></div></div></div>
+    <div class="result-actions"><button class="btn primary" onclick="newExam()">${icon('clipboard',17)} ${esc(t('newExam'))}</button>${missed.length?`<button class="btn accent" onclick="examMistakesPractice()">${icon('repeat',17)} ${esc(t('tryMistakes'))} (${missed.length})</button>`:''}<button class="btn soft" onclick="go('home')">${esc(t('backHome'))}</button></div>
+    ${missed.length?`<div class="section-head"><div><h2>${esc(t('reviewTitle'))}</h2><p>${esc(t('reviewSub'))}</p></div></div><div class="review-list">${review}</div>`:`<div class="done-card"><h2>${esc(t('examGreat'))}</h2><p>${esc(t('doneHigh'))}</p></div>`}
+  </div></div>`;
+}
+
+/* ===== Concepts ===== */
+function renderConcepts(){
+  const cards=CONCEPTS.map(c=>{ const x=lang==='ar'?c.ar:c.he; return `<article class="concept-card"><div class="c-icon">${icon(c.icon,22)}</div><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p><ul>${x.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></article>`; }).join('');
+  const paths=SPSS_PATHS.map(s=>`<div class="spss-path"><b>${esc(lang==='ar'?s.ar:s.he)}</b><code>${esc(s.path)}</code></div>`).join('');
+  return `<div class="view">
+    <div class="page-head"><div><h1>${esc(t('conceptsTitle'))}</h1><p>${esc(t('conceptsDesc'))}</p></div><button class="btn primary" onclick="startPractice('all')">${icon('bolt',17)} ${esc(t('heroPractice'))}</button></div>
+    <div class="concept-grid">${cards}</div>
+    <section class="spss-panel"><h3>${esc(t('spssTitle'))}</h3><p>${esc(t('spssDesc'))}</p><div class="spss-paths">${paths}</div></section>
+    <div class="footer-note">${esc(t('footerNote'))}</div>
+  </div>`;
+}
+
+/* ===== Keyboard & init ===== */
+function onKey(e){
+  const ae=document.activeElement; const typing=ae && (ae.tagName==='INPUT'||ae.tagName==='TEXTAREA');
+  if(e.key==='Escape'){ const sr=document.getElementById('search-root'); if(sr && !sr.hidden) closeSearch(); else if(modal) closeModal(); return; }
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openSearch(); return; }
+  if(typing) return;
+  if(view==='practice' && practice && !practice.done){
+    const q=currentPracticeQ(); if(!q) return;
+    if(!practice.answered && /^[1-4]$/.test(e.key)){ const o=q.opts[Number(e.key)-1]; if(o) selectPractice(o.k); }
+    else if(practice.answered && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); nextPractice(); }
+  }
+  if(view==='exam' && exam && exam.phase==='running' && /^[1-4]$/.test(e.key)){
+    const q=BY_ID[exam.ids[exam.idx]]; const o=q && q.opts[Number(e.key)-1]; if(o) selectExam(o.k);
+  }
+  if(modal){ if(e.key==='ArrowLeft') modalStep(-1); if(e.key==='ArrowRight') modalStep(1); }
+}
+function init(){
+  loadProg(); document.documentElement.dataset.theme=theme; document.documentElement.dir='rtl'; document.documentElement.lang=lang; document.body.dataset.lang=lang;
+  mountShell(); render();
+  document.addEventListener('keydown', onKey);
+}
+init();
+
+</script>
+</body>
+</html>
