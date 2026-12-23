@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070A2A">
+<title>מיקי המיקרוביט הופך לטמגוצ׳י! – מצגת אינטראקטיבית | שבוע קודרום</title>
+<meta name="description" content="מצגת אינטראקטיבית לילדים: מכירים את המיקרוביט ובונים חיית מחמד בסימולטור. שבוע קודרום, ניקול אוחנה קולר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#F8F6FF;--muted:#B8B4DE;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.065);
+--pink:#FF3D9A;--cyan:#22D3EE;--gold:#FFD24A;--green:#34D399;--orange:#FB923C;--purple:#8B5CF6;--blue:#4C97FF;
+--font:'Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+html,body{height:100%;margin:0}
+body{font-family:var(--font);color:var(--ink);overflow:hidden;line-height:1.38;background:
+radial-gradient(1000px 700px at 88% -12%,rgba(124,58,237,.50),transparent 62%),
+radial-gradient(900px 640px at -5% 105%,rgba(34,196,222,.24),transparent 62%),
+radial-gradient(760px 560px at 62% 122%,rgba(236,72,153,.26),transparent 62%),
+linear-gradient(160deg,#0E0A33 0%,#130C45 48%,#0A0624 100%);-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 45%,#000 0%,transparent 78%);opacity:.55}
+::selection{background:rgba(236,72,153,.45)}
+[hidden]{display:none!important}
+button{font-family:inherit}
+
+/* chrome */
+.progress-track{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.07);z-index:90}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink) 52%,var(--cyan));border-radius:0 99px 99px 0;transition:width .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(236,72,153,.55)}
+.topbar{position:fixed;top:0;left:0;right:0;height:68px;z-index:80;display:flex;align-items:center;gap:14px;padding:14px 26px 0;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
+.brand img{height:44px;width:auto;border-radius:9px;background:#fff;box-shadow:0 8px 20px -12px rgba(0,0,0,.65);flex:0 0 auto}
+.brand .word{background:linear-gradient(90deg,#fff,#C9C2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-weight:600;font-size:12.5px;color:var(--muted)}
+.stage-chip{margin:0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);backdrop-filter:blur(12px);font-size:13.5px;font-weight:700;color:#EDEAFF;white-space:nowrap;max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+.stage-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--sc,#FFD24A);box-shadow:0 0 12px var(--sc,#FFD24A);flex:0 0 auto}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pillbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#EFEAFF;font-size:13.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(10px);transition:.18s;white-space:nowrap}
+.pillbtn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+.pillbtn.icon{width:38px;padding:0;font-size:17px}
+.bottombar{position:fixed;bottom:0;left:0;right:0;height:66px;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:0 26px 10px;pointer-events:none}
+.bottombar>*{pointer-events:auto}
+.binfo{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13.5px;font-weight:600}
+.binfo b{color:#fff;font-weight:800}
+.kbd-hint{font-size:12px;color:rgba(189,183,227,.75)}
+.navgroup{display:flex;align-items:center;gap:10px}
+.navbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);transition:.18s}
+.navbtn:hover:not(:disabled){background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.navbtn:disabled{opacity:.3;cursor:default}
+.navbtn.primary{background:linear-gradient(135deg,var(--pink),#B23BFF);border-color:transparent;box-shadow:0 10px 30px -12px rgba(236,72,153,.8)}
+
+/* slides */
+#deck{position:absolute;inset:0;z-index:1}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;padding:84px 22px 72px}
+.slide.active{display:flex;align-items:center;justify-content:center;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{width:min(1180px,100%)}
+.section-head{text-align:center;margin-bottom:18px}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.02em;color:#FFE6A7;background:rgba(255,210,74,.10);border:1px solid rgba(255,210,74,.35);padding:6px 15px;border-radius:999px}
+.kicker.pink{color:#FFD1E8;background:rgba(255,61,154,.12);border-color:rgba(255,61,154,.45)}
+.kicker.cyan{color:#BDEFFF;background:rgba(34,211,238,.11);border-color:rgba(34,211,238,.45)}
+h1{font-size:clamp(42px,5.8vw,82px);line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:16px 0 10px}
+h1 .l2{display:block;background:linear-gradient(90deg,#FFD24A,#FF7BCC 50%,#5CE1FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,3.7vw,52px);font-weight:900;letter-spacing:-.015em;line-height:1.06;margin:10px 0 6px}
+h3{font-size:clamp(19px,1.7vw,24px);font-weight:900;margin:0 0 6px}
+.sub{color:var(--muted);font-size:clamp(15px,1.55vw,21px);margin:0}
+.small{font-size:14px;color:var(--muted)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:20px;padding:18px 18px;position:relative;text-align:start}
+.card p{color:var(--muted);font-size:clamp(14px,1.2vw,17px);margin:0}
+.card.clickable{cursor:pointer;transition:.16s}
+.card.clickable:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.35);box-shadow:0 18px 36px -18px rgba(0,0,0,.55)}
+.ic{font-size:28px;line-height:1;display:block;margin-bottom:8px}
+.num-badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--pink),#B23BFF);box-shadow:0 6px 20px -8px rgba(236,72,153,.9);margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);font-size:13.5px;font-weight:700}
+
+/* micro:bit */
+.mb-board{width:min(380px,100%);background:linear-gradient(160deg,#1b1d46,#0b0d25);border:2px solid rgba(255,255,255,.16);border-radius:26px;padding:18px;position:relative;box-shadow:0 30px 60px -24px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.05)}
+.led-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#060818;border:1px solid #2a2b50;border-radius:14px;padding:12px;width:100%;aspect-ratio:1}
+.led{display:block;border:0;padding:0;border-radius:5px;background:#1a1d40;transition:background .12s,box-shadow .12s}
+.led.on{background:#FF3B6B;box-shadow:0 0 12px rgba(255,59,107,.95),inset 0 0 5px rgba(255,255,255,.45)}
+button.led{cursor:pointer}
+button.led:hover{outline:2px solid rgba(255,255,255,.35)}
+.mb-btns{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 0;margin-top:4px}
+.mb-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:linear-gradient(#31366a,#15183a);color:#fff;font-weight:900;font-size:18px;cursor:pointer;box-shadow:0 5px 0 #06081a;transition:.1s}
+.mb-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #06081a}
+.mb-logo{font-size:11px;color:var(--muted);letter-spacing:.06em}
+.led-grid.blink .led.on{animation:blinkled .45s steps(1) infinite}
+@keyframes blinkled{50%{opacity:.12}}
+.shaking{animation:shk .42s linear 1}
+@keyframes shk{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-6px,2px) rotate(-2deg)}40%{transform:translate(6px,-2px) rotate(2deg)}60%{transform:translate(-5px,1px) rotate(-1.5deg)}80%{transform:translate(4px,-1px) rotate(1deg)}}
+.floaty{position:absolute;font-size:30px;pointer-events:none;animation:float 3.2s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-10px) rotate(6deg)}}
+
+/* cover */
+.cover .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;width:min(1200px,100%)}
+.cover .kicker{font-size:14px}
+.cover .sub{max-width:56ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.credit{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:#E8E2FF;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.lang-choice{display:flex;align-items:center;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.lang-label{font-size:13px;font-weight:700;color:var(--muted);margin-inline-end:2px}
+.lang-opt{height:40px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#EAE5FF;font-weight:800;font-size:15px;cursor:pointer;transition:.15s}
+.lang-opt:hover{background:rgba(255,255,255,.14)}
+.lang-opt.active{background:linear-gradient(135deg,var(--gold),#FFB020);color:#231500;border-color:transparent;box-shadow:0 8px 22px -10px rgba(255,210,74,.9)}
+.hero-actions{display:flex;align-items:center;gap:14px;margin-top:10px}
+.cta{height:52px;padding:0 26px;border-radius:16px;border:0;background:linear-gradient(135deg,var(--pink),#B23BFF);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 16px 34px -14px rgba(236,72,153,.9);transition:.15s}
+.cta:hover{transform:translateY(-2px)}
+.hint{font-size:13px;color:var(--muted)}
+.cover-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:340px}
+.cover-board{width:min(350px,100%);transform:rotate(4deg)}
+.cover-art .floaty.f1{top:4%;right:4%}
+.cover-art .floaty.f2{bottom:8%;left:2%;animation-delay:.7s}
+.cover-art .floaty.f3{top:18%;left:6%;animation-delay:1.2s}
+.cover-art .floaty.f4{bottom:16%;right:0;animation-delay:.4s}
+
+/* map */
+.mapcard{display:flex;flex-direction:column;align-items:flex-start;min-height:148px}
+.mapcard .num-badge{width:38px;height:38px;font-size:17px;margin-bottom:8px}
+.mapcard .m-ic{font-size:20px;margin-bottom:4px}
+.mapcard h3{font-size:19px;margin-bottom:2px}
+.mapcard p{font-size:14px}
+.mapcard.wide{grid-column:span 1}
+
+/* steps */
+.step{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:clamp(15px,1.3vw,19px);font-weight:700;text-align:start;cursor:pointer;transition:.16s}
+.step:hover{border-color:rgba(255,255,255,.35);transform:translateX(-3px)}
+.step .num{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:900;background:rgba(255,61,154,.22);color:#FFD1E8}
+.step .tick{width:28px;height:28px;border-radius:50%;margin-inline-start:auto;flex:0 0 auto;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);color:transparent;font-weight:900;font-size:16px}
+.step.done{border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.10)}
+.step.done .tick{background:var(--green);border-color:var(--green);color:#06251a}
+.msg{margin-top:12px;text-align:center;font-size:15px;font-weight:700;color:#FFE6A7;min-height:22px}
+.station-title{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.station-num{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:12px;padding:0 10px;background:linear-gradient(135deg,var(--pink),#B23BFF);font-weight:900;font-size:15px}
+
+/* two-column simulator slides */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center}
+.split .board-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sim-board{width:min(330px,100%)}
+.pattern-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.patbtn{height:38px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#EFEAFF;font-weight:700;font-size:13.5px;cursor:pointer}
+.patbtn:hover{background:rgba(255,255,255,.16)}
+.patbtn.active{border-color:var(--gold);color:#FFE6A7}
+.act-card{transition:.18s}
+.act-card h3{font-size:clamp(17px,1.5vw,21px);display:flex;align-items:center;gap:8px}
+.act-card.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,210,74,.13);transform:translateY(-2px)}
+.blist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:clamp(13.5px,1.15vw,16px);color:var(--muted)}
+.blist li{display:flex;gap:8px;align-items:baseline}
+.blist li::before{content:'▸';color:var(--pink)}
+.blist b{color:#fff}
+.shakebtn{height:54px;padding:0 26px;border-radius:16px;border:0;background:linear-gradient(135deg,var(--cyan),#2563EB);color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 16px 34px -14px rgba(34,211,238,.7)}
+.shakebtn:active{transform:scale(.96)}
+.shake-count{font-size:14px;color:var(--muted)}
+
+/* challenges */
+.challenge{display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;text-align:start;color:var(--ink);font-family:inherit}
+.challenge .ic{font-size:34px}
+.challenge .lvl{font-size:12px;font-weight:800;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);margin-bottom:10px;display:inline-block}
+.challenge.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,210,74,.16);transform:translateY(-3px)}
+.challenge.selected .lvl{color:#FFE6A7;border-color:rgba(255,210,74,.6)}
+
+/* gallery steps */
+.big-step{display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;color:var(--ink);text-align:start;font-family:inherit}
+.big-step .stepno{width:52px;height:52px;flex:0 0 auto;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#2563EB);font-size:24px;font-weight:900}
+.big-step.done{border-color:var(--green);background:rgba(52,211,153,.10)}
+.big-step .tick{margin-inline-start:auto;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;color:transparent;font-weight:900}
+.big-step.done .tick{background:var(--green);border-color:var(--green);color:#06251a}
+.gallery-big{font-size:clamp(70px,9vw,150px);font-weight:900;line-height:1;background:linear-gradient(180deg,#fff,#8FE8FF);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+
+/* code page */
+.code-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
+.codetab{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#EAE5FF;font-weight:700;font-size:13px;cursor:pointer}
+.codetab.active{background:var(--gold);color:#231500;border-color:transparent}
+.codetab[data-code="0"].active{background:#4C97FF;color:#fff}
+.codetab[data-code="1"].active{background:#FF3D9A;color:#fff}
+.codetab[data-code="2"].active{background:#FF8A5B;color:#fff}
+.codetab[data-code="3"].active{background:#34D399;color:#04251a}
+.code-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start}
+.code-col{border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(255,255,255,.045);opacity:.45;transition:.18s;min-height:320px}
+.code-col.active{opacity:1;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.09);box-shadow:0 12px 26px -18px rgba(0,0,0,.7)}
+.code-col h4{margin:0 0 8px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:6px}
+.code-col h4 .cn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.14);font-size:12.5px;flex:0 0 auto}
+.blk{display:block;border-radius:9px;padding:6px 9px;font-size:12.5px;font-weight:700;margin:5px 0;line-height:1.25}
+.b-base{background:#3D7FE0;color:#fff}
+.b-inp{background:#E33AA0;color:#fff}
+.b-mus{background:#F25C4A;color:#fff}
+.b-wait{background:#FFD24A;color:#231500}
+.b-text{background:#1FB7C9;color:#04222a}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+
+/* final */
+.final-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.big-emoji{font-size:clamp(46px,7vw,110px);line-height:1;margin-bottom:8px}
+
+/* notes / map / toast */
+.notes-panel{position:fixed;bottom:76px;inset-inline-start:24px;width:min(420px,88vw);z-index:95;background:rgba(15,12,49,.97);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px 18px;box-shadow:0 24px 60px -20px #000;font-size:14.5px;line-height:1.5;color:#EFEAFF}
+.notes-panel .np-title{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--gold);margin-bottom:5px}
+.overlay{position:fixed;inset:0;z-index:120;background:rgba(4,3,20,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px}
+.overlay .mapbox{width:min(950px,100%);max-height:86vh;overflow:auto;background:linear-gradient(160deg,#15113F,#0B0828);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:22px}
+.mapbox h3{font-size:22px;margin-bottom:12px}
+.maplist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mapitem{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFEAFF;font-size:13.5px;font-weight:600;text-align:start;cursor:pointer}
+.mapitem:hover{background:rgba(255,255,255,.14)}
+.mapitem.cur{border-color:var(--gold);color:#FFE6A7}
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(20px);z-index:130;background:rgba(15,12,49,.97);border:1px solid rgba(255,210,74,.5);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:900px){
+.cover .wrap,.split{grid-template-columns:1fr}
+.cover-art{min-height:0;order:-1}
+.cover-board{width:min(280px,70%)}
+.g4{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:1fr}
+.code-cols{grid-template-columns:repeat(2,1fr)}
+.code-col{min-height:0;opacity:.75}
+.maplist{grid-template-columns:1fr 1fr}
+.kbd-hint{display:none}
+.brand small{display:none}
+.stage-chip{max-width:40vw;font-size:11.5px;padding:6px 11px}
+.topbar{padding-inline:12px;gap:6px}
+.topbar .pillbtn span{display:none}
+.topbar .pillbtn{padding:0 9px}
+.bottombar{padding-inline:12px}
+.navbtn{padding:0 12px;font-size:13px}
+.slide{padding:76px 12px 66px}
+}
+@media(max-width:620px){.g4{grid-template-columns:1fr}.led{gap:4px}.led-grid{gap:4px;padding:8px}}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="https://asherna1810.github.io/south-code-week/assets/logo-ministry.webp" alt="משרד החינוך · מחוז דרום · תקשוב דרום">
+    <span class="word">CoDarom</span><small data-ar="أسبوع كوداروم">שבוע קודרום</small>
+  </div>
+  <div class="stage-chip" id="stageChip"><span class="dot"></span><span id="stageChipText">מצגת אינטראקטיבית</span></div>
+  <div class="top-actions">
+    <button class="pillbtn" id="notesBtn" type="button" title="הערות למורה (N)">📝 <span data-ar="ملاحظات">הערות</span></button>
+    <button class="pillbtn" id="mapBtn" type="button" title="מפת השיעור (M)">🗺 <span data-ar="خريطة">מפה</span></button>
+    <button class="pillbtn" id="langBtn" type="button" title="הצגת המצגת בערבית">العربية</button>
+    <button class="pillbtn icon" id="fsBtn" type="button" title="מסך מלא (F)">⛶</button>
+  </div>
+</header>
+
+<div id="deck">
+
+<!-- 0 · COVER -->
+<section class="slide cover active" data-title="שער: מיקי המיקרוביט הופך לטמגוצ׳י!" data-title-ar="الغلاف: ميكي الميكروبت يتحوّل إلى تاماغوتشي!" style="--sc:#FFD24A">
+  <div class="wrap">
+    <div class="cover-copy">
+      <span class="kicker" data-ar="✦ أسبوع كوداروم · ساعة البرمجة">✦ שבוע קודרום · שעת הקוד</span>
+      <h1><span data-ar="ميكي الميكروبت">מיקי המיקרוביט</span><span class="l2" data-ar="يتحوّل إلى تاماغوتشي!">הופך לטמגוצ׳י!</span></h1>
+      <p class="sub" data-ar="ورشة تفاعلية: نتعرّف على الميكروبت ونبني حيوانًا أليفًا ذكيًا – خطوة بعد خطوة في المحاكي.">סדנה אינטראקטיבית: פוגשים את המיקרוביט ובונים חיית מחמד חכמה – צעד אחר צעד בסימולטור.</p>
+      <div class="meta">
+        <span class="chip" data-ar="🏫 الصفوف الرابع–السادس">🏫 כיתות ד׳–ו׳</span>
+        <span class="chip" data-ar="💻 في المتصفح – بدون أدوات فيزيائية">💻 בדפדפן – ללא ערכה פיזית</span>
+        <span class="chip" data-ar="🧩 4 محطات">🧩 4 תחנות</span>
+        <span class="chip" data-ar="✦ دليل + كود لبنات">✦ מדריך + דף קוד בלוקים</span>
+      </div>
+      <div class="credit" data-ar="👩‍🏫 نيكول أوحانا كولر · مرشدة تقنولوجيا التعليم – لواء الجنوب">👩‍🏫 ניקול אוחנה קולר · מדריכת תקשוב דרום</div>
+      <div class="lang-choice" role="group" aria-label="בחירת שפת המצגת">
+        <span class="lang-label" data-ar="لغة العرض">שפת המצגת</span>
+        <button class="lang-opt active" type="button" data-set-lang="he">עברית</button>
+        <button class="lang-opt" type="button" data-set-lang="ar">العربية</button>
+      </div>
+      <div class="hero-actions">
+        <button class="cta" type="button" data-go="1" data-ar="نبدأ ←">מתחילים ←</button>
+        <span class="hint" data-ar="أو استعملوا الأسهم في لوحة المفاتيح">או השתמשו בחיצים במקלדת</span>
+      </div>
+    </div>
+    <div class="cover-art">
+      <div class="mb-board cover-board">
+        <div class="led-grid" id="coverGrid" aria-hidden="true"></div>
+        <div class="mb-btns"><span class="mb-btn" style="display:grid;place-items:center">A</span><span class="mb-logo">micro:bit</span><span class="mb-btn" style="display:grid;place-items:center">B</span></div>
+      </div>
+      <span class="floaty f1">💗</span><span class="floaty f2">✨</span><span class="floaty f3">🎵</span><span class="floaty f4">🌙</span>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · MAP -->
+<section class="slide" data-title="מפת המפגש – ארבע תחנות" data-title-ar="خريطة اللقاء – أربع محطات" style="--sc:#22D3EE">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker cyan" data-ar="أربع محطات · طريق واحد">ארבע תחנות · דרך אחת</span>
+      <h2 data-ar="خريطة اللقاء">מפת המפגש</h2>
+      <p class="sub" data-ar="انقروا على أي بطاقة للانتقال مباشرة إلى الشريحة.">לוחצים על כרטיס כדי לקפוץ ישר לשקופית.</p>
+    </div>
+    <div class="grid g4">
+      <button class="card mapcard clickable" type="button" data-go="4"><span class="num-badge">1</span><h3 data-ar="المحطة 1 · التجهيز">תחנה 1 · הכנה</h3><p data-ar="نفتح الاستوديو">פותחים את הסטודיו</p></button>
+      <button class="card mapcard clickable" type="button" data-go="5"><span class="num-badge">2</span><h3 data-ar="المحطة 2 · الحيوان يولد">תחנה 2 · החיה נולדת</h3><p data-ar="فئة الأساس – الأنوار">קטגוריית בסיסי – נורות</p></button>
+      <button class="card mapcard clickable" type="button" data-go="6"><span class="num-badge">3</span><h3 data-ar="المحطة 3 · أكل ونوم">תחנה 3 · אוכל ושינה</h3><p data-ar="المدخلات والموسيقى">קלט ומוזיקה</p></button>
+      <button class="card mapcard clickable" type="button" data-go="7"><span class="num-badge">4</span><h3 data-ar="المحطة 4 · لعب وهزّ">תחנה 4 · משחק וניעור</h3><p data-ar="حساس الحركة">חיישן תנועה</p></button>
+      <button class="card mapcard clickable" type="button" data-go="8"><span class="m-ic">🎨</span><h3 data-ar="إبداع مستقل">יצירה עצמאית</h3><p data-ar="تحدّي التطوير">אתגר השדרוג</p></button>
+      <button class="card mapcard clickable" type="button" data-go="9"><span class="m-ic">🔗</span><h3 data-ar="المعرض والمشاركة">גלריה ושיתוף</h3><p data-ar="انشروا المشروع">מפרסמים את הפרויקט</p></button>
+      <button class="card mapcard clickable" type="button" data-go="10"><span class="m-ic">▦</span><h3 data-ar="صفحة كود اللبنات">דף קוד בלוקים</h3><p data-ar="كل اللبنات في مكان واحد">כל הבלוקים במקום אחד</p></button>
+      <button class="card mapcard clickable" type="button" data-go="11"><span class="m-ic">🏆</span><h3 data-ar="أبطال الكود">אלופי הקוד</h3><p data-ar="خاتمة احتفالية">סיום חגיגי</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · PRODUCT -->
+<section class="slide" data-title="התוצר שלנו היום – החבר החדש" data-title-ar="منتجنا اليوم – الصديق الجديد" style="--sc:#FF3D9A">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker pink" data-ar="منتجنا اليوم">התוצר שלנו היום</span>
+      <h2 data-ar="تعرّفوا على الصديق الجديد">הכירו את החבר החדש</h2>
+      <p class="sub" data-ar="الميكروبت يتحوّل إلى حيوان أليف ذكي. ماذا سيعرف أن يفعل؟">המיקרוביט שלנו הופך לחיית מחמד חכמה. מה היא תדע לעשות?</p>
+    </div>
+    <div class="split">
+      <div class="board-col">
+        <div class="mb-board sim-board" id="demoBoard">
+          <div class="led-grid" id="demoGrid"></div>
+          <div class="mb-btns">
+            <button class="mb-btn" type="button" data-demo="a">A</button>
+            <span class="mb-logo">micro:bit</span>
+            <button class="mb-btn" type="button" data-demo="b">B</button>
+          </div>
+          <div style="text-align:center;margin-top:8px"><button class="patbtn" type="button" data-demo="shake" data-ar="🤸 SHAKE">🤸 SHAKE</button></div>
+        </div>
+        <div class="msg" id="demoMsg" data-ar="اضغطوا على A أو B أو SHAKE وجرّبوا!">לחצו על A, B או SHAKE ונסו!</div>
+      </div>
+      <div class="grid" style="gap:10px">
+        <div class="card"><span class="ic">💗</span><h3 data-ar="الزر A">כפתור A</h3><p data-ar="نطعم الحيوان ونُسعده – يظهر قلب على الشاشة.">מאכילים את החיה ומשמחים אותה – לב על המסך.</p></div>
+        <div class="card"><span class="ic">🌙</span><h3 data-ar="الزر B">כפתור B</h3><p data-ar="نُنيّم الحيوان بهدوء – وجه نعسان و«Zzz».">משכיבים אותה לישון בנחת – פרצוף ישנוני ו־Zzz.</p></div>
+        <div class="card"><span class="ic">✨</span><h3 data-ar="الهزّ">ניעור</h3><p data-ar="نلعب ونضحك معًا – كل هزّة تُشعِل الحيوان!">משחקים וצוחקים יחד – כל ניעור מדליק את החיה!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · RULES -->
+<section class="slide" data-title="כללי עבודה במפגש – יוצאים לדרך יחד" data-title-ar="قواعد العمل في اللقاء – ننطلق معًا" style="--sc:#FFD24A">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="قواعد العمل في اللقاء">כללי עבודה במפגש</span>
+      <h2 data-ar="ننطلق معًا">יוצאים לדרך יחד</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><span class="ic">💻</span><h3 data-ar="محاكي مدمج">סימולטור מובנה</h3><p data-ar="نعمل في المتصفح، بدون أدوات فيزيائية.">עובדים בדפדפן ללא ערכה פיזית.</p></div>
+      <div class="card"><span class="ic">👣</span><h3 data-ar="خطوة بخطوة">צעד אחר צעד</h3><p data-ar="نبني معًا وفق الشاشة المعروضة عليكم.">בונים יחד לפי המסך המוקרן.</p></div>
+      <div class="card"><span class="ic">💬</span><h3 data-ar="أسئلة في الدردشة">שאלות בצ׳אט</h3><p data-ar="نتوجه إلى المُرشد عبر المعلمة/المعلم في الصف.">פונים למנחה דרך המורה בכיתה.</p></div>
+    </div>
+    <div class="msg" style="font-size:16px" data-ar="لا بأس بالخطأ – هذا جزء من التعلّم. جرّبوا، العبوا، واستمتعوا!">מותר לטעות – זו חלק מהלמידה. מנסים, משחקים ונהנים!</div>
+  </div>
+</section>
+
+<!-- 4 · STATION 1 -->
+<section class="slide" data-title="תחנה 1 · הכנה – פותחים את הסטודיו" data-title-ar="المحطة 1 · التجهيز – نفتح الاستوديو" style="--sc:#4C97FF">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker cyan" data-ar="المحطة 1 · التجهيز">תחנה 1 · הכנה</span>
+      <h2 data-ar="نفتح الاستوديو">פותחים את הסטודיו</h2>
+    </div>
+    <div class="grid" style="gap:10px;max-width:900px;margin:0 auto">
+      <button class="step" type="button" data-step="1"><span class="num">1</span><span data-ar="ندخل إلى موقع المدرسة الافتراضية">נכנסים לאתר בית הספר הווירטואלי</span><span class="tick">✓</span></button>
+      <button class="step" type="button" data-step="2"><span class="num">2</span><span data-ar="نبدّل إلى العبرية: ترس الإعدادات ← اللغة ← العبرية">מחליפים לעברית: גלגל שיניים ← שפה ← עברית</span><span class="tick">✓</span></button>
+      <button class="step" type="button" data-step="3"><span class="num">3</span><span data-ar="مشروع جديد: نختار اسمًا للحيوان الأليف">פרויקט חדש: בוחרים שם לחיית המחמד</span><span class="tick">✓</span></button>
+    </div>
+    <div class="msg" id="s1Msg" data-ar="انقروا على كل خطوة عندما تنتهون منها – وستُعلَّم بعلامة ✓">לוחצים על כל שלב כשמסיימים – והשלב יסומן ב־✓</div>
+  </div>
+</section>
+
+<!-- 5 · STATION 2 · LED DRAW -->
+<section class="slide" data-title="תחנה 2 · החיה נולדת – לוח הנורות" data-title-ar="المحطة 2 · الحيوان يولد – لوحة الأنوار" style="--sc:#22D3EE">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker cyan" data-ar="المحطة 2 · فئة الأساس">תחנה 2 · קטגוריית בסיסי</span>
+      <h2 data-ar="الحيوان يولد!">החיה נולדת!</h2>
+      <p class="sub" data-ar="نرسم وجه الحيوان على 25 نورًا – انقروا على كل نور لتشغيله أو إطفائه.">מציירים את פרצוף החיה על 25 הנורות – לוחצים על נורה כדי להדליק או לכבות אותה.</p>
+    </div>
+    <div class="split">
+      <div class="board-col">
+        <div class="mb-board sim-board">
+          <div class="led-grid" id="drawGrid"></div>
+        </div>
+        <div class="pattern-bar">
+          <button class="patbtn active" type="button" data-pattern="heart" data-ar="💗 قلب">💗 לב</button>
+          <button class="patbtn" type="button" data-pattern="smile" data-ar="😊 ابتسامة">😊 חיוך</button>
+          <button class="patbtn" type="button" data-pattern="sleepy" data-ar="😴 نعسان">😴 ישנוני</button>
+          <button class="patbtn" type="button" data-pattern="surprised" data-ar="😮 مندهش">😮 מופתע</button>
+          <button class="patbtn" type="button" data-pattern="clear" data-ar="🧹 مسح">🧹 נקה</button>
+          <button class="patbtn" type="button" id="blinkBtn" data-ar="✨ وميض">✨ מצמוץ</button>
+        </div>
+        <div class="msg" id="drawMsg" data-ar="انقروا على الأنوار لرسم وجه الحيوان. جرّبوا أيضًا القوالب!">לוחצים על הנורות ומציירים פרצוף לחיה. אפשר גם לבחור תבנית מוכנה!</div>
+      </div>
+      <div class="grid" style="gap:10px">
+        <div class="card"><h3 data-ar="في البداية">בהתחלה</h3><p data-ar="نفتح اللبنة الزرقاء – «عند البدء».">פותחים את הבלוק הכחול – „בהתחלה”.</p></div>
+        <div class="card"><h3 data-ar="عرض الأنوار">הצג נורות</h3><p data-ar="نرسم وجه الحيوان: عيون وفم – كل نور هو بكسل صغير.">מציירים את פרצוף החיה: עיניים ופה – כל נורה היא פיקסל קטן.</p></div>
+        <div class="card"><h3 data-ar="بونوس الوميض ✨">בונוס מצמוץ ✨</h3><p data-ar="نلعب داخل حلقة مع انتظار – والحيوان يرمش!">משחקים בתוך לולאה עם השהיה – והחיה ממצמצת!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · STATION 3 · BUTTONS A/B -->
+<section class="slide" data-title="תחנה 3 · זמן אוכל וזמן שינה – כפתורים A ו-B" data-title-ar="المحطة 3 · وقت الأكل ووقت النوم – الزرّان A و-B" style="--sc:#FF3D9A">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker pink" data-ar="المحطة 3 · المدخلات والموسيقى">תחנה 3 · קלט ומוזיקה</span>
+      <h2 data-ar="وقت الأكل ووقت النوم">זמן אוכל וזמן שינה</h2>
+      <p class="sub" data-ar="انقروا على الزر A أو B في الميكروبت وشاهدوا ماذا يحدث.">לחצו על כפתור A או B במיקרוביט וראו מה קורה.</p>
+    </div>
+    <div class="split">
+      <div class="board-col">
+        <div class="mb-board sim-board">
+          <div class="led-grid" id="simGrid"></div>
+          <div class="mb-btns">
+            <button class="mb-btn" type="button" id="btnA">A</button>
+            <span class="mb-logo">micro:bit</span>
+            <button class="mb-btn" type="button" id="btnB">B</button>
+          </div>
+        </div>
+        <div class="msg" id="simMsg" data-ar="أيّ زر اخترتم؟ A = أكل وفرح · B = نوم بهدوء">איזה כפתור בוחרים? A = אוכל ושמחה · B = שינה בנחת</div>
+      </div>
+      <div class="grid g2" style="gap:12px">
+        <div class="card act-card" data-act="a">
+          <h3>💗 <span data-ar="عند الضغط على الزر A">כאשר כפתור A נלחץ</span></h3>
+          <ul class="blist">
+            <li data-ar="اعرض رمزًا: قلب سعيد.">הצג סמל: לב מאושר.</li>
+            <li data-ar="شغّل صوتًا: صوت سعيد.">הפעל צליל: צליל שמח.</li>
+            <li data-ar="انتظار: 1000 مللي ثانية.">השהיה: 1000 מילישניות.</li>
+          </ul>
+        </div>
+        <div class="card act-card" data-act="b">
+          <h3>🌙 <span data-ar="عند الضغط على الزر B">כאשר כפתור B נלחץ</span></h3>
+          <ul class="blist">
+            <li data-ar="اعرض رمزًا: وجه نعسان.">הצג סמל: פרצוף ישנוני.</li>
+            <li data-ar="اعرض نصًا: «Zzz».">הצג מחרוזת: „Zzz”.</li>
+            <li data-ar="شغّل صوتًا: صوت تثاؤب.">הפעל צליל: צליל פיהוק.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · STATION 4 · SHAKE -->
+<section class="slide" data-title="תחנה 4 · זמן משחק וניעור – חיישן תנועה" data-title-ar="المحطة 4 · وقت اللعب والهزّ – حساس الحركة" style="--sc:#34D399">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="المحطة 4 · حساس الحركة">תחנה 4 · חיישן תנועה</span>
+      <h2 data-ar="وقت اللعب والهزّ!">זמן משחק וניעור!</h2>
+      <p class="sub" data-ar="هزّوا الميكروبت – وشاهدوا رد فعل الحيوان.">נערים את המיקרוביט – ורואים את תגובת החיה.</p>
+    </div>
+    <div class="split">
+      <div class="board-col">
+        <div class="mb-board sim-board" id="shakeBoard">
+          <div class="led-grid" id="shakeGrid"></div>
+          <div class="mb-btns"><span class="mb-logo">micro:bit</span><span class="mb-logo">جيب</span></div>
+        </div>
+        <button class="shakebtn" type="button" id="shakeBtn" data-ar="🤸 SHAKE – شغّلوا الهزّ">🤸 SHAKE – הפעילו ניעור</button>
+        <span class="shake-count" id="shakeCount" data-ar="عدد الهزّات: 0">מספר ניעורים: 0</span>
+        <div class="msg" id="shakeMsg" data-ar="اضغطوا SHAKE – الحيوان سيقفز من الضحك!">לחצו על SHAKE – החיה תקפוץ מצחוק!</div>
+      </div>
+      <div class="grid" style="gap:10px">
+        <div class="card"><p data-ar="<b>أثناء الهزّ:</b> نسحب لبنات من فئة المدخلات – «عند الهزّ»."><b>בזמן ניעור:</b> גוררים בלוקים מקטגוריית קלט – „בזמן ניעור”.</p></div>
+        <div class="card"><p data-ar="<b>اعرض رمزًا:</b> وجه مندهش."><b>הצג סמל:</b> פרצוף מופתע.</p></div>
+        <div class="card"><p data-ar="<b>شغّل صوتًا:</b> ضحكة متلألئة."><b>הפעל צליל:</b> צחוק מתגלגל.</p></div>
+        <div class="card" style="border-color:rgba(52,211,153,.5)"><p data-ar="<b>نصيحة:</b> في المحاكي نضغط على زر SHAKE."><b>טיפ:</b> בסימולטור לוחצים על כפתור SHAKE.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · CHALLENGES -->
+<section class="slide" data-title="זמן יצירה עצמאית – בחרו את אתגר השדרוג" data-title-ar="وقت الإبداع المستقل – اختاروا تحدّي التطوير" style="--sc:#FFD24A">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="وقت الإبداع المستقل">זמן יצירה עצמאית</span>
+      <h2 data-ar="اختاروا تحدّي التطوير">בחרו את אתגר השדרוג</h2>
+      <p class="sub" data-ar="كل تحدٍّ يضيف حياة جديدة للحيوان. انقروا على بطاقة لاختيار التحدّي.">כל אתגר מוסיף חיים חדשים לחיה. לוחצים על כרטיס כדי לבחור את האתגר.</p>
+    </div>
+    <div class="grid g3">
+      <button class="card challenge" type="button" data-challenge="1" data-name-he="ליטוף" data-name-ar="اللمس">
+        <span class="lvl" data-ar="مبتدئون">מתחילים</span><span class="ic">🤚</span>
+        <h3 data-ar="اللمس">ליטוף</h3><p data-ar="ردّ فعل القلب عند لمس الشعار.">תגובת לב בנגיעה בלוגו.</p>
+      </button>
+      <button class="card challenge" type="button" data-challenge="2" data-name-he="חיישן אור" data-name-ar="حساس الضوء">
+        <span class="lvl" data-ar="متقدمون">מתקדמים</span><span class="ic">🌙</span>
+        <h3 data-ar="حساس الضوء">חיישן אור</h3><p data-ar="الحيوان ينام في غرفة مظلمة.">החיה נרדמת בחדר חשוך.</p>
+      </button>
+      <button class="card challenge" type="button" data-challenge="3" data-name-he="מד רעב" data-name-ar="مقياس الجوع">
+        <span class="lvl" data-ar="أبطال">אלופים</span><span class="ic">🍎</span>
+        <h3 data-ar="مقياس الجوع">מד רעב</h3><p data-ar="متغيّر الطعام ينقص مع الوقت.">משתנה אוכל יורד בזמן.</p>
+      </button>
+    </div>
+    <div class="msg" id="chalMsg" data-ar="اختاروا تحدّيًا – وابدعوا!">בחרו אתגר – ואז יצרו!</div>
+  </div>
+</section>
+
+<!-- 9 · GALLERY / SHARE -->
+<section class="slide" data-title="גלריית החיות של קודרום – משתפים את הפרויקט" data-title-ar="معرض حيوانات كوداروم – نشارك المشروع" style="--sc:#22D3EE">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker cyan" data-ar="معرض حيوانات كوداروم">גלריית החיות של קודרום</span>
+      <h2 data-ar="نشارك المشروع">משתפים את הפרויקט</h2>
+    </div>
+    <div class="split">
+      <div class="grid" style="gap:12px">
+        <button class="big-step" type="button" data-check="1"><span class="stepno">1</span><div><div style="font-weight:900" data-ar="الخطوة 1">צעד 1</div><div class="small" data-ar="نضغط مشاركة ← نشر المشروع.">לוחצים שתף ← פרסם פרויקט.</div></div><span class="tick">✓</span></button>
+        <button class="big-step" type="button" data-check="2"><span class="stepno">2</span><div><div style="font-weight:900" data-ar="الخطوة 2">צעד 2</div><div class="small" data-ar="ننسخ الرابط إلى لوحة المشاركة.">מעתיקים את הקישור ללוח השיתוף.</div></div><span class="tick">✓</span></button>
+        <div class="msg" id="galMsg" style="margin-top:0" data-ar="اضغطوا على الخطوة عندما تنتهون منها.">לחצו על שלב כשסיימתם.</div>
+      </div>
+      <div style="text-align:center">
+        <div class="gallery-big">2</div>
+        <div style="font-size:clamp(18px,1.8vw,24px);font-weight:900" data-ar="خطوتان للمشاركة">צעדים לשיתוף</div>
+        <p class="sub" style="margin-top:6px" data-ar="الحيوانات التي تشاركونها ستصل إلى معرض كوداروم!">החיות שתשתפו יגיעו לגלריית קודרום!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · CODE SHEET -->
+<section class="slide" data-title="מיקרו-גוצ׳י: דף קוד בלוקים" data-title-ar="ميكرو-غوتشي: صفحة كود اللبنات" style="--sc:#8B5CF6">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" data-ar="كوداروم · أسبوع ساعة البرمجة">קודרום · שבוע שעת הקוד</span>
+      <h2 style="font-size:clamp(24px,3vw,42px)" data-ar="ميكرو-غوتشي: صفحة كود اللبنات">מיקרו-גוצ׳י: דף קוד בלוקים</h2>
+    </div>
+    <div class="code-tabs">
+      <button class="codetab active" type="button" data-code="0" data-ar="1 · الحيوان يولد">1 · החיה נולדת</button>
+      <button class="codetab" type="button" data-code="1" data-ar="2 · نُطعم الحيوان">2 · מאכילים את החיה</button>
+      <button class="codetab" type="button" data-code="2" data-ar="3 · نُنيّم الحيوان">3 · משכיבים לישון</button>
+      <button class="codetab" type="button" data-code="3" data-ar="4 · نلعب معه">4 · משחקים איתה</button>
+    </div>
+    <div class="code-cols" id="codeCols">
+      <div class="code-col active" data-col="0">
+        <h4><span class="cn">1</span><span data-ar="الحيوان يولد">החיה נולדת</span></h4>
+        <span class="blk b-base" data-ar="عند البدء">בהתחלה</span>
+        <span class="blk b-base" data-ar="اعرض رمزًا">הצג סמל</span>
+      </div>
+      <div class="code-col" data-col="1">
+        <h4><span class="cn">2</span><span data-ar="نُطعم الحيوان">מאכילים את החיה</span></h4>
+        <span class="blk b-inp" data-ar="عند الضغط على الزر A">כאשר כפתור A נלחץ</span>
+        <span class="blk b-base" data-ar="اعرض رمزًا">הצג סמל</span>
+        <span class="blk b-mus" data-ar="شغّل صوتًا سعيدًا">הפעל צליל שמח</span>
+        <span class="blk b-wait" data-ar="انتظار 1000">השהיה 1000</span>
+        <span class="blk b-base" data-ar="اعرض رمزًا">הצג סמל</span>
+      </div>
+      <div class="code-col" data-col="2">
+        <h4><span class="cn">3</span><span data-ar="نُنيّم الحيوان">משכיבים לישון</span></h4>
+        <span class="blk b-inp" data-ar="عند الضغط على الزر B">כאשר כפתור B נלחץ</span>
+        <span class="blk b-base" data-ar="اعرض رمزًا">הצג סמל</span>
+        <span class="blk b-mus" data-ar="شغّل صوت تثاؤب">הפעל צליל פיהוק</span>
+        <span class="blk b-text" data-ar="اعرض نصًا Zzz">הצג מחרוזת Zzz</span>
+        <span class="blk b-wait" data-ar="انتظار 1000">השהיה 1000</span>
+        <span class="blk b-base" data-ar="اعرض رمزًا">הצג סמל</span>
+      </div>
+      <div class="code-col" data-col="3">
+        <h4><span class="cn">4</span><span data-ar="نلعب معه">משחקים איתה</span></h4>
+        <span class="blk b-inp" data-ar="أثناء الهزّ">בזמן ניעור</span>
+        <span class="blk b-base" data-ar="اعرض رمزًا">הצג סמל</span>
+        <span class="blk b-mus" data-ar="شغّل صوت ضحك">הפעל צליל מצחוק</span>
+        <span class="blk b-wait" data-ar="انتظار 1000">השהיה 1000</span>
+        <span class="blk b-base" data-ar="اعرض رمزًا">הצג סמל</span>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#3D7FE0"></i><span data-ar="أساسي">בסיסי</span></span>
+      <span><i style="background:#E33AA0"></i><span data-ar="مدخلات">קלט</span></span>
+      <span><i style="background:#F25C4A"></i><span data-ar="موسيقى">מוזיקה</span></span>
+      <span><i style="background:#FFD24A"></i><span data-ar="انتظار">השהיה</span></span>
+      <span><i style="background:#1FB7C9"></i><span data-ar="نص">מחרוזת</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · CLOSING -->
+<section class="slide" data-title="אלופי ואלופות הקוד – סיום" data-title-ar="أبطال الكود – الختام" style="--sc:#FFD24A">
+  <div class="wrap" style="text-align:center">
+    <div class="big-emoji">🏆</div>
+    <span class="kicker" data-ar="كوداروم · أسبوع ساعة البرمجة">קודרום · שבוע שעת הקוד</span>
+    <h2 style="font-size:clamp(36px,5vw,68px)" data-ar="أبطال الكود!">אלופי ואלופות הקוד!</h2>
+    <p class="sub" data-ar="تدرّبنا اليوم على المدخلات والمخرجات والحساسات — نلتقي في الإبداع القادم!">תרגלנו היום קלט, פלט וחיישנים — נתראה ביצירה הבאה!</p>
+    <div class="final-cta">
+      <button class="cta" type="button" data-go="0" data-ar="من البداية">מההתחלה</button>
+      <button class="navbtn" type="button" data-go="1" data-ar="إلى الخريطة">למפת המפגש</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="bottombar">
+  <div class="binfo">
+    <span id="counter">1 / 12</span>
+    <span class="kbd-hint" data-ar="استعملوا الأسهم ← → للتنقّل">השתמשו בחיצים ← → לניווט</span>
+  </div>
+  <div class="navgroup">
+    <button class="navbtn" id="prevBtn" type="button">→ <span data-ar="السابق">הקודם</span></button>
+    <button class="navbtn primary" id="nextBtn" type="button"><span data-ar="التالي">הבא</span> ←</button>
+  </div>
+</footer>
+
+<div class="notes-panel" id="notesPanel" hidden>
+  <div class="np-title" data-ar="ملاحظات للمعلّم">הערות למורה</div>
+  <div id="notesText"></div>
+</div>
+
+<div class="overlay" id="mapOverlay" hidden>
+  <div class="mapbox">
+    <h3 data-ar="خريطة الشرائح">מפת השקופיות</h3>
+    <div class="maplist" id="mapList"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var N = slides.length, idx = 0, lang = 'he';
+var progressFill = document.getElementById('progressFill');
+var stageChip = document.getElementById('stageChip');
+var stageChipText = document.getElementById('stageChipText');
+var counter = document.getElementById('counter');
+var prevBtn = document.getElementById('prevBtn');
+var nextBtn = document.getElementById('nextBtn');
+var notesBtn = document.getElementById('notesBtn');
+var notesPanel = document.getElementById('notesPanel');
+var notesText = document.getElementById('notesText');
+var mapBtn = document.getElementById('mapBtn');
+var mapOverlay = document.getElementById('mapOverlay');
+var mapList = document.getElementById('mapList');
+var langBtn = document.getElementById('langBtn');
+var fsBtn = document.getElementById('fsBtn');
+var origTitle = document.title;
+
+/* ---------- i18n ---------- */
+document.querySelectorAll('[data-ar]').forEach(function(el){ if(!el.hasAttribute('data-he')) el.setAttribute('data-he', el.innerHTML); });
+
+var NOTES = [
+ {he:'המצגת מבוססת על החוברת „מיקי המיקרוביט הופך לטמגוצ׳י!” של ניקול אוחנה קולר. עוברים בין השקופיות עם החיצים או הכפתורים; אפשר לבחור עברית או ערבית בשער.', ar:'العرض مبني على كتيّب «ميكي الميكروبت يتحوّل إلى تاماغوتشي!» لنيكول أوحانا كولر. ننتقل بين الشرائح بالأسهم أو الأزرار؛ ويمكن اختيار العبرية أو العربية في الغلاف.'},
+ {he:'מפת המפגש: לוחצים על כל כרטיס כדי לקפוץ לשקופית שלו – הדרך המהירה לחזור לתחנה מסוימת.', ar:'خريطة اللقاء: انقروا على أي بطاقة للانتقال إلى شريحتها – أسرع طريقة للعودة إلى محطة معيّنة.'},
+ {he:'הדגמה קצרה של מה שהחיה תדע לעשות. לא חובה להגיע לכל התוצאות – המטרה היא ליצור סקרנות.', ar:'عرض قصير لما سيعرفه الحيوان. لا يجب تجربة كل النتائج – الهدف إثارة الفضول.'},
+ {he:'שלושת כללי העבודה: עובדים בסימולטור בדפדפן, בונים יחד לפי המסך, ושואלים בצ׳אט דרך המורה.', ar:'قواعد العمل الثلاث: نعمل في المحاكي داخل المتصفح، نبني معًا وفق الشاشة، ونسأل في الدردشة عبر المعلّم.'},
+ {he:'תחנה 1 – הכנה: נכנסים לאתר בית הספר הווירטואלי, מחליפים לעברית (גלגל שיניים ← שפה ← עברית) ופותחים פרויקט חדש עם שם לחיית המחמד. לוחצים על כל שלב כשמסיימים.', ar:'المحطة 1 – التجهيز: ندخل إلى موقع المدرسة الافتراضية، نبدّل إلى العبرية (ترس الإعدادات ← اللغة ← العبرية) ونفتح مشروعًا جديدًا باسم للحيوان. انقروا على كل خطوة عند الانتهاء.'},
+ {he:'תחנה 2 – הצג נורות: 25 נורות = 25 פיקסלים. מציירים פרצוף על הלוח (אפשר ללחוץ על נורות או לבחור תבנית). בונוס: מצמוץ בתוך לולאה עם השהיה.', ar:'المحطة 2 – عرض الأنوار: 25 نورًا = 25 بكسلًا. نرسم وجهًا على اللوحة (بالنقر على الأنوار أو بقالب جاهز). بونوس: وميض داخل حلقة مع انتظار.'},
+ {he:'תחנה 3 – קלט: כפתור A ⇒ לב + צליל שמח + השהיה 1000; כפתור B ⇒ פרצוף ישנוני + מחרוזת Zzz + צליל פיהוק.', ar:'المحطة 3 – المدخلات: الزر A ⇒ قلب + صوت سعيد + انتظار 1000؛ الزر B ⇒ وجه نعسان + نص Zzz + صوت تثاؤب.'},
+ {he:'תחנה 4 – חיישן תנועה: „בזמן ניעור” ⇒ פרצוף מופתע + צליל צחוק מתגלגל. אפשר ללחוץ על כפתור SHAKE ולהראות את התגובה.', ar:'المحطة 4 – حساس الحركة: «أثناء الهزّ» ⇒ وجه مندهش + صوت ضحك. اضغطوا زر SHAKE لإظهار ردّ الفعل.'},
+ {he:'זמן יצירה עצמאית: כל קבוצה בוחרת אתגר שדרוג אחד (ליטוף / חיישן אור / מד רעב). אפשר להציג בסוף.', ar:'وقت الإبداع المستقل: كل مجموعة تختار تحدّي تطوير واحدًا (اللمس / حساس الضوء / مقياس الجوع). يمكن العرض في النهاية.'},
+ {he:'שיתוף: לוחצים שתף ← פרסם פרויקט, ומעתיקים את הקישור לגלריית הקודרום.', ar:'المشاركة: اضغطوا مشاركة ← نشر المشروع، وانسخوا الرابط إلى معرض كوداروم.'},
+ {he:'דף קוד הבלוקים – אפשר ללחוץ על הכרטיסיות כדי להאיר שלב אחד בכל פעם. הלוח משמש למורה להקרנה ולסיכום.', ar:'صفحة كود اللبنات – اضغطوا على التبويبات لإبراز مرحلة واحدة في كل مرة. اللوحة للمعلّم للعرض والتلخيص.'},
+ {he:'סיום: אפשר לחזור לשער או למפה. אלופי ואלופות הקוד! 🏆', ar:'الختام: يمكن العودة إلى الغلاف أو الخريطة. أبطال الكود! 🏆'}
+];
+
+function setLang(l){
+  lang = (l === 'ar') ? 'ar' : 'he';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-ar]').forEach(function(el){
+    el.innerHTML = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-he');
+  });
+  document.querySelectorAll('.lang-opt').forEach(function(b){
+    var on = b.getAttribute('data-set-lang') === lang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  langBtn.textContent = lang === 'ar' ? 'עברית' : 'العربية';
+  document.title = lang === 'ar' ? 'ميكي الميكروبت يتحوّل إلى تاماغوتشي! – عرض تفاعلي | أسبوع كوداروم' : origTitle;
+  updateUI();
+  if(!notesPanel.hidden) renderNotes();
+  if(!mapOverlay.hidden) renderMap();
+}
+
+/* ---------- navigation ---------- */
+function updateUI(){
+  var s = slides[idx];
+  stageChipText.textContent = lang === 'ar' ? (s.getAttribute('data-title-ar') || s.getAttribute('data-title') || '') : (s.getAttribute('data-title') || '');
+  var sc = s.style.getPropertyValue('--sc') || '#FFD24A';
+  stageChip.style.setProperty('--sc', sc);
+  counter.textContent = (idx + 1) + ' / ' + N;
+  progressFill.style.width = ((idx + 1) / N * 100) + '%';
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === N - 1;
+  try { history.replaceState(null, '', '#s' + (idx + 1)); } catch(e) {}
+}
+function go(n){
+  idx = Math.max(0, Math.min(N - 1, n));
+  slides.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+  updateUI();
+}
+function next(){ if(idx < N - 1) go(idx + 1); }
+function prev(){ if(idx > 0) go(idx - 1); }
+
+/* ---------- LED grids ---------- */
+var P = {
+  heart:['01010','11111','11111','01110','00100'],
+  smile:['00000','01010','00000','10001','01110'],
+  sleepy:['00000','01100','01100','00000','11111'],
+  surprised:['01100','01100','00000','01110','01110'],
+  clear:['00000','00000','00000','00000','00000']
+};
+function makeGrid(el, interactive){
+  if(!el) return;
+  for(var i = 0; i < 25; i++){
+    var d = document.createElement(interactive ? 'button' : 'span');
+    if(interactive) d.type = 'button';
+    d.className = 'led';
+    d.setAttribute('aria-hidden', interactive ? 'false' : 'true');
+    el.appendChild(d);
+  }
+}
+function paint(el, rows){
+  if(!el) return;
+  var s = rows.join('');
+  for(var i = 0; i < el.children.length; i++) el.children[i].classList.toggle('on', s.charAt(i) === '1');
+}
+var coverGrid = document.getElementById('coverGrid');
+var demoGrid = document.getElementById('demoGrid');
+var drawGrid = document.getElementById('drawGrid');
+var simGrid = document.getElementById('simGrid');
+var shakeGrid = document.getElementById('shakeGrid');
+makeGrid(coverGrid, false); makeGrid(demoGrid, false); makeGrid(drawGrid, true); makeGrid(simGrid, false); makeGrid(shakeGrid, false);
+paint(coverGrid, P.heart); paint(demoGrid, P.smile); paint(drawGrid, P.smile); paint(simGrid, P.smile); paint(shakeGrid, P.smile);
+
+/* ---------- small sound FX ---------- */
+var audioCtx = null;
+function playNotes(freqs, dur, gap){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    var t0 = audioCtx.currentTime + 0.02;
+    freqs.forEach(function(f, k){
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + k * (dur + gap));
+      g.gain.exponentialRampToValueAtTime(0.06, t0 + k * (dur + gap) + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + k * (dur + gap) + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0 + k * (dur + gap)); o.stop(t0 + k * (dur + gap) + dur + 0.02);
+    });
+  } catch(e){}
+}
+
+/* ---------- messages helper ---------- */
+function setBi(el, he, ar){
+  if(!el) return;
+  el.setAttribute('data-he', he); el.setAttribute('data-ar', ar);
+  el.innerHTML = (lang === 'ar') ? ar : he;
+}
+
+/* ---------- demo (slide 2) ---------- */
+var demoMsg = document.getElementById('demoMsg');
+var demoBoard = document.getElementById('demoBoard');
+function doDemo(k){
+  if(k === 'a'){ paint(demoGrid, P.heart); setBi(demoMsg,'החיה אכלה ושמחה! 💗 לחצתם על A – לב מאושר + צליל שמח.','الحيوان أكل وفرح! 💗 ضغطتم الزر A – قلب سعيد + صوت سعيد.'); playNotes([523.25,659.25,783.99],0.14,0.10); }
+  else if(k === 'b'){ paint(demoGrid, P.sleepy); setBi(demoMsg,'החיה הלכה לישון בנחת! 🌙 לחצתם על B – פרצוף ישנוני + Zzz + צליל פיהוק.','الحيوان نام بهدوء! 🌙 ضغطتم الزر B – وجه نعسان + Zzz + صوت تثاؤب.'); playNotes([392,330,262],0.24,0.06); }
+  else { paint(demoGrid, P.surprised); setBi(demoMsg,'החיה משחקת וצוחקת! 🤸 ניעור – פרצוף מופתע + צחוק מתגלגל.','الحيوان يلعب ويضحك! 🤸 هزّ – وجه مندهش + ضحك متلألئ.'); demoBoard.classList.remove('shaking'); void demoBoard.offsetWidth; demoBoard.classList.add('shaking'); setTimeout(function(){ demoBoard.classList.remove('shaking'); }, 500); playNotes([440,520,440,520],0.09,0.04); }
+}
+
+/* ---------- draw grid (slide 5) ---------- */
+var drawMsg = document.getElementById('drawMsg');
+var drawBoard = document.getElementById('drawBoard');
+var blinkBtn = document.getElementById('blinkBtn');
+var patNames = {heart:{he:'לב',ar:'قلب'}, smile:{he:'חיוך',ar:'ابتسامة'}, sleepy:{he:'ישנוני',ar:'نعسان'}, surprised:{he:'מופתע',ar:'مندهش'}};
+function drawMsgFor(name){
+  setBi(drawMsg, 'נטענה התבנית: ' + patNames[name].he + '. אפשר לשנות נורות בלחיצה!', 'تم تحميل القالب: ' + patNames[name].ar + '. يمكنكم تغيير الأنوار بالنقر!');
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-pattern]') : null;
+  if(!b) return;
+  var name = b.getAttribute('data-pattern');
+  document.querySelectorAll('[data-pattern]').forEach(function(x){ x.classList.toggle('active', x === b); });
+  if(name === 'clear'){ paint(drawGrid, P.clear); drawGrid.classList.remove('blink'); setBi(drawMsg,'הלוח נוקה – אפשר להתחיל פרצוף חדש!','تم مسح اللوحة – ابدأوا وجهًا جديدًا!'); }
+  else { paint(drawGrid, P[name]); drawMsgFor(name); }
+});
+if(drawGrid){
+  drawGrid.addEventListener('click', function(e){
+    var led = e.target.closest ? e.target.closest('.led') : null;
+    if(!led) return;
+    led.classList.toggle('on');
+    drawGrid.classList.remove('blink');
+    setBi(drawMsg,'שינוי ידני: לחצתם על נורה. ממשיכים לצייר!','تغيير يدوي: ضغطتم على نور. تابعوا الرسم!');
+  });
+}
+if(blinkBtn) blinkBtn.addEventListener('click', function(){
+  drawGrid.classList.toggle('blink');
+  var on = drawGrid.classList.contains('blink');
+  setBi(drawMsg, on ? 'הנורות ממצמצות! ✨ נסו להוסיף לולאה והשהיה של 1000 מילישניות.' : 'המצמוץ כבוי.', on ? 'الأنوار تومض! ✨ جرّبوا إضافة حلقة وانتظار 1000 مللي ثانية.' : 'الوميض متوقف.');
+});
+
+/* ---------- buttons A / B (slide 6) ---------- */
+var simMsg = document.getElementById('simMsg');
+var btnA = document.getElementById('btnA'), btnB = document.getElementById('btnB');
+function simAct(k){
+  document.querySelectorAll('.act-card').forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-act') === k); });
+  if(k === 'a'){
+    paint(simGrid, P.heart);
+    setBi(simMsg,'לחצתם על A: הצג סמל – לב מאושר · הפעל צליל – צליל שמח · השהיה 1000 מילישניות.','ضغطتم الزر A: اعرض رمزًا – قلب سعيد · شغّل صوتًا – صوت سعيد · انتظار 1000 مللي ثانية.');
+    playNotes([523.25,659.25,783.99,1046.5],0.13,0.09);
+  } else {
+    paint(simGrid, P.sleepy);
+    setBi(simMsg,'לחצתם על B: הצג סמל – פרצוף ישנוני · הצג מחרוזת – Zzz · הפעל צליל – צליל פיהוק.','ضغطتم الزر B: اعرض رمزًا – وجه نعسان · اعرض نصًا – Zzz · شغّل صوتًا – صوت تثاؤب.');
+    playNotes([392,330,262,196],0.25,0.05);
+  }
+}
+if(btnA) btnA.addEventListener('click', function(){ simAct('a'); });
+if(btnB) btnB.addEventListener('click', function(){ simAct('b'); });
+
+/* ---------- shake (slide 7) ---------- */
+var shakeBtn = document.getElementById('shakeBtn'), shakeBoard = document.getElementById('shakeBoard'), shakeCount = document.getElementById('shakeCount'), shakeMsg = document.getElementById('shakeMsg');
+var shakeN = 0;
+if(shakeBtn) shakeBtn.addEventListener('click', function(){
+  shakeN++;
+  paint(shakeGrid, P.surprised);
+  shakeBoard.classList.remove('shaking'); void shakeBoard.offsetWidth; shakeBoard.classList.add('shaking');
+  setTimeout(function(){ shakeBoard.classList.remove('shaking'); }, 500);
+  setBi(shakeCount, 'מספר ניעורים: ' + shakeN, 'عدد الهزّات: ' + shakeN);
+  setBi(shakeMsg, 'החיה משחקת וצוחקת! 🤸 ניעור – פרצוף מופתע + צחוק מתגלגל.', 'الحيوان يلعب ويضحك! 🤸 هزّ – وجه مندهش + ضحك متلألئ.');
+  playNotes([440,520,440,520,600],0.08,0.035);
+});
+
+/* ---------- steps (slide 4) ---------- */
+var s1Msg = document.getElementById('s1Msg');
+function s1Update(){
+  var n = document.querySelectorAll('.step.done').length;
+  if(n === 3) setBi(s1Msg, 'כל הכבוד! שלושת השלבים הושלמו – הסטודיו פתוח! 🎉', 'أحسنتم! اكتملت الخطوات الثلاث – الاستوديو مفتوح! 🎉');
+  else setBi(s1Msg, 'שלבים שהושלמו: ' + n + ' מתוך 3. לוחצים על שלב כשמסיימים.', 'الخطوات المكتملة: ' + n + ' من أصل 3. انقروا على الخطوة عند الانتهاء.');
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-step]') : null;
+  if(t){ t.classList.toggle('done'); s1Update(); }
+});
+
+/* ---------- challenges (slide 8) ---------- */
+var chalMsg = document.getElementById('chalMsg');
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('.challenge') : null;
+  if(!t) return;
+  document.querySelectorAll('.challenge').forEach(function(x){ x.classList.toggle('selected', x === t); });
+  var he = t.getAttribute('data-name-he') || '', ar = t.getAttribute('data-name-ar') || '';
+  setBi(chalMsg, 'בחרתם את אתגר „' + he + '” – עכשיו נסו אותו!', 'اخترتم تحدّي «' + ar + '» – الآن جرّبوه!');
+});
+
+/* ---------- gallery checks (slide 9) ---------- */
+var galMsg = document.getElementById('galMsg');
+function galUpdate(){
+  var n = document.querySelectorAll('.big-step.done').length;
+  if(n === 2) setBi(galMsg, 'שני הצעדים הושלמו – הפרויקט משותף! 🎉', 'اكتملت الخطوتان – المشروع منشور! 🎉');
+  else if(n === 1) setBi(galMsg, 'צעד 1 מתוך 2 – ממשיכים!', 'الخطوة 1 من أصل 2 – تابعوا!');
+  else setBi(galMsg, 'לוחצים על שלב כשסיימתם.', 'انقروا على الخطوة عند الانتهاء.');
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-check]') : null;
+  if(t){ t.classList.toggle('done'); galUpdate(); }
+});
+
+/* ---------- code tabs (slide 10) ---------- */
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('.codetab') : null;
+  if(!t) return;
+  var k = t.getAttribute('data-code');
+  document.querySelectorAll('.codetab').forEach(function(x){ x.classList.toggle('active', x === t); });
+  document.querySelectorAll('.code-col').forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-col') === k); });
+});
+
+/* ---------- notes / map / fullscreen ---------- */
+function renderNotes(){
+  var n = NOTES[idx] || {he:'', ar:''};
+  notesText.innerHTML = lang === 'ar' ? n.ar : n.he;
+}
+function renderMap(){
+  mapList.innerHTML = '';
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mapitem' + (i === idx ? ' cur' : '');
+    b.textContent = (i + 1) + '. ' + (lang === 'ar' ? (s.getAttribute('data-title-ar') || s.getAttribute('data-title') || '') : (s.getAttribute('data-title') || ''));
+    b.addEventListener('click', function(){ go(i); mapOverlay.hidden = true; });
+    mapList.appendChild(b);
+  });
+}
+notesBtn.addEventListener('click', function(){ notesPanel.hidden = !notesPanel.hidden; if(!notesPanel.hidden) renderNotes(); });
+mapBtn.addEventListener('click', function(){ mapOverlay.hidden = false; renderMap(); });
+mapOverlay.addEventListener('click', function(e){ if(e.target === mapOverlay) mapOverlay.hidden = true; });
+fsBtn.addEventListener('click', function(){
+  try{
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }catch(e){}
+});
+prevBtn.addEventListener('click', prev);
+nextBtn.addEventListener('click', next);
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-go]') : null;
+  if(t){ go(parseInt(t.getAttribute('data-go'), 10) || 0); return; }
+  var l = e.target.closest ? e.target.closest('[data-set-lang]') : null;
+  if(l) setLang(l.getAttribute('data-set-lang'));
+  var d = e.target.closest ? e.target.closest('[data-demo]') : null;
+  if(d){ doDemo(d.getAttribute('data-demo')); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key === 'ArrowLeft' || e.key === 'PageDown'){ e.preventDefault(); next(); }
+  else if(e.key === 'ArrowRight' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+  else if(e.key === 'Home'){ go(0); }
+  else if(e.key === 'End'){ go(N - 1); }
+  else if(e.key === 'Escape'){ notesPanel.hidden = true; mapOverlay.hidden = true; }
+  else if(e.key === 'n' || e.key === 'N'){ notesBtn.click(); }
+  else if(e.key === 'm' || e.key === 'M'){ mapBtn.click(); }
+  else if(e.key === 'f' || e.key === 'F'){ fsBtn.click(); }
+});
+
+/* ---------- init ---------- */
+var saved = null; try { saved = localStorage.getItem('mikiLang'); } catch(e){}
+var qm = /[?&]lang=(ar|he)\b/i.exec(location.search);
+if(qm) saved = qm[1].toLowerCase();
+setLang(saved === 'ar' ? 'ar' : 'he');
+var hm = /^#s(\d+)$/.exec(location.hash || '');
+if(hm){ var n0 = parseInt(hm[1], 10) - 1; if(n0 >= 0 && n0 < N) idx = n0; }
+go(idx);
+})();
+</script>
+</body>
+</html>
