@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0A33">
+<title>קבוצת חשיבה מחשובית – מחוז דרום | הצטרפות לקבוצה</title>
+<meta name="description" content="קבוצת החשיבה המחשובית של מחוז דרום – קהילה מקצועית למורות, למורים ולמדריכי תקשוב. שאלות, רעיונות, חומרי הוראה ועדכונים. הצטרפו לקבוצה בוואטסאפ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#F8F6FF;--muted:#BDB8E8;--line:rgba(255,255,255,.13);--panel:rgba(255,255,255,.055);
+  --pink:#FF3D9A;--cyan:#22D3EE;--gold:#FFD24A;--green:#25D366;--green2:#0F9B6D;
+  --purple:#8B5CF6;--blue:#4C97FF;
+  --font:'Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);line-height:1.45;font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 640px at 90% -10%,rgba(124,58,237,.55),transparent 62%),
+    radial-gradient(800px 600px at -8% 36%,rgba(34,196,222,.20),transparent 62%),
+    radial-gradient(760px 540px at 58% 112%,rgba(236,72,153,.24),transparent 62%),
+    linear-gradient(160deg,#0E0A33 0%,#130C45 48%,#0A0624 100%);
+  background-attachment:fixed;
+}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 78%)}
+html[lang="ar"] body{font-family:'Tajawal',var(--font)}
+html[lang="ar"] h1{letter-spacing:0;font-size:clamp(40px,5.4vw,68px);line-height:1.07}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(9,6,32,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:44px;width:auto;border-radius:8px;background:#fff;padding:4px 6px;flex:none}
+.brand strong{display:block;font-size:15px;font-weight:800;white-space:nowrap}
+.brand span{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.toolbtn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,transform .15s}
+.toolbtn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:16px;padding:14px 22px;font-size:16px;line-height:1.2;transition:transform .16s,box-shadow .16s,filter .16s,background .16s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+.btn-wa{background:linear-gradient(135deg,#43e680,#15a56f);color:#042116;box-shadow:0 12px 34px rgba(37,211,102,.28)}
+.btn-wa:hover{box-shadow:0 16px 42px rgba(37,211,102,.42)}
+.btn-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-soft{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--ink);font-size:15px;padding:12px 18px}
+.btn-soft:hover{background:rgba(255,255,255,.11)}
+.btn-wide{width:100%}
+.btn-small{font-size:14px;padding:11px 18px;border-radius:14px}
+
+/* hero */
+.hero{padding:56px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font-size:13px;font-weight:700;color:#E9E5FF}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:#43e680;box-shadow:0 0 0 0 rgba(67,230,128,.55);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(67,230,128,.55)}70%{box-shadow:0 0 0 9px rgba(67,230,128,0)}100%{box-shadow:0 0 0 0 rgba(67,230,128,0)}}
+h1{font-size:clamp(44px,6vw,76px);line-height:1.02;margin:18px 0 16px;letter-spacing:-1.8px;font-weight:900}
+h1 .grad{background:linear-gradient(100deg,#FF3D9A 0%,#FFD24A 46%,#22D3EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,21px);line-height:1.55;color:#DCD8FA;margin:0 0 24px;max-width:650px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hint{font-size:13px;color:var(--muted);margin-top:14px;max-width:620px;line-height:1.5}
+
+/* join card */
+.join-card{position:relative;isolation:isolate;background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.17);border-radius:30px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.join-card::before{content:'';position:absolute;inset:-12px;z-index:-1;border-radius:40px;background:radial-gradient(circle at 20% 10%,rgba(37,211,102,.42),transparent 42%),radial-gradient(circle at 90% 90%,rgba(34,211,238,.34),transparent 45%);filter:blur(28px);opacity:.8}
+.jc-top{display:flex;align-items:center;gap:14px}
+.wa-logo{width:58px;height:58px;border-radius:19px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#45e884,#0f9b6d);color:#042116;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+.wa-logo svg{width:31px;height:31px;fill:currentColor}
+.jc-kicker{font-size:12px;font-weight:700;color:#BDF7D5;margin-bottom:2px}
+.jc-title{font-size:21px;font-weight:900;line-height:1.15;margin:0}
+.jc-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.jc-tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 14px}
+.tag{font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:999px;padding:5px 10px;color:#E8E4FF}
+.jc-preview{display:grid;gap:8px;margin:0 0 18px}
+.bubble{display:flex;align-items:center;gap:8px;font-size:14px;color:#EDE9FF;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 13px}
+.bubble:nth-child(2){margin-inline-start:18px}
+.bubble:nth-child(3){margin-inline-start:7px}
+.qr-wrap{margin-top:12px;padding:14px;border-radius:18px;background:#fff;color:#15122c;text-align:center}
+.qr-wrap img{display:block;width:180px;height:180px;max-width:100%;margin:0 auto 8px}
+.qr-wrap p{margin:0;font-size:13px;font-weight:700;color:#1c1840}
+
+/* sections */
+section{padding:38px 0}
+.section-head{max-width:800px;margin:0 0 26px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--gold)}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;margin:7px 0 14px;font-weight:900;letter-spacing:-.5px}
+html[lang="ar"] h2{letter-spacing:0}
+.section-lead{font-size:17px;line-height:1.68;color:#D8D4F5;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;transition:transform .2s,border-color .2s,background .2s;overflow:hidden}
+.pcard::after{content:'';position:absolute;inset:0;background:radial-gradient(260px 160px at 100% 0%,rgba(255,255,255,.10),transparent 70%);opacity:0;transition:opacity .2s;pointer-events:none}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.075)}
+.pcard:hover::after{opacity:1}
+.picon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09)}
+.pcard h3{font-size:19px;margin:14px 0 8px;font-weight:800;line-height:1.25}
+.pcard p{font-size:15px;line-height:1.58;color:#C9C4EA;margin:0}
+.manifesto{margin-top:18px;border-radius:26px;padding:25px 27px;border:1px solid rgba(255,215,74,.28);background:linear-gradient(135deg,rgba(255,210,74,.12),rgba(255,61,154,.075));font-size:17px;line-height:1.68;color:#EEEAFE}
+.manifesto b{color:#FFE28A}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:24px}
+.panel h3{font-size:23px;margin:0 0 14px;font-weight:900}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.checks li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.52;color:#E2DFF9}
+.checks li::before{content:'✓';flex:none;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(34,211,238,.15);color:#6FE7F7;font-size:14px;font-weight:900;margin-top:1px}
+.audience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.aud-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px}
+.aud-card .aud-ic{font-size:28px}
+.aud-card h3{font-size:18px;margin:10px 0 7px;font-weight:800}
+.aud-card p{margin:0;color:#C9C4EA;font-size:15px;line-height:1.55}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stepcard{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#100B36;background:linear-gradient(135deg,var(--gold),#FF9A3B);margin-bottom:12px;box-shadow:0 6px 18px rgba(255,210,74,.2)}
+.stepcard h3{font-size:18px;margin:0 0 7px;font-weight:800}
+.stepcard p{margin:0;color:#C9C4EA;font-size:15px;line-height:1.55}
+.rules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rule{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:20px;padding:18px}
+.rule-ic{font-size:24px;flex:none}
+.rule h3{font-size:17px;margin:0 0 5px;font-weight:800}
+.rule p{margin:0;color:#C9C4EA;font-size:14.5px;line-height:1.5}
+
+/* faq */
+.faqs{display:grid;gap:10px}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+details.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 21px;font-size:16.5px;font-weight:800}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:'+';flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:#fff}
+details.faq[open] summary::after{content:'−'}
+.faq-body{padding:0 21px 18px;color:#CFCBF0;font-size:15px;line-height:1.62}
+
+/* final */
+.final{text-align:center;padding:48px 22px;border-radius:32px;border:1px solid rgba(255,255,255,.14);margin:24px 0 18px;background:radial-gradient(600px 320px at 50% 0%,rgba(255,61,154,.24),transparent 70%),radial-gradient(500px 260px at 80% 100%,rgba(34,211,238,.14),transparent 70%),rgba(255,255,255,.04)}
+.final h2{margin-top:0}
+.final .lead{margin:0 auto 24px;max-width:690px}
+.final .cta-row{justify-content:center}
+.footer{padding:24px 0 46px;text-align:center;color:var(--muted);font-size:13px;line-height:1.65}
+.footer strong{color:#fff;font-weight:800}
+.footer a{color:#D8D4F5;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+
+/* toast + reveal */
+.toast{position:fixed;left:50%;bottom:24px;z-index:100;transform:translateX(-50%) translateY(18px);opacity:0;pointer-events:none;background:#fff;color:#120b35;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 14px 44px rgba(0,0,0,.45);transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none}.eyebrow .pulse{animation:none}}
+
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .cards{grid-template-columns:1fr 1fr}
+  .audience-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .topbar-in{padding:8px 16px}
+  .brand img{height:36px}
+  .brand strong{font-size:13px}
+  .brand span{display:none}
+  .hero{padding-top:34px}
+  h1{letter-spacing:-.6px}
+  .cards,.audience-grid,.two-col,.rules-grid{grid-template-columns:1fr}
+  .join-card{padding:18px}
+  .cta-row .btn{flex:1 1 100%}
+  .bubble:nth-child(2),.bubble:nth-child(3){margin-inline-start:0}
+  .panel{padding:20px}
+  .manifesto{padding:21px}
+  .final{padding:36px 18px}
+}
+
+[hidden]{display:none!important}
+.mobile-bar{display:none}
+@media (max-width:640px){
+  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#43e680,#15a56f);color:#042116;font-weight:900;text-decoration:none;padding:14px 16px;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.45);font-size:15px;line-height:1.2}
+  .footer{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <img src="https://asherna1810.github.io/south-code-week/assets/logo-ministry.webp" alt="משרד החינוך">
+      <div>
+        <strong data-ar="التفكير الحاسوبي · لواء الجنوب">חשיבה מחשובית · מחוז דרום</strong>
+        <span data-ar="مجتمع مهني للمعلمات والمعلمين ومرشدي التكنولوجيا">קהילה מקצועית למורות, למורים ולמדריכי תקשוב</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="toolbtn" id="langBtn" type="button" aria-label="שינוי שפה">العربية</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span><span data-ar="مجتمع مهني • لواء الجنوب">קהילה מקצועית • מחוז דרום</span></span>
+        <h1 data-ar="مجموعة <span class='grad'>التفكير الحاسوبي</span><br>لواء الجنوب">קבוצת <span class="grad">חשיבה מחשובית</span><br>מחוז דרום</h1>
+        <p class="lead" data-ar="مساحة مهنية واحدة للأسئلة، للأفكار، لمواد التدريس وللتحديثات – لنستمر معًا في التفكير والإبداع والبرمجة مع طالباتنا وطلابنا.">מרחב מקצועי אחד לשאלות, לרעיונות, לחומרי הוראה ולעדכונים – כדי שנמשיך יחד לחשוב, ליצור ולקודד עם התלמידות והתלמידים שלנו.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://chat.whatsapp.com/KKDwhxtqrVmC4T7Ba7pc5a" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-ar="الانضمام إلى المجموعة عبر واتساب">הצטרפות לקבוצה בוואטסאפ</span>
+          </a>
+          <button class="btn btn-ghost" id="copyBtn" type="button" data-ar="نسخ رابط الانضمام">העתקת קישור ההצטרפות</button>
+        </div>
+        <div class="hint" data-ar="يفتح الرابط واتساب مباشرة. إذا لم يتوفّر واتساب في المتصفح، امسحوا رمز QR من الهاتف.">הקישור נפתח ישירות בוואטסאפ. אם הוואטסאפ לא זמין בדפדפן – סרקו את קוד ה־QR מהטלפון.</div>
+      </div>
+
+      <aside class="join-card reveal">
+        <div class="jc-top">
+          <div class="wa-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div>
+            <div class="jc-kicker" data-ar="دعوة للانضمام">הזמנה לקבוצה</div>
+            <h2 class="jc-title" data-ar="مجموعة التفكير الحاسوبي">קבוצת חשיבה מחשובית</h2>
+            <div class="jc-sub" data-ar="لواء الجنوب • مجموعة واتساب">מחוז דרום • קבוצת וואטסאפ</div>
+          </div>
+        </div>
+        <div class="jc-tags">
+          <span class="tag" data-ar="🧠 التفكير الحاسوبي">🧠 חשיבה מחשובית</span>
+          <span class="tag" data-ar="🤖 الروبوتيك">🤖 רובוטיקה</span>
+          <span class="tag" data-ar="💻 الذكاء الاصطناعي">💻 בינה מלאכותית</span>
+          <span class="tag" data-ar="🧩 STEM">🧩 STEM</span>
+        </div>
+        <div class="jc-preview">
+          <div class="bubble" data-ar="🧩 فكرة لنشاط صفّي">🧩 רעיון לפעילות</div>
+          <div class="bubble" data-ar="📣 تحديث عن دورة أو ورشة">📣 עדכון על השתלמות</div>
+          <div class="bubble" data-ar="❓ سؤال من الميدان">❓ שאלה מהשטח</div>
+        </div>
+        <a class="btn btn-wa btn-wide" href="https://chat.whatsapp.com/KKDwhxtqrVmC4T7Ba7pc5a" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span data-ar="انضموا إلى المجموعة الآن">הצטרפות לקבוצה עכשיו</span>
+        </a>
+        <button class="btn btn-soft btn-wide" id="qrBtn" type="button" aria-expanded="false" data-ar="عرض رمز QR" style="margin-top:10px">הצגת קוד QR</button>
+        <div class="qr-wrap" id="qrWrap" hidden>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQMAAADS6sNKAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAICSURBVHic7ZnRjYQwDEQjUQAlpXVKugJW8oE9tgPSSbd/O6vxBwLywk8mY8cMey+GePHiP4n/GYhpr7zzd/v1uJ8MYhNPyW9Y6uB3XM43rxg9B674Ec/K+2KfKvDLGHakPOy49ODymOK/gA9lxN72AfFfxcfr49r0/9WP+I/n4eeOZnZuK//T/8VT8EmUHp4XhHhKviOqbEsXN9Tba4in42vFZxTYPqlK7WVUPCc/IIorS59+7qYOCnd+xlr8QTwbnxVXLLtTMz2gK2/xpPwxShSN2mv0pPt+F8/Dm2FHTzPrBN2T8MldPC0fRymfFAm6+iEDaPu5eDo+E3ReqnNtsemzEBfPyePhJgp4fJbfTz8XT8VnZOZG5R1nLMzcxJPynZGfTc2w8tt5SjwZn1nadzQOzXXGKmW0n4tn4wPotZ9Wl5LHNPGUfLQt6002QHIAObz9XDwZ71JYW9UtivxznEYvnpDf8jy1nJfh51DBFdUPEU/HI1UvR2VHvAobY3UD8ZQ8fhBjEra/GYw+Jonn5Dtybw90vgbqsfjk7fwlnoZfVvy19KZdCvCAlIx4Rj5VMMvZLatsqODp5+K5+BZA96ZDHqUWfFc8M79lvh5db4+aJJ6fz1Lb8s/TxfQ78ZR83M6grJRx08MUT8rDsW96QKrGyG5rP0Q8Ff9WiBcv/nP4X67r4CYX0641AAAAAElFTkSuQmCC" alt="QR להצטרפות לקבוצת חשיבה מחשובית – מחוז דרום" width="370" height="370" loading="lazy">
+          <p data-ar="امسحوا الرمز بهاتفكم للانضمام إلى المجموعة">סרקו את הקוד מהטלפון כדי להצטרף לקבוצה</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="purpose">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker" data-ar="الفكرة">הרעיון</div>
+      <h2 data-ar="ما هدف المجموعة؟">מה מטרת הקבוצה?</h2>
+      <p class="section-lead" data-ar="مجموعة التفكير الحاسوبي هي بيت مهني للمجتمع التعليمي في لواء الجنوب. تهدف إلى الربط بين العاملات والعاملين في مجال التعليم الذين يشتغلون بالتفكير الحاسوبي والبرمجة والتكنولوجيا والابتكار – ليتعلّموا من بعضهم، ويتبادلوا التحديثات، ويخرجوا بأفكار قابلة للتطبيق في الصف غدًا.">קבוצת החשיבה המחשובית היא בית מקצועי לקהילה החינוכית של מחוז דרום. היא נועדה לחבר בין אנשי ונשות חינוך העוסקים בחשיבה מחשובית, בקידוד, בטכנולוגיה ובחדשנות – כדי ללמוד זה מזה, לעדכן זה את זה ולצאת עם רעיונות שאפשר להפעיל כבר מחר בכיתה.</p>
+    </div>
+
+    <div class="cards">
+      <article class="pcard reveal">
+        <div class="picon">💬</div>
+        <h3 data-ar="نقاش مهني مستمر">שיחה מקצועית מתמשכת</h3>
+        <p data-ar="مساحة لأسئلة حقيقية من الميدان: كيف نبدأ؟ كيف نتعامل مع الفوارق؟ كيف نحوّل موضوعًا صعبًا إلى نشاط مشوّق؟">מרחב לשאלות אמיתיות מהשטח: איך מתחילים? איך מתמודדים עם פערים? איך הופכים נושא מורכב לפעילות מרתקת?</p>
+      </article>
+      <article class="pcard reveal">
+        <div class="picon">🧩</div>
+        <h3 data-ar="مشاركة مواد وأفكار">שיתוף חומרים ורעיונות</h3>
+        <p data-ar="عروض تقديمية، خطط دروس، ورشات، مشاريع، ألعاب وأدوات رقمية – كل شيء في مكان واحد، متاح وسهل الوصول.">מצגות, מערכי שיעור, סדנאות, פרויקטים, משחקים וכלים דיגיטליים – הכול במקום אחד, זמין ונגיש.</p>
+      </article>
+      <article class="pcard reveal">
+        <div class="picon">🤖</div>
+        <h3 data-ar="تطورات المجال">חידושים בתחום</h3>
+        <p data-ar="التفكير الحاسوبي، البرمجة، الذكاء الاصطناعي، الروبوتيك، الميكروبت وSTEM – تحديثات وأدوات واتجاهات في عالم سريع التغيّر.">חשיבה מחשובית, קידוד, בינה מלאכותית, רובוטיקה, מיקרוביט ו־STEM – עדכונים, כלים ומגמות בעולם שמשתנה במהירות.</p>
+      </article>
+      <article class="pcard reveal">
+        <div class="picon">🤝</div>
+        <h3 data-ar="تعاون وشراكات">שיתופי פעולה</h3>
+        <p data-ar="تواصل بين المدارس والمعلمين والخبراء؛ فرصة لبناء لقاءات وشراكات ونشاطات مشتركة في اللواء.">חיבור בין בתי ספר, מורים ומומחים; הזדמנות ליזום מפגשים, שותפויות ופעילויות משותפות במחוז.</p>
+      </article>
+      <article class="pcard reveal">
+        <div class="picon">📣</div>
+        <h3 data-ar="تحديثات وفرص">עדכונים והזדמנויות</h3>
+        <p data-ar="دورات، ورشات، أيام دراسية، دعوات وفرص مهنية – مباشرة عبر واتساب، من دون أن يفوتكم شيء.">השתלמויות, סדנאות, ימי עיון, קולות קוראים והזדמנויות מקצועיות – ישירות לוואטסאפ, בלי להחמיץ.</p>
+      </article>
+      <article class="pcard reveal">
+        <div class="picon">🌱</div>
+        <h3 data-ar="مجتمع داعم">קהילה תומכת</h3>
+        <p data-ar="مساحة محترمة تشجّع التجربة والخطأ وتسمح بالسؤال بلا خوف. هنا الجميع يتعلّم – حتى المعلمات والمعلمون.">מרחב מכבד, מעודד ניסוי וטעייה, ומאפשר לשאול בלי חשש. כאן כולם לומדים – גם המורות והמורים.</p>
+      </article>
+    </div>
+
+    <div class="manifesto reveal" data-ar="<b>لماذا التفكير الحاسوبي؟</b> في عصر تغيّر فيه التكنولوجيا كل مجال، أصبح التفكير الحاسوبي مهارة أساسية – ليس للمبرمجين والعلماء فقط، بل لكل طالبة وطالب. تهدف المجموعة إلى جعل التفكير الحاسوبي جزءًا طبيعيًا من حياة الصف: أقل خوفًا من التكنولوجيا، وأكثر فضولًا وإبداعًا وحلًا للمشكلات. معًا سنتعلّم كيف نسأل أسئلة جيدة، وكيف نحلّل المشكلات إلى أجزاء، ونكتشف الأنماط، ونبني الحلول ونجرّبها – تمامًا كما يفعل العلماء والمهندسون والمطوّرون."><b>למה חשיבה מחשובית?</b> בעידן שבו הטכנולוגיה משנה כל תחום, חשיבה מחשובית היא מיומנות בסיסית – לא רק למדענים ולמתכנתים, אלא לכל תלמידה ותלמיד. הקבוצה נועדה להפוך את החשיבה המחשובית לחלק טבעי מחיי הכיתה: פחות חשש מטכנולוגיה, יותר סקרנות, יצירה ופתרון בעיות. יחד נלמד לשאול שאלות טובות, לפרק בעיות לחלקים, לזהות דפוסים, לבנות פתרונות ולבדוק אותם – בדיוק כפי שעושים המדענים, המהנדסים והמפתחים.</div>
+  </div>
+</section>
+
+<section class="audience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker" data-ar="لمن تناسب المجموعة؟">למי הקבוצה</div>
+      <h2 data-ar="لمن تناسب المجموعة؟">למי הקבוצה מתאימה?</h2>
+      <p class="section-lead" data-ar="المجموعة مفتوحة لكل من يعمل في التعليم في لواء الجنوب – وأيضًا لمن يبدأ طريقه الآن.">הקבוצה פתוחה לכל איש ואישת חינוך במחוז דרום – וגם למי שרק מתחיל/ה את הדרך.</p>
+    </div>
+    <div class="audience-grid">
+      <article class="aud-card reveal">
+        <div class="aud-ic">👩‍🏫</div>
+        <h3 data-ar="للمعلمات والمعلمين في جميع المواضيع">למורות ולמורים בכל המקצועות</h3>
+        <p data-ar="سواء كنتم تعلّمون الرياضيات، العلوم، اللغة، الحاسوب أو الفنون – للتفكير الحاسوبي مكان في صفكم.">בין אם אתם מלמדים מתמטיקה, מדעים, שפה, מחשוב או אמנויות – לחשיבה מחשובית יש מקום בכיתה שלכם.</p>
+      </article>
+      <article class="aud-card reveal">
+        <div class="aud-ic">🧭</div>
+        <h3 data-ar="لمرشدي تكنولوجيا التعليم وروّاد الابتكار">למדריכי תקשוב ורכזי חדשנות</h3>
+        <p data-ar="لتجدوا أفكارًا، وتستشيروا، وتواكبوا كل جديد، وتشاركوا الخبرة من الميدان.">כדי למצוא רעיונות, להתייעץ, להתעדכן ולשתף ידע מניסיון השטח.</p>
+      </article>
+      <article class="aud-card reveal">
+        <div class="aud-ic">💙</div>
+        <h3 data-ar="لكل العاملين والعاملات في التعليم في لواء الجنوب">לכל איש ואישת חינוך במחוז דרום</h3>
+        <p data-ar="ممن يؤمنون بأن كل طالبة وطالب يستحقون فرصة التفكير والإبداع والبرمجة.">שמאמינים שלכל תלמידה ותלמיד מגיעה הזכות לחשוב, ליצור ולקודד.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="activity">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="panel reveal">
+        <h3 data-ar="ماذا يحدث في المجموعة فعليًا؟">מה קורה בקבוצה בפועל?</h3>
+        <ul class="checks">
+          <li data-ar="أسئلة وأجوبة سريعة بين أصحاب الخبرة.">שאלות ותשובות מהירות בין אנשי מקצוע.</li>
+          <li data-ar="تحديثات حول الورشات والدورات والفعاليات في اللواء.">עדכונים על סדנאות, השתלמויות ואירועים במחוז.</li>
+          <li data-ar="مشاركة مواد تعليمية وعروض تقديمية ومشاريع ناجحة.">שיתוף חומרי הוראה, מצגות ופרויקטים מוצלחים.</li>
+          <li data-ar="نقاشات حول الذكاء الاصطناعي، الروبوتيك، الميكروبت، سكراتش والأدوات الرقمية.">דיונים על בינה מלאכותית, רובוטיקה, מיקרוביט, סקראץ׳ וכלים דיגיטליים.</li>
+          <li data-ar="قصص نجاح ودروس مستفادة من غرف المعلمين والصفوف.">סיפורי הצלחה ולקחים מחדרי המורים ומהכיתות.</li>
+          <li data-ar="تحديات ونشاطات مشتركة بمناسبة أسبوع كوداروم والمناسبات الأخرى.">אתגרים ופעילויות משותפות לקראת שבוע קודרום ומועדים נוספים.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3 data-ar="المجموعة تُبنى معكم">הקבוצה נבנית מכם</h3>
+        <p class="section-lead" style="font-size:15.5px;margin-bottom:16px" data-ar="المجموعة تنبض بما يجلبه أعضاؤها: سؤال يُطرح، فكرة تُشارك، نصيحة صغيرة توفّر الوقت على شخص آخر.">הקבוצה חיה ממה שחבריה מביאים אליה: שאלה ששואלים, רעיון שמשתפים, טיפ קטן שחוסך זמן ממישהו אחר.</p>
+        <ul class="checks">
+          <li data-ar="اسألوا – فالسؤال البسيط قد يفتح بابًا لحل ممتاز.">שאלו – גם שאלה פשוטה יכולה לפתוח פתרון מעולה.</li>
+          <li data-ar="شاركوا نشاطًا نجح، وأيضًا نشاطًا لم ينجح – لنتعلّم من الجميع.">שתפו פעילות שהצליחה, וגם כזאת שלא – שנלמד מכולן.</li>
+          <li data-ar="أوصوا بأداة أو مصدر وجدتموه مفيدًا.">המליצו על כלי או משאב שמצאתם.</li>
+          <li data-ar="أجيبوا زميلكم أو زميلتكم إذا كانت لديكم خبرة مناسبة.">ענו לקולגה אם יש לכם ניסיון רלוונטי.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker" data-ar="بثلاث خطوات">ב־3 צעדים</div>
+      <h2 data-ar="كيف تنضمون؟">איך מצטרפים?</h2>
+      <p class="section-lead" data-ar="لا حاجة لتسجيل أو نموذج – فقط اضغطوا، أكّدوا، وابدأوا.">אין צורך בהרשמה או בטופס – רק ללחוץ, לאשר ולהתחיל.</p>
+    </div>
+    <div class="steps">
+      <article class="stepcard reveal">
+        <div class="num">1</div>
+        <h3 data-ar="اضغطوا زر الانضمام">לוחצים על כפתור ההצטרפות</h3>
+        <p data-ar="يفتح الرابط واتساب مباشرة، على الهاتف أو الحاسوب.">הקישור נפתח ישירות בוואטסאפ, בטלפון או במחשב.</p>
+      </article>
+      <article class="stepcard reveal">
+        <div class="num">2</div>
+        <h3 data-ar="أكّدوا الانضمام">מאשרים את ההצטרפות</h3>
+        <p data-ar="تظهر لكم اسم المجموعة وصورتها ثم تؤكّدون.">רואים את שם הקבוצה ואת תמונת הפרופיל שלה ומאשרים.</p>
+      </article>
+      <article class="stepcard reveal">
+        <div class="num">3</div>
+        <h3 data-ar="انضموا إلى النقاش">מצטרפים לשיחה</h3>
+        <p data-ar="عرّفوا بأنفسكم، اقرأوا القواعد وابدأوا بالمشاركة.">מציגים את עצמכם/ן, קוראים את הכללים ומתחילים לשתף.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="rules">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker" data-ar="قواعد المجموعة">כללי הקבוצה</div>
+      <h2 data-ar="لنبقى مساحة لطيفة ومهنية">כדי שיהיה נעים ומקצועי</h2>
+    </div>
+    <div class="rules-grid">
+      <div class="rule reveal"><div class="rule-ic">💗</div><div><h3 data-ar="احترام متبادل">כבוד הדדי</h3><p data-ar="نتعامل مع الجميع بصبر وطيب خاطر واحترام.">מתייחסים לכל אחת ואחד בסבלנות, בתום לב ובכבוד.</p></div></div>
+      <div class="rule reveal"><div class="rule-ic">🎯</div><div><h3 data-ar="مهنية وموضوعية">מקצועיות ורלוונטיות</h3><p data-ar="نلتزم بمحتوى مرتبط بالتفكير الحاسوبي والتكنولوجيا والتعليم.">שומרים על תוכן שקשור לחשיבה מחשובית, טכנולוגיה וחינוך.</p></div></div>
+      <div class="rule reveal"><div class="rule-ic">🔒</div><div><h3 data-ar="خصوصية الطلاب">פרטיות התלמידים</h3><p data-ar="لا ننشر صورًا أو أسماءً أو معلومات عن الطلاب دون إذن.">לא מפרסמים תמונות, שמות או מידע על תלמידים בלי אישור.</p></div></div>
+      <div class="rule reveal"><div class="rule-ic">🌟</div><div><h3 data-ar="مشاركة كريمة">שיתוף נדיב</h3><p data-ar="نشارك المعرفة والأخطاء والدروس المستفادة – هكذا نتعلّم معًا.">משתפים ידע, טעויות ולקחים – כי ככה לומדים יחד.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker" data-ar="أسئلة شائعة">שאלות נפוצות</div>
+      <h2 data-ar="قبل أن تنضموا">לפני שמצטרפים</h2>
+    </div>
+    <div class="faqs">
+      <details class="faq reveal">
+        <summary data-ar="هل يجب أن أكون خبيرًا أو خبيرة للانضمام؟">האם צריך להיות מומחה/ית כדי להצטרף?</summary>
+        <div class="faq-body" data-ar="إطلاقًا لا. المجموعة موجّهة أيضًا لمن يبدأ طريقه ويبحث عن أفكار وأدوات وأجوبة لأسئلته الأولى.">ממש לא. הקבוצה נועדה גם למי שמתחיל/ה ומחפש/ת רעיונות, כלים ותשובות לשאלות ראשונות.</div>
+      </details>
+      <details class="faq reveal">
+        <summary data-ar="هل تلائم المجموعة معلمي الحاسوب فقط؟">הקבוצה מתאימה רק למורי מחשב?</summary>
+        <div class="faq-body" data-ar="لا. التفكير الحاسوبي مهارة تمتد عبر المواضيع، والمجموعة مفتوحة لكل من يعمل في التعليم في لواء الجنوب.">לא. חשיבה מחשובית היא מיומנות חוצת מקצועות, והקבוצה פתוחה לכל איש ואישת חינוך במחוז דרום.</div>
+      </details>
+      <details class="faq reveal">
+        <summary data-ar="كيف يمكنني دعوة زملاء؟">איך אפשר להזמין קולגות?</summary>
+        <div class="faq-body" data-ar="أرسلوا لهم رابط الصفحة أو رابط الانضمام. يمكنكم أيضًا الضغط على زر النسخ ولصق الرابط في مجموعة المدرسة.">שלחו להן או להם את קישור הדף או את קישור ההצטרפות. אפשר גם ללחוץ על כפתור ההעתקה ולהדביק בקבוצת בית הספר.</div>
+      </details>
+      <details class="faq reveal">
+        <summary data-ar="ماذا أفعل إذا لم يفتح الرابط؟">מה עושים אם הקישור לא נפתח?</summary>
+        <div class="faq-body" data-ar="جرّبوا فتحه من تطبيق واتساب على الهاتف، أو امسحوا رمز QR الظاهر في بطاقة الدعوة.">נסו לפתוח אותו בוואטסאפ בטלפון, או סרקו את קוד ה־QR שמופיע בכרטיס ההזמנה.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2 data-ar="جاهزون للانضمام؟">מוכנים להצטרף?</h2>
+      <p class="lead" data-ar="ننتظركم في المجموعة – كل سؤال، كل فكرة وكل تجربة تضيف شيئًا إلى المجتمع.">מחכים לכם בקבוצה – כל שאלה, כל רעיון וכל ניסיון מוסיפים משהו לקהילה.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://chat.whatsapp.com/KKDwhxtqrVmC4T7Ba7pc5a" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span data-ar="الانضمام إلى المجموعة عبر واتساب">הצטרפות לקבוצה בוואטסאפ</span>
+        </a>
+        <button class="btn btn-ghost" id="copyBtn2" type="button" data-ar="نسخ رابط الانضمام">העתקת קישור ההצטרפות</button>
+        <button class="btn btn-ghost" id="shareBtn" type="button" data-ar="إرسال الدعوة لزملاء">שליחת ההזמנה לקולגות</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="mobile-bar" href="https://chat.whatsapp.com/KKDwhxtqrVmC4T7Ba7pc5a" target="_blank" rel="noopener">
+  <span aria-hidden="true">💬</span><span data-ar="الانضمام إلى مجموعة التفكير الحاسوبي">הצטרפות לקבוצת החשיבה המחשובית</span>
+</a>
+
+<footer class="footer">
+  <div class="wrap">
+    <div><strong>אשר נחמני</strong> · <span data-ar="مرجع التفكير الحاسوبي والروبوتيك ومرشدي التكنولوجيا في لواء الجنوب">רפרנט חשיבה מחשובית ורובוטיקה ומדריכי תקשוב דרום</span></div>
+    <div style="margin-top:6px"><a href="https://asherna1810.github.io/south-code-week/" target="_blank" rel="noopener" data-ar="موقع أسبوع كوداروم">אתר שבוע קודרום</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var INVITE = 'https://chat.whatsapp.com/KKDwhxtqrVmC4T7Ba7pc5a';
+var lang = 'he', qrOpen = false;
+var langBtn = document.getElementById('langBtn');
+var qrBtn = document.getElementById('qrBtn');
+var qrWrap = document.getElementById('qrWrap');
+var copyBtn = document.getElementById('copyBtn');
+var copyBtn2 = document.getElementById('copyBtn2');
+var shareBtn = document.getElementById('shareBtn');
+var toast = document.getElementById('toast');
+var metaDesc = document.querySelector('meta[name="description"]');
+var origTitle = document.title;
+var origDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+var AR_TITLE = 'مجموعة التفكير الحاسوبي – لواء الجنوب | الانضمام إلى المجموعة';
+var AR_DESC = 'مجموعة التفكير الحاسوبي في لواء الجنوب – مجتمع مهني للمعلمات والمعلمين ومرشدي التكنولوجيا. أسئلة، أفكار، مواد تعليمية وتحديثات. انضموا إلى المجموعة عبر واتساب.';
+var toastTimer = null;
+
+/* keep original Hebrew HTML for every translated element */
+document.querySelectorAll('[data-ar]').forEach(function(el){
+  if(!el.hasAttribute('data-he')) el.setAttribute('data-he', el.innerHTML);
+});
+
+function updateQrBtn(){
+  qrBtn.setAttribute('data-he', qrOpen ? 'הסתרת קוד QR' : 'הצגת קוד QR');
+  qrBtn.setAttribute('data-ar', qrOpen ? 'إخفاء رمز QR' : 'عرض رمز QR');
+  qrBtn.innerHTML = lang === 'ar' ? qrBtn.getAttribute('data-ar') : qrBtn.getAttribute('data-he');
+  qrBtn.setAttribute('aria-expanded', qrOpen ? 'true' : 'false');
+}
+
+function setLang(l){
+  lang = (l === 'ar') ? 'ar' : 'he';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = 'rtl';
+  document.querySelectorAll('[data-ar]').forEach(function(el){
+    el.innerHTML = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-he');
+  });
+  langBtn.textContent = lang === 'ar' ? 'עברית' : 'العربية';
+  langBtn.setAttribute('aria-label', lang === 'ar' ? 'العودة إلى العبرية' : 'מעבר לערבית');
+  document.title = lang === 'ar' ? AR_TITLE : origTitle;
+  if(metaDesc) metaDesc.setAttribute('content', lang === 'ar' ? AR_DESC : origDesc);
+  updateQrBtn();
+  try { localStorage.setItem('thinkingLang', lang); } catch(e) {}
+}
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+}
+function copiedToast(){ showToast(lang === 'ar' ? 'تم نسخ رابط الانضمام! 📋' : 'קישור ההצטרפות הועתק! 📋'); }
+function copyFailedToast(){ showToast(lang === 'ar' ? 'تعذّر النسخ – حدّدوا الرابط وانسخوه يدويًا.' : 'ההעתקה נכשלה – אפשר לסמן ולהעתיק ידנית.'); }
+
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  if(ok) copiedToast(); else copyFailedToast();
+}
+function copyInvite(){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(INVITE).then(copiedToast, function(){ fallbackCopy(INVITE); });
+  } else {
+    fallbackCopy(INVITE);
+  }
+}
+
+langBtn.addEventListener('click', function(){ setLang(lang === 'ar' ? 'he' : 'ar'); });
+if(copyBtn) copyBtn.addEventListener('click', copyInvite);
+if(copyBtn2) copyBtn2.addEventListener('click', copyInvite);
+qrBtn.addEventListener('click', function(){
+  qrOpen = !qrOpen;
+  qrWrap.hidden = !qrOpen;
+  updateQrBtn();
+  if(qrOpen){
+    setTimeout(function(){ try { qrWrap.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){} }, 40);
+  }
+});
+if(shareBtn) shareBtn.addEventListener('click', function(){
+  var text = lang === 'ar'
+    ? 'انضموا إلى مجموعة التفكير الحاسوبي – لواء الجنوب:\n' + INVITE
+    : 'הצטרפו לקבוצת חשיבה מחשובית – מחוז דרום:\n' + INVITE;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+});
+
+/* only one FAQ open at a time */
+var faqs = Array.prototype.slice.call(document.querySelectorAll('details.faq'));
+faqs.forEach(function(d){
+  d.addEventListener('toggle', function(){
+    if(d.open){ faqs.forEach(function(o){ if(o !== d) o.open = false; }); }
+  });
+});
+
+/* scroll reveal */
+var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var el = en.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        setTimeout(function(){ el.classList.remove('reveal','in'); }, 750);
+      }
+    });
+  }, {threshold: 0.08, rootMargin: '0px 0px -30px 0px'});
+  reveals.forEach(function(el){ io.observe(el); });
+} else {
+  reveals.forEach(function(el){ el.classList.remove('reveal'); });
+}
+
+/* init */
+var saved = null;
+try { saved = localStorage.getItem('thinkingLang'); } catch(e) {}
+var qm = /[?&]lang=(ar|he)\b/i.exec(location.search);
+if(qm) saved = qm[1].toLowerCase();
+setLang(saved === 'ar' ? 'ar' : 'he');
+})();
+</script>
+</body>
+</html>
