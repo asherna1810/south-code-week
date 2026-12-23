@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10112f">
+<title>מרתון ישראל ריאלית – אליפויות המתמטיקה | מצגת אינטראקטיבית</title>
+<meta name="description" content="מצגת אינטראקטיבית דו־לשונית המסכמת את הוובינר על מרתון ישראל ריאלית – אליפויות המתמטיקה ואתגר הכוכבים לכיתות א׳–ו׳.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#F8F6FF;--muted:#BBB8DF;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.065);--gold:#FFD24A;--pink:#FF4D9D;--cyan:#22D3EE;--green:#34D399;--purple:#8B5CF6;--orange:#FB923C;--red:#FB7185;--font:'Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+html,body{height:100%;margin:0}
+body{font-family:var(--font);color:var(--ink);overflow:hidden;line-height:1.4;background:radial-gradient(1100px 760px at 88% -12%,rgba(124,58,237,.55),transparent 64%),radial-gradient(900px 700px at -8% 108%,rgba(34,211,238,.22),transparent 62%),radial-gradient(760px 560px at 58% 120%,rgba(255,77,157,.25),transparent 62%),linear-gradient(160deg,#10112f 0%,#171140 46%,#0b0927 100%);-webkit-font-smoothing:antialiased}
+body[data-lang="ar"]{font-family:'Tajawal','Heebo',Arial,sans-serif}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.5px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 50% 42%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 42%,#000 0%,transparent 78%);opacity:.48}
+::selection{background:rgba(255,77,157,.45)}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit}
+.progress-track{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.07);z-index:100}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink) 50%,var(--cyan));border-radius:0 99px 99px 0;transition:width .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(255,77,157,.55)}
+.topbar{position:fixed;top:0;left:0;right:0;height:70px;z-index:90;display:flex;align-items:center;gap:12px;padding:14px 24px 0;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
+.brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:17px;color:#241500;background:linear-gradient(135deg,var(--gold),#FFB020);box-shadow:0 8px 22px -10px rgba(255,210,74,.9);letter-spacing:-.05em}
+.brand .word{background:linear-gradient(90deg,#fff,#C9C2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-weight:600;font-size:12px;color:var(--muted)}
+.stage-chip{margin:0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);backdrop-filter:blur(12px);font-size:13px;font-weight:700;color:#EDEAFF;white-space:nowrap;max-width:38vw;overflow:hidden;text-overflow:ellipsis}
+.stage-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);flex:0 0 auto}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pillbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#EFEAFF;font-size:13.5px;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);transition:.18s;white-space:nowrap}
+.pillbtn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+.pillbtn.icon{width:38px;padding:0;font-size:18px}
+.bottombar{position:fixed;bottom:0;left:0;right:0;height:66px;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:0 24px 10px;pointer-events:none;background:linear-gradient(0deg,rgba(10,7,30,.55),transparent)}
+.bottombar>*{pointer-events:auto}
+.binfo{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.binfo b{color:#fff;font-weight:800}
+.kbd-hint{font-size:11.5px;color:rgba(189,183,227,.72);margin-inline-start:4px}
+.navgroup{display:flex;align-items:center;gap:8px}
+.navbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:14px;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);transition:.18s}
+.navbtn:hover:not(:disabled){background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.navbtn:disabled{opacity:.28;cursor:default}
+.navbtn.primary{background:linear-gradient(135deg,var(--pink),#B23BFF);border-color:transparent;box-shadow:0 10px 30px -12px rgba(236,72,153,.8)}
+#deck{position:absolute;inset:0;z-index:1}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;padding:86px 22px 80px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.slide.active{display:flex;align-items:flex-start;justify-content:center;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{width:min(1150px,100%);margin:auto 0}
+.section-head{text-align:center;margin-bottom:18px}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#FFE6A7;background:rgba(255,210,74,.1);border:1px solid rgba(255,210,74,.35);padding:5px 15px;border-radius:999px}
+.kicker.pink{color:#FFD1E8;background:rgba(255,77,157,.12);border-color:rgba(255,77,157,.45)}
+.kicker.cyan{color:#BDEFFF;background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.45)}
+.kicker.green{color:#B8F6DB;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.45)}
+h1{font-size:clamp(40px,5.6vw,78px);line-height:1.03;font-weight:900;letter-spacing:-.02em;margin:14px 0 10px}
+h1 .l2{display:block;background:linear-gradient(90deg,#FFD24A,#FF7BCC 50%,#5CE1FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(27px,3.6vw,50px);font-weight:900;letter-spacing:-.015em;line-height:1.08;margin:9px 0 5px}
+h3{font-size:clamp(18px,1.6vw,23px);font-weight:900;margin:0 0 5px}
+.sub{color:var(--muted);font-size:clamp(14px,1.45vw,19px);margin:0}
+.small{font-size:13.5px;color:var(--muted)}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:20px;padding:17px;position:relative;text-align:start}
+.card p{color:var(--muted);font-size:clamp(13.5px,1.15vw,16px);margin:5px 0 0}
+.ic{font-size:27px;line-height:1;display:block;margin-bottom:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);font-size:13px;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 6px}
+.credit{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:#E8E2FF;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:15px;padding:7px 13px;line-height:1.5}
+.cover-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:center;width:min(1180px,100%)}
+.cover .sub{max-width:58ch}
+.lang-choice{display:flex;align-items:center;gap:8px;margin:15px 0 3px;flex-wrap:wrap}
+.lang-label{font-size:13px;font-weight:700;color:var(--muted)}
+.lang-opt{height:39px;padding:0 17px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#EAE5FF;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}
+.lang-opt:hover{background:rgba(255,255,255,.14)}
+.lang-opt.active{background:linear-gradient(135deg,var(--gold),#FFB020);color:#231500;border-color:transparent;box-shadow:0 8px 22px -10px rgba(255,210,74,.9)}
+.hero-actions{display:flex;align-items:center;gap:13px;margin-top:9px;flex-wrap:wrap}
+.cta{height:52px;padding:0 25px;border-radius:16px;border:0;background:linear-gradient(135deg,var(--pink),#B23BFF);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 16px 34px -14px rgba(236,72,153,.9);transition:.15s}
+.cta:hover{transform:translateY(-2px)}
+.hint{font-size:12.5px;color:var(--muted)}
+.cover-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px}
+.score-orbit{width:min(330px,88%);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid rgba(255,210,74,.45);background:radial-gradient(circle at 50% 35%,rgba(255,210,74,.19),rgba(139,92,246,.14) 55%,rgba(255,255,255,.035) 100%);box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 80px rgba(255,210,74,.14),inset 0 0 40px rgba(255,255,255,.06);position:relative}
+.score-orbit .big-num{font-size:clamp(84px,10vw,150px);font-weight:900;line-height:.95;letter-spacing:-.06em;background:linear-gradient(180deg,#fff,#FFD24A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score-orbit .cap{font-size:14px;font-weight:800;letter-spacing:.04em;color:#FFE6A7;margin-top:6px;text-transform:uppercase}
+.score-orbit .star{position:absolute;top:-12px;font-size:34px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+.score-orbit .ring{position:absolute;inset:-22px;border:1px dashed rgba(255,255,255,.13);border-radius:50%}
+.floaty{position:absolute;font-size:29px;pointer-events:none;animation:float 3.2s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-10px) rotate(6deg)}}
+.cover-art .f1{top:6%;right:5%}.cover-art .f2{bottom:10%;left:3%;animation-delay:.7s}.cover-art .f3{top:17%;left:7%;animation-delay:1.2s}.cover-art .f4{bottom:17%;right:1%;animation-delay:.4s}
+.callout{display:flex;gap:10px;align-items:flex-start;padding:13px 16px;border-radius:16px;background:rgba(255,210,74,.09);border:1px solid rgba(255,210,74,.35);font-size:14.5px;font-weight:700;margin-top:15px}
+.callout.cyan{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.3)}
+.callout .co-ic{font-size:20px;line-height:1.2;flex:0 0 auto}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;margin:22px 0 14px;overflow-x:auto;padding:4px 2px 6px}
+.timeline::before{content:'';position:absolute;top:39px;left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18) 12%,rgba(255,255,255,.18) 88%,transparent);dir:ltr}
+.tl-item{position:relative;z-index:1;min-width:150px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 7px 12px;border-radius:16px;border:1px solid transparent;background:transparent;cursor:pointer;text-align:center;transition:.18s}
+.tl-item:hover{background:rgba(255,255,255,.055)}
+.tl-item.active{background:rgba(255,255,255,.085);border-color:rgba(255,210,74,.55);box-shadow:0 0 0 3px rgba(255,210,74,.09)}
+.tl-date{font-size:13px;font-weight:900;color:#FFE6A7;background:rgba(255,210,74,.12);border:1px solid rgba(255,210,74,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:#1b1a48;border:3px solid var(--gold);box-shadow:0 0 14px rgba(255,210,74,.45);margin:2px 0}
+.tl-item.active .tl-dot{background:var(--gold)}
+.tl-title{font-size:14px;font-weight:800;line-height:1.25}
+.tl-detail{min-height:136px;padding:22px 24px;margin-top:8px}
+.tl-detail h3{font-size:clamp(21px,2vw,30px);margin-bottom:5px}
+.tl-detail p{font-size:clamp(15px,1.35vw,18px);line-height:1.55;color:#E7E3FF}
+.tl-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+.calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.calc-card{padding:20px 22px}
+.calc-row{margin-bottom:14px}
+.calc-row label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px;font-weight:800;margin-bottom:5px}
+.calc-row label span{font-size:12.5px;color:var(--muted);font-weight:600}
+input[type=range]{width:100%;height:24px;accent-color:var(--gold);direction:ltr}
+.total-box{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,210,74,.13),rgba(255,77,157,.09));border:1px solid rgba(255,210,74,.35)}
+.total-box .label{font-size:15px;font-weight:800;color:#FFE6A7}
+.total-box strong{font-size:48px;line-height:1;font-weight:900;background:linear-gradient(180deg,#fff,#FFD24A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.total-box .out{font-size:12.5px;color:var(--muted);font-weight:600}
+.side-stack{display:flex;flex-direction:column;gap:11px}
+.mini-card{padding:16px 17px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.055);flex:1}
+.mini-card h3{display:flex;align-items:center;gap:9px;font-size:19px}
+.mini-card p{margin:5px 0 0;color:var(--muted);font-size:14.5px}
+.acc{display:flex;flex-direction:column;gap:10px}
+.acc-item{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.055);overflow:hidden}
+.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:0;background:transparent;color:var(--ink);font-size:clamp(16px,1.45vw,20px);font-weight:800;text-align:start;cursor:pointer}
+.acc-btn .plus{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#FFE6A7;font-size:21px;line-height:1;flex:0 0 auto;transition:.2s}
+.acc-item.open .acc-btn .plus{transform:rotate(45deg);background:rgba(255,210,74,.2)}
+.acc-body{display:none;padding:0 18px 18px;color:var(--muted);font-size:15.5px;line-height:1.55}
+.acc-item.open .acc-body{display:block}
+.step-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+.steps-list{display:flex;flex-direction:column;gap:10px}
+.step-card{display:flex;align-items:center;gap:13px;width:100%;padding:13px 15px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.055);color:var(--ink);font-size:clamp(15px,1.28vw,18px);font-weight:800;text-align:start;cursor:pointer;transition:.16s}
+.step-card:hover{border-color:rgba(255,255,255,.35);transform:translateX(-3px)}
+.step-card.active{border-color:rgba(255,210,74,.65);background:rgba(255,210,74,.1);box-shadow:0 0 0 3px rgba(255,210,74,.09)}
+.step-card .num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;font-weight:900;font-size:18px;background:linear-gradient(135deg,var(--pink),#B23BFF)}
+.step-detail{padding:21px 22px;min-height:210px}
+.step-detail .bigstep{font-size:12px;font-weight:800;color:#FFE6A7;letter-spacing:.02em;margin-bottom:6px}
+.step-detail h3{font-size:clamp(21px,2vw,28px)}
+.step-detail p{font-size:16px;line-height:1.55;color:#E7E3FF;margin:8px 0 0}
+.screen-dots{display:flex;gap:6px;margin-top:16px}
+.screen-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}.screen-dots span.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 14px}
+.tab-btn{height:39px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.055);font-size:13.5px;font-weight:800;cursor:pointer}
+.tab-btn.active{background:var(--gold);color:#231500;border-color:transparent}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.game-tile{padding:17px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.055);font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px}
+.game-tile .gi{font-size:26px}
+.dash-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.mock-dash{padding:19px 20px;border-radius:20px;border:1px solid rgba(34,211,238,.3);background:linear-gradient(160deg,rgba(34,211,238,.1),rgba(255,255,255,.035))}
+.mock-title{font-size:12px;font-weight:800;color:#BDEFFF;letter-spacing:.03em;margin-bottom:12px}
+.mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mock-stat{padding:12px 10px;border-radius:15px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.09)}
+.mock-stat b{display:block;font-size:clamp(22px,2.4vw,35px);line-height:1.05;color:#fff;direction:ltr}
+.mock-stat span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px}
+.dash-notes{display:flex;flex-direction:column;gap:10px}
+.dash-note{padding:14px 16px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px;color:#E8E4FF;display:flex;gap:10px;align-items:flex-start}
+.dash-note .dn{font-size:21px;flex:0 0 auto}
+.qa-list{display:flex;flex-direction:column;gap:9px}
+details.qa{border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.055);overflow:hidden}
+details.qa summary{list-style:none;cursor:pointer;padding:14px 17px;font-size:clamp(15px,1.3vw,18px);font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:'+';font-size:22px;font-weight:500;color:#FFE6A7;flex:0 0 auto}
+details.qa[open] summary::after{content:'–'}
+details.qa .qa-a{padding:0 17px 15px;color:var(--muted);font-size:15px;line-height:1.55}
+.open-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.open-item{display:flex;gap:10px;align-items:flex-start;padding:14px 15px;border-radius:16px;border:1px solid rgba(251,113,133,.25);background:rgba(251,113,133,.065);font-size:15px;font-weight:600}
+.open-item .oi{color:#FFB4C0;font-size:18px;line-height:1.2}
+.check-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+.check-list{display:flex;flex-direction:column;gap:10px}
+.check-item{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.055);text-align:start;font-size:clamp(15px,1.3vw,18px);font-weight:700;cursor:pointer;transition:.16s}
+.check-item:hover{border-color:rgba(255,255,255,.35)}
+.check-item .box{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);flex:0 0 auto;color:transparent;font-size:16px;font-weight:900}
+.check-item.done{border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.1)}
+.check-item.done .box{background:var(--green);border-color:var(--green);color:#06251a}
+.check-side{padding:22px;text-align:center}
+.check-side .ring{font-size:56px;font-weight:900;background:linear-gradient(180deg,#fff,#FFD24A);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.check-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 8px}
+.check-bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:99px;transition:width .3s}
+.reset-btn{margin-top:15px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:12.5px;font-weight:700;cursor:pointer}
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qitem{padding:16px 17px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.055)}
+.qitem h3{font-size:17px;margin-bottom:10px;line-height:1.3}
+.qopts{display:flex;flex-direction:column;gap:7px}
+.qopt{padding:10px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:14.5px;font-weight:700;text-align:start;cursor:pointer}
+.qopt:hover{background:rgba(255,255,255,.11)}
+.qopt.correct{border-color:rgba(52,211,153,.8);background:rgba(52,211,153,.15)}
+.qopt.wrong{border-color:rgba(251,113,133,.8);background:rgba(251,113,133,.13)}
+.qfeedback{font-size:13px;font-weight:800;margin-top:9px}
+.qfeedback.ok{color:#A7F3D0}.qfeedback.no{color:#FFB4C0}
+.quiz-score{text-align:center;font-weight:800;color:#FFE6A7;margin-top:11px;font-size:14px}
+.final-wrap{text-align:center;max-width:800px}
+.final-big{font-size:clamp(54px,8vw,120px);line-height:1;font-weight:900;letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#FFD24A 55%,#FF7BCC);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0}
+.final-links{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0 10px}
+.final-link{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-weight:800;font-size:14px}
+.final-link:hover{background:rgba(255,255,255,.14)}
+.final-credit{margin-top:22px;color:var(--muted);font-size:13px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);background:#211a57;border:1px solid rgba(255,255,255,.25);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:.22s;z-index:250}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;z-index:300;background:rgba(6,5,20,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+.modal-card{width:min(520px,100%);border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,#1b1650,#100c33);padding:24px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+.modal-card h3{margin-bottom:8px}
+.modal-card p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 14px}
+.modal-close{height:38px;padding:0 15px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:800;cursor:pointer}
+@media(max-width:900px){
+ .cover-grid,.calc-grid,.step-layout,.dash-layout,.check-layout{grid-template-columns:1fr}
+ .cover-art{min-height:230px;order:-1}
+ .score-orbit{width:min(230px,72%)}
+ .g4{grid-template-columns:repeat(2,1fr)}
+ .g3,.game-grid,.quiz-grid{grid-template-columns:1fr 1fr}
+ .timeline{grid-template-columns:repeat(5,minmax(135px,1fr))}
+ .stage-chip{display:none}
+ .brand small{display:none}
+}
+@media(max-width:560px){
+ .topbar{padding:12px 14px 0}.bottombar{padding:0 14px 8px}
+ .brand{font-size:15px}.brand-mark{width:36px;height:36px}.pillbtn{height:35px;padding:0 10px;font-size:12.5px}
+ .slide{padding:78px 14px 72px}.wrap{width:100%}
+ .g4,.g3,.game-grid,.quiz-grid,.open-grid{grid-template-columns:1fr}
+ .navbtn{padding:0 12px;font-size:13px;height:40px}.kbd-hint{display:none}
+ .score-orbit .big-num{font-size:78px}
+ .mock-stats{grid-template-columns:1fr 1fr 1fr}
+ .tl-item{min-width:125px}.tl-date{font-size:11.5px;padding:3px 8px}.tl-title{font-size:12.5px}
+}
+</style>
+</head>
+<body data-lang="he">
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">×÷</div><div><span class="word" data-i18n="brandTitle">מרתון ישראל ריאלית</span><br><small data-i18n="brandSub">אליפויות המתמטיקה · תשפ״ז</small></div></div>
+  <div class="stage-chip"><span class="dot"></span><span data-i18n="stageName">אתגר הכוכבים · כיתות א׳–ו׳</span></div>
+  <div class="top-actions">
+    <button type="button" class="pillbtn" id="langBtn">العربية</button>
+    <button type="button" class="pillbtn icon" id="helpBtn" aria-label="עזרה">?</button>
+  </div>
+</header>
+<main id="deck"></main>
+<footer class="bottombar">
+  <div class="binfo"><b id="pageNow">01</b> <span>/</span> <span id="pageTotal">14</span><span class="kbd-hint" data-i18n="kbdHint">מקשים ← → או רווח למעבר</span></div>
+  <div class="navgroup">
+    <button type="button" class="navbtn" id="prevBtn"><span>→</span><span data-i18n="prev">הקודם</span></button>
+    <button type="button" class="navbtn primary" id="nextBtn"><span data-i18n="next">הבא</span><span>←</span></button>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-card">
+    <h3 data-i18n="helpTitle">איך משתמשים במצגת?</h3>
+    <p data-i18n="helpText">מקשים ← → למעבר בין שקופיות. לחיצה על כרטיסים, שלבים או תשובות פותחת מידע. הסליידרים בחישוב הנקודות והצ׳קליסט נשמרים בדפדפן. אפשר להחליף שפה בכל שלב.</p>
+    <button type="button" class="modal-close" id="helpClose" data-i18n="helpClose">סגור</button>
+  </div>
+</div>
+<script>
+const I18N = {
+  docTitle:["מרתון ישראל ריאלית – אליפויות המתמטיקה | מצגת אינטראקטיבית","ماراثون إسرائيل الواقعية – بطولات الرياضيات | عرض تفاعلي"],
+  brandTitle:["מרתון ישראל ריאלית","ماراثون إسرائيل الواقعية"],
+  brandSub:["אליפויות המתמטיקה · תשפ״ז","بطولات الرياضيات · תשפ״ז"],
+  stageName:["אתגר הכוכבים · כיתות א׳–ו׳","تحدي النجوم · الصفوف ١–٦"],
+  kbdHint:["מקשים ← → או רווח למעבר","المفاتيح ← → أو المسافة للانتقال"],
+  prev:["הקודם","السابق"],
+  next:["הבא","التالي"],
+  helpTitle:["איך משתמשים במצגת?","كيف نستخدم العرض؟"],
+  helpText:["מקשים ← → למעבר בין שקופיות. לחיצה על כרטיסים, שלבים או תשובות פותחת מידע. הסליידרים בחישוב הנקודות והצ׳קליסט נשמרים בדפדפן. אפשר להחליף שפה בכל שלב.","استخدموا المفاتيح ← → للانتقال بين الشرائح. الضغط على البطاقات أو الخطوات أو الإجابات يفتح المعلومات. تُحفظ مؤشرات حساب النقاط وقائمة المهام في المتصفح. يمكن تغيير اللغة في أي وقت."],
+  helpClose:["סגור","إغلاق"],
+
+  coverKicker:["מרתון ישראל ריאלית · תשפ״ז","ماراثون إسرائيل الواقعية · תשפ״ז"],
+  coverTitle1:["אליפויות","بطولات"],
+  coverTitle2:["המתמטיקה","الرياضيات"],
+  coverSub:["אתגר הכוכבים: כל מה שחשוב לדעת לפני שיוצאים לדרך — בית הספר הווירטואלי, השלבים, הניקוד וההרשמה.","تحدي النجوم: كل ما يلزم معرفته قبل الانطلاق — المدرسة الافتراضية، المراحل، النقاط والتسجيل."],
+  chipGrades:["כיתות א׳–ו׳","الصفوف ١–٦"],
+  chipDates:["18.1–16.3.2027","18.1–16.3.2027"],
+  chipOrg:["מטח · משרד החינוך","متح · وزارة التعليم"],
+  chooseLang:["שפת המצגת","لغة العرض"],
+  start:["מתחילים","نبدأ"],
+  coverHint:["14 שקופיות אינטראקטיביות","14 شريحة تفاعلية"],
+  maxPoints:["מקסימום נקודות","الحد الأقصى للنقاط"],
+  coverCredit:["מבוסס על הוובינר „מרתון ישראל ריאלית – אליפויות המתמטיקה” · מציגה: רחל גבאי, מטח","مبني على الندوة عبر الإنترنت «ماراثون إسرائيل الواقعية – بطولات الرياضيات» · تقديم: راحيل جباي، متح"],
+
+  s1Kicker:["במבט מהיר","نظرة سريعة"],
+  s1Title:["מה זה בעצם?","ما هو الأمر؟"],
+  s1Sub:["ארבע נקודות שמסבירות את כל התמונה.","أربع نقاط تشرح الصورة كاملة."],
+  ov1Title:["מרתון ישראל ריאלית","ماراثون إسرائيل الواقعية"],
+  ov1Text:["מהלך ארצי לקידום STEM ואוריינות מדעית־טכנולוגית בבתי הספר.","مبادرة وطنية لتعزيز STEM والثقافة العلمية والتكنولوجية في المدارس."],
+  ov2Title:["אתגר הכוכבים","تحدي النجوم"],
+  ov2Text:["אליפות המתמטיקה לתלמידי היסודי: כל תלמיד מתקדם בקצב שלו וצובר כוכבים לזכות בית הספר.","بطولة الرياضيات لطلاب المرحلة الابتدائية: كل طالب يتقدم بوتيرته ويجمع النجوم لصالح مدرسته."],
+  ov3Title:["איפה משחקים?","أين نلعب؟"],
+  ov3Text:["בבית הספר הווירטואלי, בתוך סביבת המשחק של מטיפיק.","في المدرسة الافتراضية، داخل بيئة الألعاب الخاصة بـ Matific."],
+  ov4Title:["מי משתתף?","من يشارك؟"],
+  ov4Text:["כיתות א׳–ו׳. שלב הגמר והנבחרת מתייחסים לכיתות ד׳–ו׳.","الصفوف ١–٦. مرحلة النهائي والمنتخب تخص الصفوف ٤–٦."],
+  calloutEntry:["חשוב: הכניסה לתחרות היא דרך בית הספר הווירטואלי — לא ישירות למטיפיק.","مهم: الدخول إلى البطولة يكون عبر المدرسة الافتراضية — وليس مباشرة إلى Matific."],
+
+  s2Kicker:["לוח הזמנים","الجدول الزمني"],
+  s2Title:["מתי קורה מה?","متى يحدث ماذا؟"],
+  s2Sub:["לחצו על שלב בלוח הזמנים כדי לקרוא מה קורה בו.","اضغطوا على مرحلة في الجدول الزمني لقراءة ما يحدث فيها."],
+  tl0date:["עד 21.1","حتى 21.1"], tl0title:["הרשמה","التسجيل"],
+  tl0detail:["ההרשמה בעיצומה. לפי אתר משרד החינוך ניתן להירשם עד 21.1.2027; מומלץ להירשם מוקדם כדי להתחיל לצבור כוכבים מהיום הראשון.","التسجيل مفتوح. وفق موقع وزارة التعليم يمكن التسجيل حتى 21.1.2027؛ يُنصح بالتسجيل مبكراً للبدء بجمع النجوم من اليوم الأول."],
+  tl1date:["18–24.1","18–24.1"], tl1title:["סבב א׳","الجولة الأولى"],
+  tl1detail:["50 משחקונים. אוספים עד 250 כוכבים ועד 50 כוכבי בונוס מ„ראש בראש”. הניקוד נשמר לסבב ב׳.","50 لعبة. جمع حتى 250 نجمة وحتى 50 نجمة مكافأة من «وجهاً لوجه». تُحفظ النقاط للجولة الثانية."],
+  tl2date:["25.1–4.2","25.1–4.2"], tl2title:["סבב ב׳","الجولة الثانية"],
+  tl2detail:["90 משחקונים חדשים. משלימים עד 450 כוכבים ועד 150 כוכבי בונוס. הניקוד מצטבר מהסבב הראשון.","90 لعبة جديدة. استكمال حتى 450 نجمة وحتى 150 نجمة مكافأة. تُضاف النقاط إلى الجولة الأولى."],
+  tl3date:["8.2","8.2"], tl3title:["פרסום המובילים","إعلان المتصدرين"],
+  tl3detail:["מפרסמים את רשימת בתי הספר שעלו לגמר הארצי.","تُنشر قائمة المدارس التي تأهلت للنهائي القطري."],
+  tl4date:["16.3","16.3"], tl4title:["גמר ארצי","النهائي القطري"],
+  tl4detail:["מפגש פנים אל פנים לבתי הספר המובילים; גם בשלב הגמר נצברים ניקוד.","لقاء وجهاً لوجه للمدارس المتصدرة؛ تُجمع النقاط أيضاً في مرحلة النهائي."],
+  tlNote:["התאריכים מהשקופים בוובינר; מועד ההרשמה — לפי אתר משרד החינוך.","التواريخ من شرائح الندوة؛ موعد التسجيل — وفق موقع وزارة التعليم."],
+
+  s3Kicker:["ניקוד","النقاط"],
+  s3Title:["כמה אפשר לצבור?","كم يمكن جمع النقاط؟"],
+  s3Sub:["הזיזו את הסליידרים וראו איך מצטברות הנקודות.","حرّكوا المؤشرات وشاهدوا كيف تتراكم النقاط."],
+  lblA:["כוכבים — סבב א׳","النجوم — الجولة الأولى"],
+  lblB:["כוכבים — סבב ב׳","النجوم — الجولة الثانية"],
+  lblBonus:["נקודות בונוס","نقاط المكافأة"],
+  calcTotal:["סה״כ","المجموع"],
+  calcOutOf:["מתוך 850 נקודות","من أصل 850 نقطة"],
+  point1Title:["700 כוכבים","700 نجمة"],
+  point1Text:["250 בסבב א׳ + 450 בסבב ב׳. כל הכוכבים שתלמיד צובר בתחרות נספרים.","250 في الجولة الأولى + 450 في الجولة الثانية. تُحسب كل النجوم التي يجمعها الطالب خلال البطولة."],
+  point2Title:["150 נקודות בונוס","150 نقطة مكافأة"],
+  point2Text:["בשלב א׳ עד 50 כוכבי בונוס; בשלב ב׳ משלימים עד 150.","في المرحلة الأولى حتى 50 نجمة مكافأة؛ وفي المرحلة الثانية يُستكمل حتى 150."],
+  point3Title:["850 נקודות","850 نقطة"],
+  point3Text:["המקסימום האפשרי: 700 כוכבים + 150 בונוס.","الحد الأقصى الممكن: 700 نجمة + 150 مكافأة."],
+  pointsWarn:["המטבעות והיהלומים בעולם המפלצות אינם נספרים בניקוד התלמיד או בית הספר.","العملات والألماس في عالم الوحوش لا تُحسب في نقاط الطالب أو المدرسة."],
+
+  s4Kicker:["כללים שחשוב להכיר","قواعد مهمة"],
+  s4Title:["איך מנהלים את הקצב?","كيف ندير الوتيرة؟"],
+  s4Sub:["לחצו על כרטיס כדי לפתוח את ההסבר.","اضغطوا على البطاقة لفتح الشرح."],
+  rule1Title:["אין חובה להשלים הכול","ليس إلزامياً إكمال كل شيء"],
+  rule1Text:["אפשר להשלים פחות מ־50 המשחקים בשלב א׳; מי שמשלים פחות פשוט צובר פחות נקודות ומגיע לשלב ב׳ עם פחות פוטנציאל.","يمكن إكمال أقل من 50 لعبة في المرحلة الأولى؛ من يكمل أقل يجمع نقاطاً أقل ويصل إلى المرحلة الثانية بإمكانات أقل."],
+  rule2Title:["הניקוד מצטבר","النقاط تتراكم"],
+  rule2Text:["הניקוד מהסבב הראשון נשמר, ובסבב השני מוסיפים אליו נקודות חדשות.","تُحفظ نقاط الجولة الأولى، وتُضاف إليها نقاط جديدة في الجولة الثانية."],
+  rule3Title:["ניקוד בית הספר","نقاط المدرسة"],
+  rule3Text:["סך נקודות בית הספר מחושב ביחס למצבת התלמידים. לכן הומלץ לאפשר לכלל תלמידי בית הספר להשתתף.","تُحسب نقاط المدرسة الإجمالية نسبةً إلى عدد طلابها. لذا يُنصح بإتاحة المشاركة لجميع طلاب المدرسة."],
+  rule4Title:["מה לא נספר?","ما الذي لا يُحسب؟"],
+  rule4Text:["מטבעות ויהלומים שנצברים בעולם המפלצות אינם נכנסים לניקוד התלמיד או בית הספר.","العملات والألماس المُجمّع في عالم الوحوش لا يدخل في نقاط الطالب أو المدرسة."],
+
+  s5Kicker:["הרשמה וכניסה","التسجيل والدخول"],
+  s5Title:["ארבעה צעדים למשחק","أربع خطوات للعب"],
+  s5Sub:["כך נרשמים ונכנסים לאליפות בבית הספר הווירטואלי.","هكذا نسجّل وندخل إلى البطولة في المدرسة الافتراضية."],
+  step1Title:["נכנסים לבית הספר הווירטואלי","ندخل إلى المدرسة الافتراضية"],
+  step1Text:["מתחברים בהזדהות; הכניסה לתחרות נעשית רק דרך בית הספר הווירטואלי.","نسجّل الدخول بالهوية؛ الدخول إلى البطولة يتم فقط عبر المدرسة الافتراضية."],
+  step2Title:["בוחרים „אליפויות תשפ״ז”","نختار «بطولات תשפ״ז»"],
+  step2Text:["בדף הבית לוחצים על האריח „אליפויות תשפ״ז” או על „אליפויות” בתפריט הצד.","في الصفحة الرئيسية نضغط على بطاقة «بطولات תשפ״ז» أو على «البطولات» في القائمة الجانبية."],
+  step3Title:["נרשמים לאליפות","نسجّل في البطولة"],
+  step3Text:["במסך המשחק (גרסה 3.0 STEM CRAFT) לוחצים על הכפתור הירוק „הרשמה לאליפות”; לתקנון יש כפתור נפרד „לתקנון”.","في شاشة اللعبة (إصدار 3.0 STEM CRAFT) نضغط الزر الأخضر «التسجيل في البطولة»؛ وللقوانين زر منفصل «القوانين»."],
+  step4Title:["משחקים","نلعب"],
+  step4Text:["באזור האישי לוחצים על „שחקו עכשיו!” ופותחים את המשחק.","في المنطقة الشخصية نضغط على «العبوا الآن!» ونفتح اللعبة."],
+  stepNote:["טיפ: הכינו את בית הספר והתלמידים מראש — הכוכבים נצברים מהיום הראשון.","نصيحة: جهّزوا المدرسة والطلاب مسبقاً — النجوم تُجمع من اليوم الأول."],
+
+  s6Kicker:["בעולם המשחק","داخل عالم اللعبة"],
+  s6Title:["מה פוגשים בדרך?","ماذا نواجه في الطريق؟"],
+  s6Sub:["המשחקים שהוצגו בהדגמה במבט תלמיד.","الألعاب التي عُرضت في العرض التوضيحي بمنظور الطالب."],
+  gameTabCore:["משחקי הליבה — ד׳–ו׳","الألعاب الأساسية — ٤–٦"],
+  gameTabOpen:["שערי בית פתוחים","بوابات البيت المفتوحة"],
+  gameTabYoung:["כיתות א׳–ג׳","الصفوف ١–٣"],
+  game1:["מרוץ האנרגיות","سباق الطاقات"],
+  game2:["חקר הנדסה","استكشاف الهندسة"],
+  game3:["עולם החשבון","عالم الحساب"],
+  game4:["כרטיסי אתגר","بطاقات التحدي"],
+  game5:["שערי בית / אתגר הכוכבים","بوابات البيت / تحدي النجوم"],
+  gameO1:["מגלים עם יחד","نكتشف معاً"],
+  gameO2:["מבוכים וזהירות","متاهات وحذر"],
+  gameO3:["בבית הספר","في المدرسة"],
+  gameO4:["מבוך הקוביות","متاهة المكعبات"],
+  gameYoungTitle:["גם לא׳–ג׳ יש מקום","للصفوف ١–٣ أيضاً مكان"],
+  gameYoungText:["בהדגמה נראו מפת עולם ו„מפת שדה הקרב של המלך”; התרגילים הנוספים יגיעו בפעם הבאה.","في العرض ظهرت خريطة عالم و«خريطة ساحة معركة الملك»؛ التمارين الإضافية ستأتي في المرة القادمة."],
+
+  s7Kicker:["מבט מורה","منظور المعلم"],
+  s7Title:["מה רואים בדשבורד?","ماذا نرى في لوحة المعلومات؟"],
+  s7Sub:["הדשבורד מציג את ההתקדמות של הכיתה בזמן אמת.","تعرض اللوحة تقدّم الصف في الوقت الحقيقي."],
+  dashCardTitle:["דוגמה מהמסך שהוצג","مثال من الشاشة المعروضة"],
+  dashXp:["XP","XP"], dashRank:["מקום","الترتيب"], dashStudents:["תלמידים","الطلاب"],
+  dashNote:["המספרים להמחשה בלבד — כל בית ספר רואה את הנתונים שלו.","الأرقام للتوضيح فقط — كل مدرسة ترى بياناتها."],
+  dashBullet1:["המורה רואה XP, מיקום ומספר תלמידים פעילים.","يرى المعلم XP والترتيب وعدد الطلاب النشطين."],
+  dashBullet2:["אפשר לעקוב אחר ההתקדמות של התלמידים בזמן אמת.","يمكن متابعة تقدّم الطلاب في الوقت الحقيقي."],
+  dashBullet3:["עלו שאלות על הרשאות לצפייה בכיתות נוספות — טרם נענו.","طُرحت أسئلة حول صلاحيات الاطلاع على صفوف أخرى — لم تُجب بعد."],
+
+  s8Kicker:["כלים למורה","أدوات المعلم"],
+  s8Title:["ארגז הכלים והתמיכה","صندوق الأدوات والدعم"],
+  s8Sub:["מה זמין לכם, ומה עדיין בדרך.","ما المتاح لكم، وما لا يزال قيد الإعداد."],
+  tool1Title:["קבוצת וואטסאפ למורים","مجموعة واتساب للمعلمين"],
+  tool1Text:["הקבוצות שהוצגו היו מלאות; הודיעה שתיפתח קבוצה שלישית, והקישור עדיין לא נשלח לפני היציאה.","المجموعات المعروضة كانت ممتلئة؛ أُعلن عن فتح مجموعة ثالثة، ولم يُرسل الرابط بعد."],
+  tool2Title:["מרכז תמיכה 6552*","مركز الدعم 6552*"],
+  tool2Text:["לשאלות ותקלות: התקשרו למספר 6552*.","للأسئلة والأعطال: اتصلوا بالرقم 6552*."],
+  tool3Title:["סרטוני הדרכה לתלמידים","فيديوهات إرشادية للطلاب"],
+  tool3Text:["איך נכנסים לבית הספר הווירטואלי ואיך נכנסים למרחב התחרות.","كيف يدخل الطلاب إلى المدرسة الافتراضية وكيف يدخلون إلى مساحة البطولة."],
+  tool4Title:["חומרים ומכתב להורים","مواد ورسالة للوالدين"],
+  tool4Text:["בארגז הכלים. חלק מהמשתתפים דיווחו שלא מצאו; הובטח מענה מסודר.","في صندوق الأدوات. أشار بعض المشاركين إلى عدم العثور عليها؛ ووُعد بردّ منظّم."],
+  toolRecording:["ההקלטה בענן הופעלה, והמארגנות הבטיחו מענה מסודר על השאלות בסיום ההדרכה.","تم تشغيل التسجيل السحابي، ووعدت المنظمات بالرد المنظم على الأسئلة بعد انتهاء الإرشاد."],
+
+  s9Kicker:["מהצ׳אט","من الدردشة"],
+  s9Title:["שאלות שעלו","أسئلة طُرحت"],
+  s9Sub:["מה כבר נענה, ומה עדיין ממתין לתשובה.","ما تمت الإجابة عليه وما ينتظر الإجابة."],
+  qa1Q:["חייבים להשלים את כל 50 המשחקים בסבב א׳?","هل يجب إكمال كل 50 لعبة في الجولة الأولى؟"],
+  qa1A:["לא. אפשר להשלים פחות — פשוט מצטברים פחות נקודות.","لا. يمكن إكمال أقل — ببساطة تتراكم نقاط أقل."],
+  qa2Q:["מי עולה לגמר וכמה תלמידים?","من يتأهل للنهائي وكم طالباً؟"],
+  qa2A:["כיתות ד׳–ו׳; נבחרת של 4 תלמידים בסך הכול מכיתות ד׳–ו׳.","الصفوف ٤–٦؛ منتخب من 4 طلاب إجمالاً من الصفوف ٤–٦."],
+  qa3Q:["כמה בתי ספר יעלו לגמר?","كم مدرسة ستتأهل للنهائي؟"],
+  qa3A:["לא היה מענה כתוב בצ׳אט; השאלה נשארה פתוחה.","لم تكن هناك إجابة مكتوبة في الدردشة؛ بقي السؤال مفتوحاً."],
+  qa4Q:["מה עם חינוך מיוחד וכיתות תקשורת?","ماذا عن التربية الخاصة وفصول التواصل؟"],
+  qa4A:["עלו שאלות רבות; התשובות היו בעל־פה ולא תומללו — נושא למעקב.","طُرحت أسئلة كثيرة؛ كانت الإجابات شفهية ولم تُفرّغ — موضوع للمتابعة."],
+  qa5Q:["אפשר להיכנס ישירות למטיפיק או דרך הנייד?","هل يمكن الدخول مباشرة إلى Matific أو عبر الهاتف؟"],
+  qa5A:["נאמר שצריך להיכנס דרך בית הספר הווירטואלי; תשובות על נייד לא תועדו.","قيل إنه يجب الدخول عبر المدرسة الافتراضية؛ لم تُسجّل إجابات عن الهاتف."],
+  qa6Q:["איפה החומרים והמכתב להורים?","أين المواد ورسالة الوالدين؟"],
+  qa6A:["בארגז הכלים; חלק מהמשתתפים לא הצליחו למצוא אותם.","في صندوق الأدوات؛ لم يتمكن بعض المشاركين من العثور عليها."],
+
+  s10Kicker:["מה פתוח","ما هو مفتوح"],
+  s10Title:["מה עדיין ממתין לבירור","ما لا يزال بانتظار التوضيح"],
+  s10Sub:["נושאים שעלו בוובינר וטרם קיבלו מענה מלא.","مواضيع طُرحت في الندوة ولم تحصل على إجابة كاملة بعد."],
+  open1:["מספר בתי הספר העולים לגמר והקריטריונים לבחירה.","عدد المدارس المتأهلة للنهائي ومعايير الاختيار."],
+  open2:["התאמות לחינוך מיוחד, לכיתות תקשורת ולפערים בשכבות.","التعديلات للتربية الخاصة وفصول التواصل والفروق بين الصفوف."],
+  open3:["כניסה ישירה למטיפיק, שימוש בנייד והפעלת „ראש בראש”.","الدخول المباشر إلى Matific، استخدام الهاتف، وتشغيل «وجهاً لوجه»."],
+  open4:["למידה בכיתה או בבית, תדירות ותפעול מורים נוספים.","التعلّم في الصف أم البيت، التكرار وتشغيل معلمين إضافيين."],
+  open5:["זמינות ארגז הכלים, מכתב ההורים, המצגת והסרטונים.","توفر صندوق الأدوات ورسالة الوالدين والشرائح والفيديوهات."],
+  open6:["קישור קבוצת הוואטסאפ השלישית והמשך מענה על השאלות.","رابط مجموعة الواتساب الثالثة ومتابعة الرد على الأسئلة."],
+
+  s11Kicker:["צעדים ראשונים","خطوات أولى"],
+  s11Title:["המשימות שלנו","مهامنا"],
+  s11Sub:["סמנו מה כבר עשיתם — ההתקדמות נשמרת בדפדפן.","حددوا ما أنجزتموه — يُحفظ التقدم في المتصفح."],
+  chk1:["נרשמנו לאליפות דרך בית הספר הווירטואלי.","سجّلنا في البطولة عبر المدرسة الافتراضية."],
+  chk2:["ראינו את סרטוני ההדרכה לתלמידים.","شاهدنا الفيديوهات الإرشادية للطلاب."],
+  chk3:["אפשרנו לכלל תלמידי בית הספר להשתתף.","أتحنا لجميع طلاب المدرسة المشاركة."],
+  chk4:["הצגנו למורים את הכללים ואת הדשבורד.","عرضنا على المعلمين القواعد ولوحة المعلومات."],
+  chk5:["שמרנו על קשר עם מרכז התמיכה 6552*.","حافظنا على التواصل مع مركز الدعم 6552*."],
+  chkDone:["הושלמו","تم إنجاز"], chkOf:["מתוך 5","من 5"], reset:["איפוס","إعادة تعيين"],
+
+  s12Kicker:["בדיקת ידע","اختبار معرفة"],
+  s12Title:["חידון סיום","اختبار الختام"],
+  s12Sub:["בחרו תשובה ונבדוק מיד.","اختاروا إجابة وسنتحقق فوراً."],
+  q1:["מתי מתקיים סבב א׳?","متى تقام الجولة الأولى؟"],
+  q1a:["18–24.1.2027","18–24.1.2027"], q1b:["25.1–4.2.2027","25.1–4.2.2027"], q1c:["16.3.2027","16.3.2027"],
+  q2:["כמה כוכבים אפשר לצבור בשני הסבבים?","كم نجمة يمكن جمعها في الجولتين؟"],
+  q2a:["450","450"], q2b:["700","700"], q2c:["850","850"],
+  q3:["מי הנבחרת בגמר?","من هو منتخب النهائي؟"],
+  q3a:["4 תלמידים מכיתות ד׳–ו׳","4 طلاب من الصفوف ٤–٦"], q3b:["4 תלמידים מכל שכבה","4 طلاب من كل صف"], q3c:["כל תלמידי בית הספר","جميع طلاب المدرسة"],
+  q4:["מה אינו נספר בניקוד?","ما الذي لا يُحسب في النقاط؟"],
+  q4a:["כוכבי בונוס","نجوم المكافأة"], q4b:["מטבעות ויהלומים מעולם המפלצות","عملات وألماس من عالم الوحوش"], q4c:["כוכבים מסבב א׳","نجوم الجولة الأولى"],
+  correct:["נכון!","صحيح!"], wrong:["כמעט — נסו שוב.","تقريباً — حاولوا مجدداً."],
+  quizScore:["עניתם נכון על","أجبتم بشكل صحيح على"],
+
+  s13Kicker:["היעד הבא","الهدف التالي"],
+  s13Title:["בהצלחה!","بالتوفيق!"],
+  s13Sub:["אתגר הכוכבים — הירשמו עוד היום!","تحدي النجوم — سجّلوا اليوم!"],
+  finalLine:["כל הכוכבים שתלמיד צובר נספרים לזכות בית הספר. כל תלמיד יכול לתרום.","كل النجوم التي يجمعها الطالب تُحسب لصالح مدرسته. كل طالب يمكنه المساهمة."],
+  finalContact:["תמיכה: 6552*","الدعم: 6552*"],
+  sourceLabel:["לאתר הרשמי של משרד החינוך","إلى الموقع الرسمي لوزارة التعليم"],
+  creditLine:["נבנה מתוך תיעוד הוובינר „מרתון ישראל ריאלית – אליפויות המתמטיקה” · מציגה: רחל גבאי, מטח","أُعدّ من توثيق الندوة «ماراثون إسرائيل الواقعية – بطولات الرياضيات» · تقديم: راحيل جباي، متح"]
+};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function t(k){const v=I18N[k];return v?v[state.lang==='he'?0:1]:k}
+const state={lang:lsGet('mathWebinarLang')==='ar'?'ar':'he',idx:0,timeline:'tl1',step:'step1',gameTab:'core',pts:{a:250,b:450,bonus:150},checked:new Set(),quiz:{}};
+try{JSON.parse(lsGet('mathWebinarChecklist')||'[]').forEach(x=>state.checked.add(String(x)))}catch(e){}
+
+function renderCover(){
+return `<section class="slide cover" data-slide="cover"><div class="wrap cover-grid"><div>
+<span class="kicker">${t('coverKicker')}</span>
+<h1>${t('coverTitle1')}<span class="l2">${t('coverTitle2')}</span></h1>
+<p class="sub">${t('coverSub')}</p>
+<div class="meta"><span class="chip">🎓 ${t('chipGrades')}</span><span class="chip">📅 ${t('chipDates')}</span><span class="chip">🏛️ ${t('chipOrg')}</span></div>
+<div class="lang-choice"><span class="lang-label">${t('chooseLang')}</span><button type="button" class="lang-opt ${state.lang==='he'?'active':''}" data-set-lang="he">עברית</button><button type="button" class="lang-opt ${state.lang==='ar'?'active':''}" data-set-lang="ar">العربية</button></div>
+<div class="hero-actions"><button type="button" class="cta" data-go="1">${t('start')} <span>←</span></button><span class="hint">${t('coverHint')}</span></div>
+<div class="credit">🎓 ${t('coverCredit')}</div>
+</div><aside class="cover-art"><div class="score-orbit"><span class="ring"></span><span class="star">⭐</span><div class="big-num">850</div><div class="cap">${t('maxPoints')}</div></div><span class="floaty f1">📐</span><span class="floaty f2">🏆</span><span class="floaty f3">🧮</span><span class="floaty f4">✨</span></aside></div></section>`;}
+
+function renderOverview(){
+return `<section class="slide" data-slide="overview"><div class="wrap"><div class="section-head"><span class="kicker cyan">${t('s1Kicker')}</span><h2>${t('s1Title')}</h2><p class="sub">${t('s1Sub')}</p></div>
+<div class="grid g4">
+<div class="card"><span class="ic">🏁</span><h3>${t('ov1Title')}</h3><p>${t('ov1Text')}</p></div>
+<div class="card"><span class="ic">⭐</span><h3>${t('ov2Title')}</h3><p>${t('ov2Text')}</p></div>
+<div class="card"><span class="ic">🖥️</span><h3>${t('ov3Title')}</h3><p>${t('ov3Text')}</p></div>
+<div class="card"><span class="ic">👩‍🏫</span><h3>${t('ov4Title')}</h3><p>${t('ov4Text')}</p></div>
+</div>
+<div class="callout"><span class="co-ic">⚠️</span><span>${t('calloutEntry')}</span></div></div></section>`;}
+
+function renderTimeline(){
+const ks=['tl0','tl1','tl2','tl3','tl4'];
+return `<section class="slide" data-slide="timeline"><div class="wrap"><div class="section-head"><span class="kicker">${t('s2Kicker')}</span><h2>${t('s2Title')}</h2><p class="sub">${t('s2Sub')}</p></div>
+<div class="timeline" role="tablist">${ks.map(k=>`<button type="button" role="tab" aria-selected="${state.timeline===k}" class="tl-item ${state.timeline===k?'active':''}" data-tl="${k}"><span class="tl-date">${t(k+'date')}</span><span class="tl-dot"></span><span class="tl-title">${t(k+'title')}</span></button>`).join('')}</div>
+<div class="tl-detail card"><h3>${t(state.timeline+'title')}</h3><p>${t(state.timeline+'detail')}</p></div>
+<p class="tl-note">${t('tlNote')}</p></div></section>`;}
+
+function renderPoints(){
+const p=state.pts;
+return `<section class="slide" data-slide="points"><div class="wrap"><div class="section-head"><span class="kicker green">${t('s3Kicker')}</span><h2>${t('s3Title')}</h2><p class="sub">${t('s3Sub')}</p></div>
+<div class="calc-grid"><div class="card calc-card">
+<div class="calc-row"><label for="rangeA"><span>${t('lblA')}</span><span><b id="valA">${p.a}</b>/250</span></label><input id="rangeA" type="range" min="0" max="250" step="10" value="${p.a}" data-point="a"></div>
+<div class="calc-row"><label for="rangeB"><span>${t('lblB')}</span><span><b id="valB">${p.b}</b>/450</span></label><input id="rangeB" type="range" min="0" max="450" step="10" value="${p.b}" data-point="b"></div>
+<div class="calc-row"><label for="rangeBonus"><span>${t('lblBonus')}</span><span><b id="valBonus">${p.bonus}</b>/150</span></label><input id="rangeBonus" type="range" min="0" max="150" step="10" value="${p.bonus}" data-point="bonus"></div>
+<div class="total-box"><span class="label">${t('calcTotal')}</span><strong id="totalPoints">${p.a+p.b+p.bonus}</strong><span class="out">${t('calcOutOf')}</span></div>
+</div><div class="side-stack">
+<div class="mini-card"><h3>🌟 ${t('point1Title')}</h3><p>${t('point1Text')}</p></div>
+<div class="mini-card"><h3>🎁 ${t('point2Title')}</h3><p>${t('point2Text')}</p></div>
+<div class="mini-card"><h3>🏆 ${t('point3Title')}</h3><p>${t('point3Text')}</p></div>
+</div></div>
+<div class="callout"><span class="co-ic">🪙</span><span>${t('pointsWarn')}</span></div></div></section>`;}
+
+function renderRules(){
+const rs=['rule1','rule2','rule3','rule4'];
+return `<section class="slide" data-slide="rules"><div class="wrap"><div class="section-head"><span class="kicker pink">${t('s4Kicker')}</span><h2>${t('s4Title')}</h2><p class="sub">${t('s4Sub')}</p></div>
+<div class="acc">${rs.map((k,i)=>`<div class="acc-item"><button type="button" class="acc-btn" data-acc="${i}" aria-expanded="false"><span>${t(k+'Title')}</span><span class="plus">+</span></button><div class="acc-body">${t(k+'Text')}</div></div>`).join('')}</div></div></section>`;}
+
+function renderSteps(){
+const ks=['step1','step2','step3','step4'];
+const idx=ks.indexOf(state.step);
+return `<section class="slide" data-slide="steps"><div class="wrap"><div class="section-head"><span class="kicker cyan">${t('s5Kicker')}</span><h2>${t('s5Title')}</h2><p class="sub">${t('s5Sub')}</p></div>
+<div class="step-layout"><div class="steps-list">${ks.map((k,i)=>`<button type="button" class="step-card ${state.step===k?'active':''}" data-step="${k}"><span class="num">${i+1}</span><span>${t(k+'Title')}</span></button>`).join('')}</div>
+<div class="card step-detail"><div class="bigstep">${state.lang==='he'?'שלב':'الخطوة'} ${idx+1} / 4</div><h3>${t(state.step+'Title')}</h3><p>${t(state.step+'Text')}</p><div class="screen-dots">${ks.map((k,i)=>`<span class="${i===idx?'on':''}"></span>`).join('')}</div></div></div>
+<div class="callout cyan"><span class="co-ic">💡</span><span>${t('stepNote')}</span></div></div></section>`;}
+
+function renderGames(){
+const tab=state.gameTab;
+let inner='';
+if(tab==='core'){const ks=['game1','game2','game3','game4','game5'];const ics=['⚡','🏗️','🔢','🃏','🏠'];inner=`<div class="game-grid">${ks.map((k,i)=>`<div class="game-tile"><span class="gi">${ics[i]}</span><span>${t(k)}</span></div>`).join('')}</div>`;}
+else if(tab==='open'){const ks=['gameO1','gameO2','gameO3','gameO4'];const ics=['🧭','🌀','🏫','🧱'];inner=`<div class="game-grid">${ks.map((k,i)=>`<div class="game-tile"><span class="gi">${ics[i]}</span><span>${t(k)}</span></div>`).join('')}</div>`;}
+else{inner=`<div class="card"><h3>🌟 ${t('gameYoungTitle')}</h3><p>${t('gameYoungText')}</p></div>`;}
+return `<section class="slide" data-slide="games"><div class="wrap"><div class="section-head"><span class="kicker">${t('s6Kicker')}</span><h2>${t('s6Title')}</h2><p class="sub">${t('s6Sub')}</p></div>
+<div class="tabs">${[['core','gameTabCore'],['open','gameTabOpen'],['young','gameTabYoung']].map(([id,k])=>`<button type="button" class="tab-btn ${tab===id?'active':''}" data-gametab="${id}">${t(k)}</button>`).join('')}</div>${inner}</div></section>`;}
+
+function renderDashboard(){
+return `<section class="slide" data-slide="dashboard"><div class="wrap"><div class="section-head"><span class="kicker cyan">${t('s7Kicker')}</span><h2>${t('s7Title')}</h2><p class="sub">${t('s7Sub')}</p></div>
+<div class="dash-layout"><div class="mock-dash"><div class="mock-title">${t('dashCardTitle')}</div><div class="mock-stats">
+<div class="mock-stat"><b>404.45</b><span>${t('dashXp')}</span></div>
+<div class="mock-stat"><b>64</b><span>${t('dashRank')}</span></div>
+<div class="mock-stat"><b>44 / 220</b><span>${t('dashStudents')}</span></div>
+</div><p class="small" style="margin-top:12px">${t('dashNote')}</p></div>
+<div class="dash-notes"><div class="dash-note"><span class="dn">📊</span><span>${t('dashBullet1')}</span></div><div class="dash-note"><span class="dn">👀</span><span>${t('dashBullet2')}</span></div><div class="dash-note"><span class="dn">❓</span><span>${t('dashBullet3')}</span></div></div></div></div></section>`;}
+
+function renderToolbox(){
+return `<section class="slide" data-slide="toolbox"><div class="wrap"><div class="section-head"><span class="kicker green">${t('s8Kicker')}</span><h2>${t('s8Title')}</h2><p class="sub">${t('s8Sub')}</p></div>
+<div class="grid g2">
+<div class="card"><span class="ic">📱</span><h3>${t('tool1Title')}</h3><p>${t('tool1Text')}</p></div>
+<div class="card"><span class="ic">☎️</span><h3>${t('tool2Title')}</h3><p>${t('tool2Text')}</p></div>
+<div class="card"><span class="ic">🎬</span><h3>${t('tool3Title')}</h3><p>${t('tool3Text')}</p></div>
+<div class="card"><span class="ic">🧰</span><h3>${t('tool4Title')}</h3><p>${t('tool4Text')}</p></div>
+</div>
+<div class="callout cyan"><span class="co-ic">☁️</span><span>${t('toolRecording')}</span></div></div></section>`;}
+
+function renderQA(){
+const ks=['qa1','qa2','qa3','qa4','qa5','qa6'];
+return `<section class="slide" data-slide="qa"><div class="wrap"><div class="section-head"><span class="kicker pink">${t('s9Kicker')}</span><h2>${t('s9Title')}</h2><p class="sub">${t('s9Sub')}</p></div>
+<div class="qa-list">${ks.map(k=>`<details class="qa"><summary>${t(k+'Q')}</summary><div class="qa-a">${t(k+'A')}</div></details>`).join('')}</div></div></section>`;}
+
+function renderOpen(){
+const ks=['open1','open2','open3','open4','open5','open6'];
+return `<section class="slide" data-slide="open"><div class="wrap"><div class="section-head"><span class="kicker pink">${t('s10Kicker')}</span><h2>${t('s10Title')}</h2><p class="sub">${t('s10Sub')}</p></div>
+<div class="open-grid">${ks.map(k=>`<div class="open-item"><span class="oi">⚠</span><span>${t(k)}</span></div>`).join('')}</div></div></section>`;}
+
+function renderChecklist(){
+const ks=['chk1','chk2','chk3','chk4','chk5'];
+const n=state.checked.size,pct=Math.round(n/5*100);
+return `<section class="slide" data-slide="checklist"><div class="wrap"><div class="section-head"><span class="kicker green">${t('s11Kicker')}</span><h2>${t('s11Title')}</h2><p class="sub">${t('s11Sub')}</p></div>
+<div class="check-layout"><div class="check-list">${ks.map((k,i)=>`<button type="button" class="check-item ${state.checked.has(String(i))?'done':''}" data-check="${i}"><span class="box">✓</span><span>${t(k)}</span></button>`).join('')}</div>
+<aside class="card check-side"><div class="ring">${n}/5</div><p>${t('chkDone')} ${t('chkOf')}</p><div class="check-bar"><i style="width:${pct}%"></i></div><button type="button" class="reset-btn" data-reset="1">${t('reset')}</button></aside></div></div></section>`;}
+
+function renderQuiz(){
+const qs=[{id:'q1',opts:[['a',1],['b',0],['c',0]]},{id:'q2',opts:[['a',0],['b',1],['c',0]]},{id:'q3',opts:[['a',1],['b',0],['c',0]]},{id:'q4',opts:[['a',0],['b',1],['c',0]]}];
+const done=Object.values(state.quiz).filter(x=>x.ok).length;
+return `<section class="slide" data-slide="quiz"><div class="wrap"><div class="section-head"><span class="kicker cyan">${t('s12Kicker')}</span><h2>${t('s12Title')}</h2><p class="sub">${t('s12Sub')}</p></div>
+<div class="quiz-grid">${qs.map((q,idx)=>{const ans=state.quiz[q.id];return `<div class="qitem"><h3>${idx+1}. ${t(q.id)}</h3><div class="qopts">${q.opts.map(([o,ok])=>{let cls='';if(ans&&ans.opt===o)cls=ans.ok?'correct':'wrong';return `<button type="button" class="qopt ${cls}" data-q="${q.id}" data-opt="${o}" data-ok="${ok}">${t(q.id+o)}</button>`;}).join('')}</div>${ans?`<div class="qfeedback ${ans.ok?'ok':'no'}">${t(ans.ok?'correct':'wrong')}</div>`:''}</div>`;}).join('')}</div>
+<div class="quiz-score">${t('quizScore')} ${done}/4</div></div></section>`;}
+
+function renderFinal(){
+return `<section class="slide" data-slide="final"><div class="wrap final-wrap"><span class="kicker">${t('s13Kicker')}</span><div class="final-big">${t('s13Title')}</div><p class="sub">${t('s13Sub')}</p><p style="font-size:17px;line-height:1.6;margin:14px auto 0;max-width:62ch;color:#E9E4FF">${t('finalLine')}</p>
+<div class="final-links"><span class="final-link">☎️ ${t('finalContact')}</span><a class="final-link" href="https://pop.education.gov.il/tchumey_daat/global-subjects/realistic-israel/star-challenge/" target="_blank" rel="noopener">🌐 ${t('sourceLabel')}</a></div>
+<div class="final-credit">${t('creditLine')}</div></div></section>`;}
+
+const renderers=[renderCover,renderOverview,renderTimeline,renderPoints,renderRules,renderSteps,renderGames,renderDashboard,renderToolbox,renderQA,renderOpen,renderChecklist,renderQuiz,renderFinal];
+let slideEls=[];
+function applyStatic(){
+ document.documentElement.lang=state.lang; document.documentElement.dir='rtl'; document.body.dataset.lang=state.lang; document.title=t('docTitle');
+ document.getElementById('langBtn').textContent=state.lang==='he'?'العربية':'עברית';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+}
+function updatePoints(){
+ const a=document.getElementById('rangeA'),b=document.getElementById('rangeB'),bonus=document.getElementById('rangeBonus'); if(!a)return;
+ state.pts.a=Number(a.value); state.pts.b=Number(b.value); state.pts.bonus=Number(bonus.value);
+ document.getElementById('valA').textContent=a.value; document.getElementById('valB').textContent=b.value; document.getElementById('valBonus').textContent=bonus.value;
+ document.getElementById('totalPoints').textContent=Number(a.value)+Number(b.value)+Number(bonus.value);
+}
+function updateChrome(){
+ const total=renderers.length; document.getElementById('progress').style.width=String((state.idx+1)/total*100)+'%';
+ document.getElementById('pageNow').textContent=String(state.idx+1).padStart(2,'0'); document.getElementById('pageTotal').textContent=String(total);
+ document.getElementById('prevBtn').disabled=state.idx===0; document.getElementById('nextBtn').disabled=state.idx===total-1;
+}
+function renderDeck(){
+ document.getElementById('deck').innerHTML=renderers.map(fn=>fn()).join('');
+ slideEls=[...document.querySelectorAll('.slide')];
+ slideEls.forEach((el,i)=>el.classList.toggle('active',i===state.idx));
+ updateChrome(); updatePoints();
+}
+function showSlide(n){
+ state.idx=Math.max(0,Math.min(renderers.length-1,n));
+ slideEls.forEach((el,i)=>{el.classList.toggle('active',i===state.idx); if(i===state.idx)el.scrollTop=0;});
+ updateChrome();
+}
+function setLang(lang){state.lang=lang==='ar'?'ar':'he';lsSet('mathWebinarLang',state.lang);applyStatic();renderDeck();}
+function closeHelp(){document.getElementById('helpModal').hidden=true;}
+
+document.getElementById('deck').addEventListener('click',function(e){
+ const langEl=e.target.closest('[data-set-lang]'); if(langEl){setLang(langEl.dataset.setLang);return;}
+ const goEl=e.target.closest('[data-go]'); if(goEl){showSlide(state.idx+Number(goEl.dataset.go));return;}
+ const tl=e.target.closest('.tl-item'); if(tl){state.timeline=tl.dataset.tl;renderDeck();return;}
+ const acc=e.target.closest('.acc-btn'); if(acc){const it=acc.closest('.acc-item');it.classList.toggle('open');acc.setAttribute('aria-expanded',it.classList.contains('open')?'true':'false');return;}
+ const st=e.target.closest('.step-card'); if(st){state.step=st.dataset.step;renderDeck();return;}
+ const gtab=e.target.closest('[data-gametab]'); if(gtab){state.gameTab=gtab.dataset.gametab;renderDeck();return;}
+ const chk=e.target.closest('.check-item'); if(chk){const i=chk.dataset.check;if(state.checked.has(i))state.checked.delete(i);else state.checked.add(i);lsSet('mathWebinarChecklist',JSON.stringify([...state.checked]));renderDeck();return;}
+ const reset=e.target.closest('[data-reset]'); if(reset){state.checked.clear();lsSet('mathWebinarChecklist','[]');renderDeck();return;}
+ const q=e.target.closest('.qopt'); if(q){state.quiz[q.dataset.q]={opt:q.dataset.opt,ok:q.dataset.ok==='1'};renderDeck();return;}
+});
+document.getElementById('deck').addEventListener('input',function(e){
+ if(e.target&&e.target.matches&&e.target.matches('input[data-point]')){updatePoints();}
+});
+document.getElementById('langBtn').addEventListener('click',function(){setLang(state.lang==='he'?'ar':'he')});
+document.getElementById('helpBtn').addEventListener('click',function(){document.getElementById('helpModal').hidden=false});
+document.getElementById('helpClose').addEventListener('click',closeHelp);
+document.getElementById('helpModal').addEventListener('click',function(e){if(e.target===this)closeHelp()});
+document.getElementById('prevBtn').addEventListener('click',function(){showSlide(state.idx-1)});
+document.getElementById('nextBtn').addEventListener('click',function(){showSlide(state.idx+1)});
+window.addEventListener('keydown',function(e){
+ if(e.target&&e.target.matches&&e.target.matches('input,textarea,select'))return;
+ if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' '){e.preventDefault();showSlide(state.idx+1);}
+ else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();showSlide(state.idx-1);}
+ else if(e.key==='Home'){showSlide(0);} else if(e.key==='End'){showSlide(renderers.length-1);} else if(e.key==='Escape'){closeHelp();}
+});
+applyStatic(); renderDeck();
+</script>
+</body>
+</html>
