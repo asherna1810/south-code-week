@@ -287,6 +287,7 @@ const I18N = {
   coverHint:["14 שקופיות אינטראקטיביות","14 شريحة تفاعلية"],
   maxPoints:["מקסימום נקודות","الحد الأقصى للنقاط"],
   coverCredit:["מבוסס על הוובינר „מרתון ישראל ריאלית – אליפויות המתמטיקה” · מציגה: רחל גבאי","مبني على الندوة عبر الإنترنت «ماراثون إسرائيل الواقعية – بطولات الرياضيات» · تقديم: راحيل جباي"],
+  creatorLine:["יוצר המצגת: אשר נחמני · תקשוב מחוז דרום","منشئ العرض: عاشر نحمي · تكشوف منطقة الجنوب"],
 
   s1Kicker:["במבט מהיר","نظرة سريعة"],
   s1Title:["מה זה בעצם?","ما هو الأمر؟"],
@@ -473,6 +474,7 @@ return `<section class="slide cover" data-slide="cover"><div class="wrap cover-g
 <div class="lang-choice"><span class="lang-label">${t('chooseLang')}</span><button type="button" class="lang-opt ${state.lang==='he'?'active':''}" data-set-lang="he">עברית</button><button type="button" class="lang-opt ${state.lang==='ar'?'active':''}" data-set-lang="ar">العربية</button></div>
 <div class="hero-actions"><button type="button" class="cta" data-go="1">${t('start')} <span>←</span></button><a class="cta alt" href="https://my.edu.gov.il/skillz/15000" target="_blank" rel="noopener">🏆 ${t('joinChamp')} <span>↗</span></a><span class="hint">${t('coverHint')}</span></div>
 <div class="credit">🎓 ${t('coverCredit')}</div>
+<div class="credit">✍️ ${t('creatorLine')}</div>
 </div><aside class="cover-art"><div class="score-orbit"><span class="ring"></span><span class="star">⭐</span><div class="big-num">850</div><div class="cap">${t('maxPoints')}</div></div><span class="floaty f1">📐</span><span class="floaty f2">🏆</span><span class="floaty f3">🧮</span><span class="floaty f4">✨</span></aside></div></section>`;}
 
 function renderOverview(){
@@ -576,6 +578,7 @@ return `<section class="slide" data-slide="quiz"><div class="wrap"><div class="s
 function renderFinal(){
 return `<section class="slide" data-slide="final"><div class="wrap final-wrap"><span class="kicker">${t('s13Kicker')}</span><div class="final-big">${t('s13Title')}</div><p class="sub">${t('s13Sub')}</p><p style="font-size:17px;line-height:1.6;margin:14px auto 0;max-width:62ch;color:#E9E4FF">${t('finalLine')}</p>
 <div class="final-links"><a class="final-link gold" href="https://my.edu.gov.il/skillz/15000" target="_blank" rel="noopener">🏆 ${t('joinChamp')}</a><a class="final-link" href="https://chat.whatsapp.com/GuvDiJnSfMzE2JQtXXd34b?s=cl&p=i&iam=2" target="_blank" rel="noopener">💬 ${t('waLabel')}</a><span class="final-link">☎️ ${t('finalContact')}</span><a class="final-link" href="https://pop.education.gov.il/tchumey_daat/global-subjects/realistic-israel/star-challenge/" target="_blank" rel="noopener">🌐 ${t('sourceLabel')}</a></div>
+<div class="final-credit" style="margin-top:12px;color:#E8E2FF;font-weight:800;font-size:14px">✍️ ${t('creatorLine')}</div>
 <div class="final-credit">${t('creditLine')}</div></div></section>`;}
 
 const renderers=[renderCover,renderOverview,renderTimeline,renderPoints,renderRules,renderSteps,renderGames,renderDashboard,renderToolbox,renderQA,renderOpen,renderChecklist,renderQuiz,renderFinal];
