@@ -80,6 +80,9 @@ h3{font-size:clamp(18px,1.6vw,23px);font-weight:900;margin:0 0 5px}
 .hero-actions{display:flex;align-items:center;gap:13px;margin-top:9px;flex-wrap:wrap}
 .cta{height:52px;padding:0 25px;border-radius:16px;border:0;background:linear-gradient(135deg,var(--pink),#B23BFF);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 16px 34px -14px rgba(236,72,153,.9);transition:.15s}
 .cta:hover{transform:translateY(-2px)}
+.cta.alt{background:linear-gradient(135deg,var(--gold),#FF9F1C);color:#231500;box-shadow:0 16px 34px -14px rgba(255,180,40,.85);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.cta.alt:hover{transform:translateY(-2px)}
+.cta.sm{height:46px;padding:0 20px;font-size:15.5px;border-radius:14px}
 .hint{font-size:12.5px;color:var(--muted)}
 .cover-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px}
 .score-orbit{width:min(330px,88%);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid rgba(255,210,74,.45);background:radial-gradient(circle at 50% 35%,rgba(255,210,74,.19),rgba(139,92,246,.14) 55%,rgba(255,255,255,.035) 100%);box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 80px rgba(255,210,74,.14),inset 0 0 40px rgba(255,255,255,.06);position:relative}
@@ -193,6 +196,8 @@ details.qa .qa-a{padding:0 17px 15px;color:var(--muted);font-size:15px;line-heig
 .final-links{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0 10px}
 .final-link{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-weight:800;font-size:14px}
 .final-link:hover{background:rgba(255,255,255,.14)}
+.final-link.gold{background:linear-gradient(135deg,var(--gold),#FF9F1C);color:#231500;border-color:transparent;box-shadow:0 10px 26px -12px rgba(255,180,40,.8)}
+.final-link.gold:hover{background:linear-gradient(135deg,#FFE07A,#FFB040)}
 .final-credit{margin-top:22px;color:var(--muted);font-size:13px;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);background:#211a57;border:1px solid rgba(255,255,255,.25);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:.22s;z-index:250}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -275,6 +280,8 @@ const I18N = {
   chipOrg:["משרד החינוך","وزارة التعليم"],
   chooseLang:["שפת המצגת","لغة العرض"],
   start:["מתחילים","نبدأ"],
+  joinChamp:["כניסה ישירה לאליפות","الدخول المباشر إلى البطولة"],
+  joinChampHint:["נפתח באתר משרד החינוך","يُفتح في موقع وزارة التعليم"],
   coverHint:["14 שקופיות אינטראקטיביות","14 شريحة تفاعلية"],
   maxPoints:["מקסימום נקודות","الحد الأقصى للنقاط"],
   coverCredit:["מבוסס על הוובינר „מרתון ישראל ריאלית – אליפויות המתמטיקה” · מציגה: רחל גבאי","مبني على الندوة عبر الإنترنت «ماراثون إسرائيل الواقعية – بطولات الرياضيات» · تقديم: راحيل جباي"],
@@ -460,7 +467,7 @@ return `<section class="slide cover" data-slide="cover"><div class="wrap cover-g
 <p class="sub">${t('coverSub')}</p>
 <div class="meta"><span class="chip">🎓 ${t('chipGrades')}</span><span class="chip">📅 ${t('chipDates')}</span><span class="chip">🏛️ ${t('chipOrg')}</span></div>
 <div class="lang-choice"><span class="lang-label">${t('chooseLang')}</span><button type="button" class="lang-opt ${state.lang==='he'?'active':''}" data-set-lang="he">עברית</button><button type="button" class="lang-opt ${state.lang==='ar'?'active':''}" data-set-lang="ar">العربية</button></div>
-<div class="hero-actions"><button type="button" class="cta" data-go="1">${t('start')} <span>←</span></button><span class="hint">${t('coverHint')}</span></div>
+<div class="hero-actions"><button type="button" class="cta" data-go="1">${t('start')} <span>←</span></button><a class="cta alt" href="https://my.edu.gov.il/skillz/15000" target="_blank" rel="noopener">🏆 ${t('joinChamp')} <span>↗</span></a><span class="hint">${t('coverHint')}</span></div>
 <div class="credit">🎓 ${t('coverCredit')}</div>
 </div><aside class="cover-art"><div class="score-orbit"><span class="ring"></span><span class="star">⭐</span><div class="big-num">850</div><div class="cap">${t('maxPoints')}</div></div><span class="floaty f1">📐</span><span class="floaty f2">🏆</span><span class="floaty f3">🧮</span><span class="floaty f4">✨</span></aside></div></section>`;}
 
@@ -507,7 +514,8 @@ const idx=ks.indexOf(state.step);
 return `<section class="slide" data-slide="steps"><div class="wrap"><div class="section-head"><span class="kicker cyan">${t('s5Kicker')}</span><h2>${t('s5Title')}</h2><p class="sub">${t('s5Sub')}</p></div>
 <div class="step-layout"><div class="steps-list">${ks.map((k,i)=>`<button type="button" class="step-card ${state.step===k?'active':''}" data-step="${k}"><span class="num">${i+1}</span><span>${t(k+'Title')}</span></button>`).join('')}</div>
 <div class="card step-detail"><div class="bigstep">${state.lang==='he'?'שלב':'الخطوة'} ${idx+1} / 4</div><h3>${t(state.step+'Title')}</h3><p>${t(state.step+'Text')}</p><div class="screen-dots">${ks.map((k,i)=>`<span class="${i===idx?'on':''}"></span>`).join('')}</div></div></div>
-<div class="callout cyan"><span class="co-ic">💡</span><span>${t('stepNote')}</span></div></div></section>`;}
+<div class="callout cyan"><span class="co-ic">💡</span><span>${t('stepNote')}</span></div>
+<div class="hero-actions" style="justify-content:center;margin-top:14px"><a class="cta alt sm" href="https://my.edu.gov.il/skillz/15000" target="_blank" rel="noopener">🏆 ${t('joinChamp')} <span>↗</span></a><span class="hint">${t('joinChampHint')}</span></div></div></section>`;}
 
 function renderGames(){
 const tab=state.gameTab;
@@ -563,7 +571,7 @@ return `<section class="slide" data-slide="quiz"><div class="wrap"><div class="s
 
 function renderFinal(){
 return `<section class="slide" data-slide="final"><div class="wrap final-wrap"><span class="kicker">${t('s13Kicker')}</span><div class="final-big">${t('s13Title')}</div><p class="sub">${t('s13Sub')}</p><p style="font-size:17px;line-height:1.6;margin:14px auto 0;max-width:62ch;color:#E9E4FF">${t('finalLine')}</p>
-<div class="final-links"><span class="final-link">☎️ ${t('finalContact')}</span><a class="final-link" href="https://pop.education.gov.il/tchumey_daat/global-subjects/realistic-israel/star-challenge/" target="_blank" rel="noopener">🌐 ${t('sourceLabel')}</a></div>
+<div class="final-links"><a class="final-link gold" href="https://my.edu.gov.il/skillz/15000" target="_blank" rel="noopener">🏆 ${t('joinChamp')}</a><span class="final-link">☎️ ${t('finalContact')}</span><a class="final-link" href="https://pop.education.gov.il/tchumey_daat/global-subjects/realistic-israel/star-challenge/" target="_blank" rel="noopener">🌐 ${t('sourceLabel')}</a></div>
 <div class="final-credit">${t('creditLine')}</div></div></section>`;}
 
 const renderers=[renderCover,renderOverview,renderTimeline,renderPoints,renderRules,renderSteps,renderGames,renderDashboard,renderToolbox,renderQA,renderOpen,renderChecklist,renderQuiz,renderFinal];
