@@ -196,6 +196,8 @@ details.qa .qa-a{padding:0 17px 15px;color:var(--muted);font-size:15px;line-heig
 .final-links{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0 10px}
 .final-link{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-weight:800;font-size:14px}
 .final-link:hover{background:rgba(255,255,255,.14)}
+.wa-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;box-shadow:0 8px 22px -12px rgba(37,211,102,.9)}
+.wa-link:hover{filter:brightness(1.08)}
 .final-link.gold{background:linear-gradient(135deg,var(--gold),#FF9F1C);color:#231500;border-color:transparent;box-shadow:0 10px 26px -12px rgba(255,180,40,.8)}
 .final-link.gold:hover{background:linear-gradient(135deg,#FFE07A,#FFB040)}
 .final-credit{margin-top:22px;color:var(--muted);font-size:13px;line-height:1.6}
@@ -387,7 +389,9 @@ const I18N = {
   s8Title:["ארגז הכלים והתמיכה","صندوق الأدوات والدعم"],
   s8Sub:["מה זמין לכם, ומה עדיין בדרך.","ما المتاح لكم، وما لا يزال قيد الإعداد."],
   tool1Title:["קבוצת וואטסאפ למורים","مجموعة واتساب للمعلمين"],
-  tool1Text:["הקבוצות שהוצגו היו מלאות; הודיעה שתיפתח קבוצה שלישית, והקישור עדיין לא נשלח לפני היציאה.","المجموعات المعروضة كانت ممتلئة؛ أُعلن عن فتح مجموعة ثالثة، ولم يُرسل الرابط بعد."],
+  tool1Text:["הקבוצות שהוצגו בוובינר היו מלאות; הקבוצה השלישית פתוחה כעת להצטרפות.","المجموعات المعروضة في الندوة كانت ممتلئة؛ المجموعة الثالثة مفتوحة الآن للتسجيل."],
+  tool1Link:["להצטרפות לקבוצת המורים בוואטסאפ","الانضمام إلى مجموعة المعلمين في واتساب"],
+  waLabel:["קבוצת המורים בוואטסאפ","مجموعة المعلمين في واتساب"],
   tool2Title:["מרכז תמיכה 6552*","مركز الدعم 6552*"],
   tool2Text:["לשאלות ותקלות: התקשרו למספר 6552*.","للأسئلة والأعطال: اتصلوا بالرقم 6552*."],
   tool3Title:["סרטוני הדרכה לתלמידים","فيديوهات إرشادية للطلاب"],
@@ -420,7 +424,7 @@ const I18N = {
   open3:["כניסה ישירה למטיפיק, שימוש בנייד והפעלת „ראש בראש”.","الدخول المباشر إلى Matific، استخدام الهاتف، وتشغيل «وجهاً لوجه»."],
   open4:["למידה בכיתה או בבית, תדירות ותפעול מורים נוספים.","التعلّم في الصف أم البيت، التكرار وتشغيل معلمين إضافيين."],
   open5:["זמינות ארגז הכלים, מכתב ההורים, המצגת והסרטונים.","توفر صندوق الأدوات ورسالة الوالدين والشرائح والفيديوهات."],
-  open6:["קישור קבוצת הוואטסאפ השלישית והמשך מענה על השאלות.","رابط مجموعة الواتساب الثالثة ومتابعة الرد على الأسئلة."],
+  open6:["המשך מענה על השאלות שלא נענו בוובינר.","متابعة الرد على الأسئلة التي لم تُجب عليها الندوة."],
 
   s11Kicker:["צעדים ראשונים","خطوات أولى"],
   s11Title:["המשימות שלנו","مهامنا"],
@@ -538,7 +542,7 @@ return `<section class="slide" data-slide="dashboard"><div class="wrap"><div cla
 function renderToolbox(){
 return `<section class="slide" data-slide="toolbox"><div class="wrap"><div class="section-head"><span class="kicker green">${t('s8Kicker')}</span><h2>${t('s8Title')}</h2><p class="sub">${t('s8Sub')}</p></div>
 <div class="grid g2">
-<div class="card"><span class="ic">📱</span><h3>${t('tool1Title')}</h3><p>${t('tool1Text')}</p></div>
+<div class="card"><span class="ic">📱</span><h3>${t('tool1Title')}</h3><p>${t('tool1Text')}</p><a class="wa-link" href="https://chat.whatsapp.com/GuvDiJnSfMzE2JQtXXd34b?s=cl&p=i&iam=2" target="_blank" rel="noopener">💬 ${t('tool1Link')} <span>↗</span></a></div>
 <div class="card"><span class="ic">☎️</span><h3>${t('tool2Title')}</h3><p>${t('tool2Text')}</p></div>
 <div class="card"><span class="ic">🎬</span><h3>${t('tool3Title')}</h3><p>${t('tool3Text')}</p></div>
 <div class="card"><span class="ic">🧰</span><h3>${t('tool4Title')}</h3><p>${t('tool4Text')}</p></div>
@@ -571,7 +575,7 @@ return `<section class="slide" data-slide="quiz"><div class="wrap"><div class="s
 
 function renderFinal(){
 return `<section class="slide" data-slide="final"><div class="wrap final-wrap"><span class="kicker">${t('s13Kicker')}</span><div class="final-big">${t('s13Title')}</div><p class="sub">${t('s13Sub')}</p><p style="font-size:17px;line-height:1.6;margin:14px auto 0;max-width:62ch;color:#E9E4FF">${t('finalLine')}</p>
-<div class="final-links"><a class="final-link gold" href="https://my.edu.gov.il/skillz/15000" target="_blank" rel="noopener">🏆 ${t('joinChamp')}</a><span class="final-link">☎️ ${t('finalContact')}</span><a class="final-link" href="https://pop.education.gov.il/tchumey_daat/global-subjects/realistic-israel/star-challenge/" target="_blank" rel="noopener">🌐 ${t('sourceLabel')}</a></div>
+<div class="final-links"><a class="final-link gold" href="https://my.edu.gov.il/skillz/15000" target="_blank" rel="noopener">🏆 ${t('joinChamp')}</a><a class="final-link" href="https://chat.whatsapp.com/GuvDiJnSfMzE2JQtXXd34b?s=cl&p=i&iam=2" target="_blank" rel="noopener">💬 ${t('waLabel')}</a><span class="final-link">☎️ ${t('finalContact')}</span><a class="final-link" href="https://pop.education.gov.il/tchumey_daat/global-subjects/realistic-israel/star-challenge/" target="_blank" rel="noopener">🌐 ${t('sourceLabel')}</a></div>
 <div class="final-credit">${t('creditLine')}</div></div></section>`;}
 
 const renderers=[renderCover,renderOverview,renderTimeline,renderPoints,renderRules,renderSteps,renderGames,renderDashboard,renderToolbox,renderQA,renderOpen,renderChecklist,renderQuiz,renderFinal];
