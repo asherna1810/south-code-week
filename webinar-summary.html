@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a2945">
+<title>מרתון ישראל ריאלית — יוצאים לדרך | סיכום הוובינר</title>
+<meta name="description" content="מצגת אינטראקטיבית דו־לשונית המסכמת את הוובינר למנהלות, מנהלים, מפקחות ומפקחים — מרתון ישראל ריאלית, 22.12.2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box}
+:root{
+  --navy:#0a2945; --navy-2:#123e63; --navy-3:#1b527d; --teal:#0f766e; --teal-2:#0a5d56;
+  --gold:#e6a93b; --gold-2:#c58a1f; --paper:#f5f1e8; --paper-2:#ece5d7; --card:#ffffff;
+  --ink:#132f49; --muted:#5c6e80; --line:rgba(10,41,69,.12); --line-2:rgba(10,41,69,.08);
+  --success:#137a54; --danger:#b42318; --warning:#9a6700;
+  --shadow:0 18px 55px rgba(8,35,60,.14); --shadow-2:0 8px 24px rgba(8,35,60,.10);
+  --r:22px; --r-sm:14px;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:"Assistant","Rubik","Segoe UI",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 85% -5%, rgba(15,118,110,.12), transparent 60%),
+    radial-gradient(760px 520px at 8% 12%, rgba(230,169,59,.14), transparent 62%),
+    linear-gradient(180deg,#f8f5ee 0%,#f1ece1 100%);
+  background-attachment:fixed;
+}
+html[lang="ar"] body{font-family:"Noto Kufi Arabic","Dubai","Segoe UI",Tahoma,Arial,sans-serif; letter-spacing:0}
+button{font:inherit; cursor:pointer}
+a{color:var(--teal-2)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(230,169,59,.85); outline-offset:3px}
+.hidden{display:none !important}
+
+.app-shell{max-width:1280px; margin:0 auto; padding:16px 20px 60px}
+.topbar{
+  position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  margin:0 -8px 18px; padding:10px 14px; border:1px solid rgba(255,255,255,.8); border-radius:18px;
+  background:rgba(255,255,255,.86); backdrop-filter:blur(14px); box-shadow:0 8px 26px rgba(10,41,69,.08)
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:190px; flex:1 1 220px}
+.brand img{height:38px; width:auto; max-width:132px; object-fit:contain; display:block}
+.brand .brand-text{display:flex; flex-direction:column; line-height:1.15}
+.brand strong{font-size:15px; color:var(--navy)}
+.brand small{font-size:12px; color:var(--muted)}
+.tabs{display:flex; gap:4px; padding:4px; background:#e9e3d6; border-radius:14px; flex-wrap:wrap}
+.tab{border:0; background:transparent; color:#35516a; padding:8px 14px; border-radius:10px; font-weight:700; font-size:14px; transition:.2s}
+.tab.active{background:var(--navy); color:#fff; box-shadow:0 5px 14px rgba(10,41,69,.25)}
+.tab:hover:not(.active){background:rgba(255,255,255,.7)}
+.top-actions{display:flex; align-items:center; gap:8px; margin-inline-start:auto; flex-wrap:wrap}
+.lang-switch{display:flex; gap:2px; padding:3px; background:#e9e3d6; border-radius:12px}
+.lang-btn{border:0; background:transparent; padding:7px 10px; border-radius:9px; font-weight:800; font-size:13px; color:#476178}
+.lang-btn.active{background:#fff; color:var(--navy); box-shadow:0 3px 10px rgba(10,41,69,.12)}
+.icon-btn{border:1px solid var(--line); background:#fff; color:var(--navy); padding:8px 12px; border-radius:11px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:6px}
+.icon-btn:hover{background:#f7f4ec}
+.icon-btn.dark{background:var(--navy); color:#fff; border-color:var(--navy)}
+
+.view{display:none; animation:fadeIn .35s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+
+/* Deck */
+.deck-wrap{position:relative}
+.slide-card{position:relative; overflow:hidden; border-radius:30px; border:1px solid rgba(255,255,255,.9); background:linear-gradient(155deg,#fff 0%,#fcfaf5 70%,#f8f3e8 100%); box-shadow:var(--shadow); min-height:620px; padding:42px 48px 30px; display:none; flex-direction:column; animation:slideIn .35s ease}
+.slide-card.active{display:flex}
+@keyframes slideIn{from{opacity:0; transform:translateX(-14px)}to{opacity:1; transform:none}}
+.slide-head{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:8px}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; color:var(--teal-2); font-weight:800; font-size:14px; letter-spacing:.2px}
+.eyebrow::before{content:""; width:22px; height:3px; border-radius:99px; background:var(--gold)}
+.slide-no{font-size:13px; font-weight:800; color:#8a97a3; background:rgba(10,41,69,.06); padding:6px 10px; border-radius:99px; white-space:nowrap}
+.slide h2{margin:10px 0 12px; font-size:clamp(30px,4.1vw,52px); line-height:1.06; letter-spacing:-.5px; color:var(--navy)}
+html[lang="ar"] .slide h2{letter-spacing:0; line-height:1.25}
+.slide-lead{margin:0; max-width:900px; font-size:clamp(17px,1.8vw,21px); line-height:1.45; color:#3f566b}
+.slide-body{flex:1; margin-top:26px}
+.slide-note{margin-top:24px; display:flex; gap:10px; align-items:flex-start; padding:12px 16px; border-radius:14px; background:linear-gradient(90deg,rgba(230,169,59,.15),rgba(230,169,59,.04)); border-inline-start:4px solid var(--gold); color:#57421b; font-size:14.5px; line-height:1.45}
+.slide-note::before{content:"✦"; color:var(--gold-2); font-size:15px; line-height:1.4}
+.slide-footer{display:flex; justify-content:space-between; align-items:center; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line-2); color:#82909d; font-size:12px}
+
+/* Cover */
+.layout-cover{background:linear-gradient(135deg,#071c31 0%,#0c3152 48%,#0d5963 100%); color:#fff; border-color:rgba(255,255,255,.12); padding-top:56px}
+.layout-cover::before{content:""; position:absolute; width:540px; height:540px; border-radius:50%; border:1px solid rgba(230,169,59,.35); inset-inline-end:-170px; top:-170px; box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 95px rgba(255,255,255,.018)}
+.layout-cover::after{content:""; position:absolute; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle,rgba(15,118,110,.55),transparent 65%); inset-inline-start:-90px; bottom:-110px}
+.layout-cover .slide-head,.layout-cover .slide-lead,.layout-cover .slide-body,.layout-cover .slide-note,.layout-cover .slide-footer{position:relative; z-index:1}
+.layout-cover .eyebrow{color:#f4c563}.layout-cover .eyebrow::before{background:#f4c563}
+.layout-cover h2{max-width:900px; font-size:clamp(46px,7vw,86px); color:#fff; line-height:1.02; letter-spacing:-1.5px; margin-top:22px}
+html[lang="ar"] .layout-cover h2{line-height:1.2; letter-spacing:0}
+.layout-cover .slide-lead{font-size:clamp(20px,2.1vw,27px); color:#dce9f2; max-width:780px}
+.layout-cover .slide-no{color:#dce9f2; background:rgba(255,255,255,.1)}
+.layout-cover .slide-note{background:rgba(255,255,255,.09); color:#eef4f8; border-color:rgba(244,197,99,.8)}
+.layout-cover .slide-footer{color:#a9c0d2; border-color:rgba(255,255,255,.14)}
+.cover-chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:32px; max-width:850px}
+.cover-chip{padding:9px 14px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); border-radius:999px; font-weight:700; font-size:14px; color:#f2f7fb}
+.cover-meta{display:flex; gap:28px; flex-wrap:wrap; margin-top:auto; padding-top:38px}
+.cover-meta div{display:flex; flex-direction:column; gap:4px}
+.cover-meta b{font-size:24px; color:#fff}
+.cover-meta span{font-size:13px; color:#b8cedd}
+
+/* Statement */
+.layout-statement .slide-body{display:flex; flex-direction:column; justify-content:center}
+.statement-card{background:linear-gradient(135deg,var(--navy),#164b75); color:#fff; border-radius:24px; padding:34px 38px; box-shadow:var(--shadow-2); position:relative; overflow:hidden}
+.statement-card::after{content:"“"; position:absolute; inset-inline-end:22px; top:-22px; font-family:Georgia,serif; font-size:190px; color:rgba(255,255,255,.07); line-height:1}
+.statement-card p{margin:0; font-size:clamp(21px,2.4vw,30px); line-height:1.35; font-weight:700; max-width:900px; position:relative; z-index:1}
+.statement-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px}
+.statement-grid .item{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px}
+.item-k{font-weight:800; color:var(--navy); font-size:17px; margin-bottom:5px}
+.item-v{color:#52677b; line-height:1.45; font-size:14.5px}
+
+/* Pillars */
+.layout-pillars .items{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px}
+.layout-pillars .item{background:linear-gradient(180deg,#fff,#fbf8f1); border:1px solid var(--line); border-radius:20px; padding:24px 22px; position:relative; overflow:hidden; transition:.25s; min-height:150px}
+.layout-pillars .item:hover{transform:translateY(-4px); box-shadow:var(--shadow-2); border-color:rgba(15,118,110,.3)}
+.layout-pillars .item::before{content:""; position:absolute; top:0; inset-inline:0; height:4px; background:linear-gradient(90deg,var(--teal),var(--gold))}
+.layout-pillars .item-k{font-size:21px; color:var(--navy); margin-bottom:8px}
+.layout-pillars .item-v{font-size:15px}
+.layout-pillars .items.cols-5{grid-template-columns:repeat(5,1fr)}
+.layout-pillars .items.cols-5 .item{padding:20px 18px}
+.layout-pillars .items.cols-5 .item-k{font-size:18px}
+
+/* Split */
+.layout-split .slide-body{display:grid; grid-template-columns:.9fr 1.1fr; gap:30px; align-items:start}
+.layout-split .side-art{background:linear-gradient(145deg,#0e3556,#0d6a68); color:#fff; border-radius:24px; padding:28px; min-height:290px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between}
+.layout-split .side-art::after{content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.18); border-radius:50%; inset-inline-end:-70px; bottom:-80px; box-shadow:0 0 0 30px rgba(255,255,255,.04)}
+.side-art .big-idea{font-size:clamp(25px,2.6vw,36px); line-height:1.22; font-weight:800; max-width:420px; position:relative; z-index:1}
+.side-art .art-tag{font-size:13px; color:#b8d9d3; font-weight:700; position:relative; z-index:1}
+.layout-split .items{display:flex; flex-direction:column; gap:12px}
+.layout-split .item{display:grid; grid-template-columns:auto 1fr; gap:14px; padding:16px 18px; background:#fff; border:1px solid var(--line); border-radius:17px; align-items:start}
+.layout-split .item-k{font-size:16px; margin:0; white-space:nowrap; color:var(--teal-2)}
+.layout-split .item-v{font-size:14.5px}
+
+/* Flow */
+.layout-flow .items{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; align-items:stretch}
+.layout-flow .item{position:relative; background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px 20px 20px; min-height:185px}
+.layout-flow .item::before{content:""; position:absolute; top:-1px; inset-inline-start:22px; width:46px; height:5px; border-radius:0 0 8px 8px; background:var(--gold)}
+.layout-flow .item:not(:last-child)::after{content:"←"; position:absolute; top:44px; inset-inline-end:-16px; width:28px; height:28px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; z-index:2; box-shadow:0 4px 12px rgba(10,41,69,.25)}
+.layout-flow .item-k{font-size:28px; line-height:1; color:var(--gold-2); margin-bottom:14px; font-weight:900}
+.layout-flow .item-v{font-size:15.5px; line-height:1.5}
+.layout-flow .items.steps-6{grid-template-columns:repeat(3,1fr)}
+.layout-flow .items.steps-6 .item{min-height:160px}
+
+/* Metrics */
+.layout-metrics .items{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+.layout-metrics .item{border-radius:22px; padding:24px; background:linear-gradient(145deg,#fff,#faf6ed); border:1px solid var(--line); position:relative; overflow:hidden}
+.layout-metrics .item:nth-child(odd){background:linear-gradient(145deg,#f2fbf8,#fff)}
+.layout-metrics .item-k{font-size:clamp(40px,5vw,64px); font-weight:900; color:var(--teal-2); line-height:1; margin-bottom:10px; letter-spacing:-1px}
+.layout-metrics .item:nth-child(even) .item-k{color:var(--gold-2)}
+.layout-metrics .item-v{font-size:16px; line-height:1.45; color:#40586c}
+
+/* Cards */
+.layout-cards .items{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.layout-cards .item{background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 19px; min-height:135px; transition:.2s}
+.layout-cards .item:hover{box-shadow:var(--shadow-2); transform:translateY(-2px)}
+.layout-cards .item-k{font-size:18px; color:var(--navy); margin-bottom:7px}
+.layout-cards .item-v{font-size:14.5px}
+
+/* Key-value */
+.layout-keyvalue .items{display:flex; flex-direction:column; gap:12px}
+.layout-keyvalue .item{display:grid; grid-template-columns:180px 1fr; gap:20px; align-items:start; background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 22px}
+.layout-keyvalue .item-k{font-weight:800; color:var(--teal-2); font-size:17px}
+.layout-keyvalue .item-v{font-size:16px; line-height:1.5; color:#3d5569}
+
+/* Timeline */
+.layout-timeline .timeline-wrap{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:22px; align-items:start}
+.tl-rail{display:flex; flex-direction:column; gap:7px; max-height:390px; overflow:auto; padding-inline-end:6px}
+.tl-btn{display:grid; grid-template-columns:96px 1fr; text-align:start; gap:14px; align-items:center; border:1px solid var(--line); background:#fff; border-radius:14px; padding:12px 14px; transition:.2s}
+.tl-btn:hover{border-color:rgba(15,118,110,.35); transform:translateX(-2px)}
+.tl-btn.active{background:var(--navy); color:#fff; border-color:var(--navy); box-shadow:0 10px 22px rgba(10,41,69,.2)}
+.tl-date{font-weight:900; color:var(--teal-2); font-size:15px}
+.tl-btn.active .tl-date{color:#f4c563}
+.tl-short{font-size:14px; color:#51687b; line-height:1.3}
+.tl-btn.active .tl-short{color:#e5eff6}
+.tl-detail{background:linear-gradient(150deg,var(--navy),#124b73); color:#fff; border-radius:22px; padding:26px; min-height:260px; position:sticky; top:94px; overflow:hidden}
+.tl-detail::after{content:""; position:absolute; width:190px; height:190px; border:1px solid rgba(244,197,99,.28); border-radius:50%; inset-inline-end:-70px; bottom:-80px}
+.tl-detail .tl-big{font-size:32px; font-weight:900; color:#f4c563; margin-bottom:16px; position:relative; z-index:1}
+.tl-detail .tl-text{font-size:18px; line-height:1.55; position:relative; z-index:1}
+.tl-detail .tl-hint{font-size:12px; color:#a9c5d7; margin-top:20px; position:relative; z-index:1}
+
+/* Roles */
+.layout-roles .items{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.layout-roles .item{background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 18px; position:relative}
+.layout-roles .item::before{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--gold); margin-bottom:14px; box-shadow:0 0 0 5px rgba(230,169,59,.15)}
+.layout-roles .item-k{font-size:17px; color:var(--navy); margin-bottom:6px}
+.layout-roles .item-v{font-size:14.5px}
+
+/* Closing */
+.layout-closing{background:linear-gradient(135deg,#0b2d4d,#0e4d65 60%,#0b6a66); color:#fff}
+.layout-closing .eyebrow{color:#f4c563}.layout-closing .eyebrow::before{background:#f4c563}
+.layout-closing h2{color:#fff}
+.layout-closing .slide-lead{color:#d9e7f0}
+.layout-closing .slide-no{background:rgba(255,255,255,.1); color:#dceaf3}
+.layout-closing .items{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.layout-closing .item{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.22); border-radius:20px; padding:24px 22px; backdrop-filter:blur(6px)}
+.layout-closing .item-k{font-size:24px; color:#f4c563; margin-bottom:10px}
+.layout-closing .item-v{font-size:17px; line-height:1.5; color:#eff6fa}
+.layout-closing .slide-note{background:rgba(255,255,255,.08); color:#e6f0f5; border-color:#f4c563}
+.layout-closing .slide-footer{color:#b6cedc; border-color:rgba(255,255,255,.14)}
+
+/* Deck controls */
+.deck-controls{display:flex; justify-content:center; align-items:center; gap:10px; margin-top:16px; flex-wrap:wrap}
+.nav-btn{border:0; background:var(--navy); color:#fff; border-radius:13px; padding:11px 18px; font-weight:800; font-size:14px; box-shadow:0 7px 16px rgba(10,41,69,.22)}
+.nav-btn:hover{background:#154d77}
+.nav-btn.secondary{background:#fff; color:var(--navy); border:1px solid var(--line); box-shadow:none}
+.nav-btn:disabled{opacity:.35; cursor:not-allowed}
+.deck-progress{display:flex; align-items:center; gap:10px; min-width:200px; justify-content:center}
+.progress-track{width:180px; height:6px; background:#ded6c5; border-radius:99px; overflow:hidden}
+.progress-bar{height:100%; width:5%; background:linear-gradient(90deg,var(--teal),var(--gold)); border-radius:99px; transition:.35s}
+.deck-count{font-weight:800; font-size:13px; color:#6d7e8f}
+.deck-hint{width:100%; text-align:center; font-size:12px; color:#99a5b1; margin-top:2px}
+
+/* Overlay */
+.overlay{position:fixed; inset:0; background:rgba(5,22,38,.78); backdrop-filter:blur(8px); z-index:200; display:flex; align-items:center; justify-content:center; padding:24px; animation:fadeIn .2s ease}
+.overlay-panel{background:#f7f3eb; border-radius:24px; padding:24px; width:min(1040px,100%); max-height:88vh; overflow:auto; box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.overlay-head{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px}
+.overlay-head h3{margin:0; font-size:22px; color:var(--navy)}
+.overlay-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:9px}
+.ov-btn{text-align:start; border:1px solid var(--line); background:#fff; border-radius:13px; padding:11px 12px; display:flex; gap:9px; align-items:start; font-size:13px; line-height:1.3; color:var(--ink)}
+.ov-btn:hover{border-color:rgba(15,118,110,.4); background:#f2fbf8}
+.ov-btn.active{background:var(--navy); color:#fff; border-color:var(--navy)}
+.ov-num{font-weight:900; color:var(--gold-2); min-width:22px}
+.ov-btn.active .ov-num{color:#f4c563}
+
+/* Guidelines */
+.page-hero{background:linear-gradient(140deg,var(--navy),#14506f 60%,#0f766e); color:#fff; border-radius:26px; padding:30px 34px; display:flex; gap:24px; align-items:center; justify-content:space-between; box-shadow:var(--shadow); margin-bottom:18px; overflow:hidden; position:relative}
+.page-hero::after{content:""; position:absolute; width:260px; height:260px; border:1px solid rgba(244,197,99,.3); border-radius:50%; inset-inline-end:-70px; top:-90px; box-shadow:0 0 0 40px rgba(255,255,255,.03)}
+.page-hero > *{position:relative; z-index:1}
+.page-hero .eyebrow{color:#f4c563}.page-hero .eyebrow::before{background:#f4c563}
+.page-hero h2{margin:8px 0; font-size:clamp(28px,3.3vw,42px); line-height:1.08}
+.page-hero p{margin:0; max-width:640px; color:#dbe8f1; font-size:16px; line-height:1.45}
+.ring-wrap{display:flex; align-items:center; gap:14px; flex:none}
+.ring{width:92px; height:92px; border-radius:50%; background:conic-gradient(var(--gold) 0deg, rgba(255,255,255,.2) 0); display:grid; place-items:center; position:relative}
+.ring::before{content:""; position:absolute; inset:8px; border-radius:50%; background:#123c5b}
+.ring span{position:relative; z-index:1; font-weight:900; font-size:20px; color:#fff}
+.ring-label{font-size:13px; color:#d3e2ec; line-height:1.3}
+.ring-label b{display:block; font-size:17px; color:#fff}
+.filter-bar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:16px 0 14px}
+.chip{border:1px solid var(--line); background:#fff; color:#405a70; padding:8px 13px; border-radius:999px; font-weight:700; font-size:13px}
+.chip.active{background:var(--teal); color:#fff; border-color:var(--teal)}
+.chip .count{opacity:.6; font-size:11px; margin-inline-start:4px}
+.filter-spacer{flex:1}
+.guide-layout{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px; align-items:start}
+.guide-list{display:flex; flex-direction:column; gap:9px}
+.guide-card{display:grid; grid-template-columns:26px 1fr; gap:14px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 17px; transition:.2s; cursor:pointer}
+.guide-card:hover{box-shadow:var(--shadow-2); border-color:rgba(15,118,110,.25)}
+.guide-card.done{background:#f1f8f4; border-color:rgba(19,122,84,.25)}
+.guide-check{width:22px; height:22px; accent-color:var(--teal); margin-top:2px; cursor:pointer}
+.guide-main{display:flex; flex-direction:column; gap:5px}
+.guide-meta{display:flex; gap:7px; flex-wrap:wrap; align-items:center}
+.badge{display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:3px 9px; font-size:11.5px; font-weight:800; background:#eef4f8; color:#3e5a71}
+.badge.role{border:1px solid rgba(15,118,110,.18); background:#f0fbf7; color:#0c5d57}
+.badge.when{background:#fff7e6; color:#865d12}
+.guide-title{font-size:16.5px; font-weight:800; color:var(--navy)}
+.guide-text{font-size:14px; color:#52687a; line-height:1.48}
+.guide-card.done .guide-title{color:#1d6c4e}
+.side-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:var(--shadow-2); margin-bottom:14px}
+.side-card h3{margin:0 0 10px; font-size:17px; color:var(--navy)}
+.side-card p,.side-card li{font-size:13.5px; line-height:1.5; color:#51677a}
+.side-card ul{padding-inline-start:18px; margin:8px 0 0}
+.mini-date{display:flex; gap:10px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line-2)}
+.mini-date:last-child{border-bottom:0}
+.mini-date b{color:var(--teal-2); font-size:13px; min-width:52px}
+.mini-date span{font-size:13px; color:#4f6578}
+.side-actions{display:flex; flex-direction:column; gap:8px}
+.side-actions .icon-btn{justify-content:center}
+.progress-line{height:8px; background:#e8e1d4; border-radius:99px; overflow:hidden; margin:10px 0 8px}
+.progress-line i{display:block; height:100%; background:linear-gradient(90deg,var(--teal),var(--gold)); border-radius:99px; transition:.3s}
+
+/* Quiz */
+.quiz-hero{background:linear-gradient(140deg,#0b2d4d,#155775); color:#fff; border-radius:24px; padding:26px 30px; display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:16px; flex-wrap:wrap}
+.quiz-hero h2{margin:6px 0; font-size:32px}
+.quiz-hero p{margin:0; color:#d8e6f0}
+.quiz-score{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); border-radius:16px; padding:12px 18px; min-width:130px; text-align:center}
+.quiz-score b{display:block; font-size:30px; color:#f4c563}
+.quiz-score span{font-size:12px; color:#dbe9f2}
+.quiz-list{display:flex; flex-direction:column; gap:13px}
+.q-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 22px}
+.q-num{font-size:12px; font-weight:900; color:var(--teal-2); letter-spacing:.4px; margin-bottom:6px}
+.q-text{font-weight:800; color:var(--navy); font-size:18px; line-height:1.35; margin-bottom:12px}
+.q-opts{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.q-opt{display:flex; gap:9px; align-items:flex-start; text-align:start; border:1px solid var(--line); background:#fbfaf6; border-radius:12px; padding:10px 12px; font-size:14.5px; color:#334e63}
+.q-opt:hover:not(.disabled){border-color:rgba(15,118,110,.4); background:#f2fbf8}
+.q-opt .letter{font-weight:900; color:var(--teal-2); min-width:16px}
+.q-opt.correct{background:#eaf8f0; border-color:#44a17a; color:#145c3f}
+.q-opt.wrong{background:#fff0ee; border-color:#dea69e; color:#8e2a20}
+.q-opt.disabled{cursor:default}
+.q-feedback{margin-top:11px; padding:11px 13px; border-radius:11px; font-size:14px; line-height:1.45; display:none}
+.q-feedback.show{display:block}
+.q-feedback.ok{background:#eaf8f0; color:#145c3f}
+.q-feedback.no{background:#fff0ee; color:#8e2a20}
+.quiz-footer{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:16px}
+.quiz-done{background:linear-gradient(135deg,var(--navy),#0f766e); color:#fff; border-radius:18px; padding:22px 26px; margin-top:4px; display:none}
+.quiz-done.show{display:block}
+.quiz-done b{color:#f4c563; font-size:28px}
+
+/* Resources */
+.res-hero{background:linear-gradient(135deg,#0a2945,#124a70); color:#fff; border-radius:24px; padding:26px 30px; margin-bottom:16px}
+.res-hero h2{margin:8px 0 6px; font-size:34px}
+.res-hero p{margin:0; color:#dbe8f1}
+.res-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:13px}
+.res-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 22px; display:flex; gap:16px; align-items:flex-start}
+.res-icon{width:44px; height:44px; border-radius:13px; background:linear-gradient(145deg,var(--teal),#0b5b56); color:#fff; display:grid; place-items:center; font-weight:900; font-size:16px; flex:none}
+.res-card:nth-child(even) .res-icon{background:linear-gradient(145deg,var(--gold),#b87a14)}
+.res-card h3{margin:0 0 5px; font-size:17px; color:var(--navy)}
+.res-card p{margin:0; font-size:14px; line-height:1.5; color:#53697c}
+.res-link{display:inline-flex; margin-top:10px; color:var(--teal-2); font-weight:800; font-size:13px; text-decoration:none; border-bottom:1px solid rgba(15,118,110,.35)}
+.res-link:hover{border-color:var(--teal-2)}
+
+.site-note{text-align:center; font-size:12px; color:#91a0ad; margin-top:18px; line-height:1.5}
+
+@media print{
+  @page{size:A4; margin:12mm}
+  body{background:#fff}
+  .topbar,.deck-controls,.filter-bar,.side-actions,.no-print,.site-note{display:none !important}
+  .app-shell{max-width:none; padding:0}
+  .view{display:none !important}
+  #view-guide.active{display:block !important}
+  .page-hero{background:#fff !important; color:#000 !important; border:1px solid #bbb; box-shadow:none; padding:14px 18px; margin-bottom:10px}
+  .page-hero .eyebrow,.page-hero p,.ring-label{color:#333 !important}
+  .page-hero h2{font-size:24px}
+  .ring{display:none}
+  .guide-layout{display:block}
+  .guide-card{break-inside:avoid; box-shadow:none; border:1px solid #bbb; padding:8px 10px; margin-bottom:5px; grid-template-columns:1fr}
+  .guide-text{font-size:10.5pt}
+  .side-card,.guide-check{display:none}
+}
+
+@media (max-width:1000px){
+  .slide-card{padding:30px 26px 24px; min-height:600px}
+  .layout-split .slide-body{grid-template-columns:1fr}
+  .layout-split .side-art{min-height:160px}
+  .layout-cards .items,.layout-roles .items{grid-template-columns:repeat(2,1fr)}
+  .layout-timeline .timeline-wrap{grid-template-columns:1fr}
+  .tl-detail{position:static; min-height:180px}
+  .guide-layout{grid-template-columns:1fr}
+  .guide-side{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .overlay-grid{grid-template-columns:repeat(3,1fr)}
+  .layout-pillars .items.cols-5{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:720px){
+  .app-shell{padding:10px 10px 40px}
+  .topbar{position:static; margin-bottom:12px}
+  .brand{flex-basis:100%}
+  .tabs{order:3; width:100%; justify-content:center}
+  .top-actions{order:2; margin-inline-start:0}
+  .slide-card{padding:24px 18px 20px; border-radius:22px; min-height:auto}
+  .layout-cover h2{font-size:42px}
+  .statement-grid,.layout-metrics .items,.layout-cards .items,.layout-roles .items,.layout-closing .items,.res-grid{grid-template-columns:1fr}
+  .layout-flow .items,.layout-flow .items.steps-6{grid-template-columns:1fr}
+  .layout-flow .item:not(:last-child)::after{display:none}
+  .layout-pillars .items,.layout-pillars .items.cols-5{grid-template-columns:repeat(2,1fr)}
+  .layout-keyvalue .item{grid-template-columns:1fr; gap:6px}
+  .q-opts{grid-template-columns:1fr}
+  .overlay-grid{grid-template-columns:1fr 1fr}
+  .guide-side{grid-template-columns:1fr}
+  .page-hero{padding:22px; flex-direction:column; align-items:flex-start}
+  .ring-wrap{align-self:stretch; justify-content:flex-start}
+  .tl-btn{grid-template-columns:78px 1fr}
+}
+
+
+.brand img{height:46px;max-width:170px}
+.quiz-hero .eyebrow,.res-hero .eyebrow{color:#f4c563}
+.quiz-hero .eyebrow::before,.res-hero .eyebrow::before{background:#f4c563}
+.layout-cards .items.cols-2{grid-template-columns:repeat(2,1fr)}
+.overlay.hidden{display:none!important}
+@media(max-width:720px){.layout-cards .items.cols-2{grid-template-columns:1fr}.brand img{max-width:150px}}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><img src="data:image/webp;base64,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" alt="משרד החינוך · מחוז דרום · תקשוב דרום"><div class="brand-text"><strong id="brandTitle">מרתון ישראל ריאלית — יוצאים לדרך</strong><small id="brandSub">סיכום הוובינר · 22.12.2026</small></div></div>
+  <nav class="tabs" aria-label="ניווט">
+    <button type="button" class="tab active" id="tabDeck" data-view="deck">מצגת</button>
+    <button type="button" class="tab" id="tabGuide" data-view="guide">הנחיות</button>
+    <button type="button" class="tab" id="tabQuiz" data-view="quiz">בוחן</button>
+    <button type="button" class="tab" id="tabResources" data-view="resources">משאבים</button>
+  </nav>
+  <div class="top-actions">
+    <div class="lang-switch" aria-label="בחירת שפה"><button type="button" class="lang-btn active" data-lang="he">עברית</button><button type="button" class="lang-btn" data-lang="ar">العربية</button></div>
+    <button type="button" class="icon-btn" id="btnOverview">מבט על</button>
+    <button type="button" class="icon-btn" id="btnFull">מסך מלא</button>
+  </div>
+</header>
+<main>
+  <section class="view active" id="view-deck">
+    <div class="deck-wrap" id="deck"></div>
+    <div class="deck-controls">
+      <button type="button" class="nav-btn secondary" id="prevBtn">הקודם</button>
+      <div class="deck-progress"><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><span class="deck-count" id="deckCount"></span></div>
+      <button type="button" class="nav-btn" id="nextBtn">הבא</button>
+      <div class="deck-hint" id="deckHint"></div>
+    </div>
+  </section>
+  <section class="view" id="view-guide">
+    <div class="page-hero" id="guideHero"></div>
+    <div class="filter-bar" id="guideFilters"></div>
+    <div class="guide-layout"><div class="guide-list" id="guideList"></div><aside class="guide-side" id="guideSide"></aside></div>
+  </section>
+  <section class="view" id="view-quiz">
+    <div class="quiz-hero" id="quizHero"></div>
+    <div class="quiz-list" id="quizList"></div>
+  </section>
+  <section class="view" id="view-resources">
+    <div class="res-hero" id="resHero"></div>
+    <div class="res-grid" id="resGrid"></div>
+  </section>
+</main>
+<div class="site-note">מרתון ישראל ריאלית — יוצאים לדרך · סיכום וובינר משרד החינוך, 22.12.2026 · ✍️ אשר נחמני, תקשוב מחוז דרום</div>
+</div>
+<div class="overlay hidden" id="overlay"><div class="overlay-panel" id="overlayPanel"></div></div>
+<script>
+
+var UI = {
+  he: {
+    appTitle:'מרתון ישראל ריאלית — יוצאים לדרך',
+    appSub:'סיכום הוובינר · 22.12.2026',
+    tabDeck:'מצגת', tabGuide:'הנחיות', tabQuiz:'בוחן', tabResources:'משאבים',
+    overview:'מבט על', fullscreen:'מסך מלא',
+    prev:'הקודם', next:'הבא',
+    slideOf:'שקופית {i} מתוך {n}',
+    deckHint:'אפשר לנווט עם מקשי החצים, או לפתוח „מבט על” ולקפוץ לשקופית.',
+    timelineClick:'לחצו על תאריך כדי לראות את הפעולה הנדרשת.',
+    credit:'✍️ יוצר המצגת: אשר נחמני · תקשוב מחוז דרום',
+    org:'משרד החינוך · מחוז דרום · תקשוב דרום',
+    coverChips:['20 שקופיות אינטראקטיביות','29 הנחיות יישום','בוחן 8 שאלות','דו־לשוני עברית / العربية'],
+    coverMeta:[['20','שקופיות'],['29','הנחיות'],['8','שאלות'],['89:59','דקות']],
+    guideEyebrow:'הנחיות מעשיות', guideTitle:'הנחיות יישום לבית הספר',
+    guideSub:'29 פעולות מעשיות — מסוננות לפי תפקיד, עם סימון התקדמות.',
+    filterLabel:'סינון לפי תפקיד:',
+    roleAll:'הכול', roleLeader:'מנהל/ת', roleInspector:'מפקח/ת', roleStem:'רכז/ת STEM', roleTeacher:'מורה', roleCounselor:'יועץ/ת או רכז/ת',
+    whenNow:'עכשיו', whenDec:'דצמבר', whenJan:'ינואר', whenLater:'בהמשך',
+    sideProgress:'ההתקדמות שלך', doneOf:'סומנו {d} מתוך {t} הנחיות', markedHint:'לחצו על תיבה כדי לסמן פעולה שבוצעה.',
+    sideDates:'תאריכים חשובים', sideActions:'פעולות מהירות', backDeck:'חזרה למצגת', printGuide:'הדפסת ההנחיות', resetGuide:'איפוס סימון',
+    quizEyebrow:'בדיקת ידע', quizTitle:'בוחן הבנה', quizSub:'8 שאלות קצרות על מה שהוצג בוובינר.',
+    scoreLabel:'תשובות נכונות', correct:'נכון.', wrongPrefix:'התשובה הנכונה: ', quizDone:'סיימת את הבוחן!', quizDoneText:'ענית נכון על {s} מתוך {t} שאלות.', tryAgain:'נסו שוב',
+    resEyebrow:'להמשך הדרך', resTitle:'משאבים והמשך עשייה', resSub:'המקורות, הפלטפורמות וערכות התמיכה שהוצגו בוובינר.',
+    watchRecording:'לצפייה בהקלטה',
+    close:'סגירה', overviewTitle:'מבט על — כל השקופיות', overviewHint:'בחרו שקופית כדי לקפוץ אליה.'
+  },
+  ar: {
+    appTitle:'ماراثون «إسرائيل العلمية» — ننطلق',
+    appSub:'ملخّص الندوة الإلكترونية · 22.12.2026',
+    tabDeck:'العرض', tabGuide:'التوجيهات', tabQuiz:'اختبار', tabResources:'الموارد',
+    overview:'نظرة عامة', fullscreen:'ملء الشاشة',
+    prev:'السابق', next:'التالي',
+    slideOf:'الشريحة {i} من {n}',
+    deckHint:'يمكن التنقّل بمفاتيح الأسهم، أو فتح «نظرة عامة» والانتقال إلى أي شريحة.',
+    timelineClick:'اضغطوا على تاريخ لعرض الإجراء المطلوب.',
+    credit:'✍️ معدّ العرض: אשר נחמני · תקשוב מחוז דרום',
+    org:'وزارة التربية والتعليم · لواء الجنوب · תקשוב دרום',
+    coverChips:['20 شريحة تفاعلية','29 توصية تطبيقية','اختبار من 8 أسئلة','ثنائي اللغة: עברית / العربية'],
+    coverMeta:[['20','شريحة'],['29','توصية'],['8','أسئلة'],['89:59','دقيقة']],
+    guideEyebrow:'توصيات عملية', guideTitle:'توجيهات التطبيق المدرسي',
+    guideSub:'29 إجراءً عمليًا — مصنّفة حسب الدور، مع تعليم التقدّم.',
+    filterLabel:'التصفية حسب الدور:',
+    roleAll:'الجميع', roleLeader:'مدير/ة', roleInspector:'مفتّش/ة', roleStem:'مركّز/ة STEM', roleTeacher:'معلّم/ة', roleCounselor:'مستشار/ة أو مركّز/ة',
+    whenNow:'الآن', whenDec:'ديسمبر', whenJan:'يناير', whenLater:'لاحقًا',
+    sideProgress:'تقدّمك', doneOf:'تم تعليم {d} من {t} توصية', markedHint:'اضغطوا على المربّع لتعليم إجراء تم تنفيذه.',
+    sideDates:'تواريخ مهمة', sideActions:'إجراءات سريعة', backDeck:'العودة إلى العرض', printGuide:'طباعة التوجيهات', resetGuide:'إعادة ضبط التعليم',
+    quizEyebrow:'فحص المعرفة', quizTitle:'اختبار الفهم', quizSub:'8 أسئلة قصيرة حول ما عُرض في الندوة.',
+    scoreLabel:'إجابات صحيحة', correct:'صحيح.', wrongPrefix:'الإجابة الصحيحة: ', quizDone:'أكملت الاختبار!', quizDoneText:'أجبت بشكل صحيح على {s} من {t} أسئلة.', tryAgain:'حاولوا مرة أخرى',
+    resEyebrow:'لمواصلة الطريق', resTitle:'الموارد ومواصلة العمل', resSub:'المصادر والمنصّات وحقائب الدعم التي عُرضت في الندوة.',
+    watchRecording:'مشاهدة التسجيل',
+    close:'إغلاق', overviewTitle:'نظرة عامة — كل الشرائح', overviewHint:'اختاروا شريحة للانتقال إليها.'
+  }
+};
+var ROLE_ORDER=['leader','inspector','stem','teacher','counselor','all'];
+var WHEN_ORDER=['now','dec','jan','later'];
+var RES_ICONS={source:'▶',portal:'▦',platform:'◈',tool:'▥',kit:'▣',form:'✎',doc:'▤'};
+function load(key,fallback){ try{ var v=localStorage.getItem(key); return v===null?fallback:JSON.parse(v); }catch(e){ return fallback; } }
+function save(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){} }
+var state={
+  lang: load('webinarLang','he'),
+  view:'deck', slide:0, guideRole:'all',
+  done: new Set(load('webinarDone',[])),
+  quiz: load('webinarQuiz',{})
+};
+function U(k){ return UI[state.lang][k]; }
+function esc(v){ return String(v===undefined||v===null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmt(t,a,b){ return String(t).replace('{i}',a).replace('{n}',b).replace('{d}',a).replace('{t}',b).replace('{s}',a); }
+function el(id){ return document.getElementById(id); }
+function langData(obj){ return (state.lang==='ar' && obj.ar) ? obj.ar : obj.he; }
+
+var DATA = {"slides":[{"id":"cover","layout":"cover","he":{"eyebrow":"וובינר ארצי · 22.12.2026","title":"מרתון ישראל ריאלית — יוצאים לדרך","lead":"חינוך STEM, יסודי עכשווי ובינה מלאכותית בבתי הספר היסודיים והשמונה־שנתיים.","items":[],"note":"תמצית אינטראקטיבית של הוובינר למנהלות, מנהלים, מפקחות ומפקחים · 1:29:59 שעות · משרד החינוך."},"ar":{"eyebrow":"ويبينار وطني · 22.12.2026","id":"cover","items":[],"lead":"تعليم STEM، والتعليم الابتدائي المعاصر، والذكاء الاصطناعي في المدارس الابتدائية والمدارس الممتدة لثماني سنوات.","note":"ملخّص تفاعلي للويبينار موجّه إلى مديرات ومديري المدارس، والمفتشات والمفتشين · 1:29:59 ساعة · وزارة التربية والتعليم.","title":"ماراثون «إسرائيل العلمية» — ننطلق"}},{"id":"big-idea","layout":"statement","he":{"eyebrow":"המסר המרכזי","title":"STEM ו-AI אינם תוספת — הם חלק מהתרבות הפדגוגית","lead":"מהלך משותף לכל ילדה וילד, בכל מגזר, סוג חינוך ובית ספר.","items":[{"k":"שותפות רחבה","v":"אגף חינוך יסודי, מינהל חדשנות וטכנולוגיה, צוות STEM, חמ״ד, חינוך מיוחד, חברה ערבית, דרוזית וצ׳רקסית, שפ״י, ג׳וינט, מט״ח, סנונית ומיינקראפט."},{"k":"השאלה שמובילה","v":"מה משתנה בהוראה ובלמידה? מה התלמידים מסוגלים לעשות היום שלא עשו קודם? וכיצד נדע שהמהלך מקדם למידה ופעלנות?"},{"k":"הצלחה אמיתית","v":"לא מספר הפעילויות — אלא ידע, מיומנויות, מסוגלות והיכולת להשפיע."}],"note":"השינוי נובע מהטמעה בתרבות בית הספר, לא מקיומו של חודש STEM או משימוש בכלי AI."},"ar":{"eyebrow":"الرسالة الأساسية","id":"big-idea","items":[{"k":"شراكة واسعة","v":"قسم التعليم الابتدائي، وإدارة الابتكار والتكنولوجيا، وفريق STEM، والتعليم الحكومي الديني (חמ״ד)، والتعليم الخاص، والمجتمع العربي والدرزي والشركسي، وخدمات الاستشارة النفسية والتربوية (שפ״י)، وجوينت (ג׳וינט)، ومركز التكنولوجيا التربوية (מט״ח)، وسنونيت (סנונית)، وMinecraft."},{"k":"السؤال الذي يقود المسار","v":"ما الذي يتغير في التعليم والتعلّم؟ ما الذي يستطيع الطلاب فعله اليوم ولم يكونوا قادرين على فعله من قبل؟ وكيف نعرف أن المسار يعزّز التعلّم والقدرة على المبادرة والتأثير؟"},{"k":"النجاح الحقيقي","v":"ليس عدد الأنشطة، بل المعرفة والمهارات والشعور بالقدرة والقدرة على التأثير."}],"lead":"مسار مشترك لكل طفلة وطفل، في كل قطاع ونوع تعليم ومدرسة.","note":"ينبع التغيير من ترسيخه في ثقافة المدرسة، لا من إقامة شهر STEM أو استخدام أداة ذكاء اصطناعي.","title":"STEM والذكاء الاصطناعي ليسا إضافة — بل جزء من الثقافة التربوية"}},{"id":"compass","layout":"pillars","he":{"eyebrow":"המצפן החינוכי","title":"יסודי עכשווי: לומד פעיל, סקרן וחוקר","lead":"הידע זמין במהירות — ולכן היכולת לשאול, לבדוק, לבחור ולהשפיע נעשית מרכזית.","items":[{"k":"כוונה","v":"לומדים יוזמים, שואלים שאלות ובוחרים מה חשוב להם."},{"k":"בחירה","v":"יש מקום להעדפות, לדרכים שונות ולקול האישי."},{"k":"למידה","v":"ידע, מיומנויות יסוד וחשיבה ביקורתית — בעבודה פעילה."},{"k":"התמדה","v":"מתנסים, טועים, משפרים וממשיכים."},{"k":"השפעה","v":"הלמידה מחוברת לחיים, לקהילה ולסביבה."}],"note":"בסביבה הבית־ספרית כל תלמיד ותלמידה צריכים להשתתף, לבחור ולהשפיע — בהתאם לגיל, למגזר ולמציאות המשתנה."},"ar":{"eyebrow":"البوصلة التربوية","id":"compass","items":[{"k":"المبادرة","v":"يبادر المتعلمون، ويطرحون الأسئلة، ويختارون ما يهمهم."},{"k":"الاختيار","v":"هناك مجال للتفضيلات، والطرائق المختلفة، والصوت الشخصي."},{"k":"التعلّم","v":"المعرفة والمهارات الأساسية والتفكير النقدي — من خلال العمل النشط."},{"k":"المثابرة","v":"يجرّبون، ويخطئون، ويحسّنون، ويتابعون."},{"k":"التأثير","v":"يرتبط التعلّم بالحياة والمجتمع والبيئة."}],"lead":"المعرفة متاحة بسرعة؛ لذلك تكتسب القدرة على طرح الأسئلة والتحقق والاختيار والتأثير أهمية مركزية.","note":"في البيئة المدرسية، ينبغي لكل طالب وطالبة أن يشاركا ويختارا ويؤثرا، بما يتناسب مع العمر والقطاع والواقع المتغير.","title":"التعليم الابتدائي المعاصر: متعلّم نشط وفضولي وباحث"}},{"id":"stem","layout":"split","he":{"eyebrow":"מה זה STEM יסודי?","title":"חקר מדעי + תכנון הנדסי + מתמטיקה + טכנולוגיה","lead":"למידה מוחשית ומשמעותית שמתחילה בתופעה או בבעיה אמיתית.","items":[{"k":"1 · חקר מדעי","v":"למה זה קורה? מה אנחנו מודדים? אילו ראיות נאספות?"},{"k":"2 · תכנון הנדסי","v":"מה הצורך? אילו פתרונות אפשריים? איך נבדוק אם הפתרון עובד?"},{"k":"3 · בינה מלאכותית","v":"מרחיבה רעיונות וחלופות — אך מחייבת לבדוק טעויות, הטיות, מקורות ופרטיות."},{"k":"4 · קהילה ושיתוף","v":"התלמידים מציגים, מסבירים החלטות, מקבלים משוב ומנסים שוב."}],"note":"לא מסתפקים בשאלה \"האם הערוגה קיבלה מים?\" — בודקים אם זה עובד בפועל."},"ar":{"eyebrow":"ما المقصود بـ STEM في المرحلة الابتدائية؟","id":"stem","items":[{"k":"1 · استقصاء علمي","v":"لماذا يحدث هذا؟ ماذا نقيس؟ وما الأدلة التي نجمعها؟"},{"k":"2 · تصميم هندسي","v":"ما الحاجة؟ ما الحلول الممكنة؟ وكيف نتحقق من أن الحل ناجح؟"},{"k":"3 · ذكاء اصطناعي","v":"يوسّع نطاق الأفكار والبدائل، لكنه يستلزم التحقق من الأخطاء والتحيزات والمصادر والخصوصية."},{"k":"4 · المجتمع والتعاون","v":"يعرض الطلاب أعمالهم، ويشرحون قراراتهم، ويتلقون الملاحظات، ويحاولون من جديد."}],"lead":"تعلّم ملموس وذو معنى يبدأ بظاهرة أو مشكلة حقيقية.","note":"لا نكتفي بالسؤال: «هل وصل الماء إلى الحوض الزراعي؟» — بل نتحقق مما إذا كان ذلك ينجح فعليًا.","title":"استقصاء علمي + تصميم هندسي + رياضيات + تكنولوجيا"}},{"id":"garden","layout":"flow","he":{"eyebrow":"מקרה מהשטח","title":"הגינה הבית־ספרית: מבעיה להחלטה מנומקת","lead":"ערוגות מתייבשות למרות אותה כמות מים. התלמידים חוקרים, בונים דגם ובודקים הצעה של AI.","items":[{"k":"01","v":"מזהים את הבעיה ומעלים השערות."},{"k":"02","v":"מודדים מים, שמש, צל וצורכי הצמחים."},{"k":"03","v":"בונים דגם, בודקים ולומדים מתוך טעות."},{"k":"04","v":"בוחנים הצעת AI: \"10 דקות מים בכל בוקר\" — נכון לפי הנתונים? מתאים לכל ערוגה? מה לשנות?"}],"note":"הצעת AI אינה פסק דין: התלמידים מצליבים מקורות, מודדים ומנמקים מתי לאמץ, לשנות או לדחות."},"ar":{"eyebrow":"حالة من الميدان","id":"garden","items":[{"k":"01","v":"يحدّدون المشكلة ويطرحون الفرضيات."},{"k":"02","v":"يقيسون الماء والشمس والظل واحتياجات النباتات."},{"k":"03","v":"يبنون نموذجًا، ويختبرونه، ويتعلمون من الخطأ."},{"k":"04","v":"يفحصون اقتراح الذكاء الاصطناعي: «10 دقائق من الري كل صباح» — هل تؤيده البيانات؟ وهل يناسب كل حوض زراعي؟ وما الذي ينبغي تغييره؟"}],"lead":"تجف أحواض الزراعة رغم حصولها على الكمية نفسها من الماء. يستقصي الطلاب، ويبنون نموذجًا، ويفحصون اقتراحًا من الذكاء الاصطناعي.","note":"اقتراح الذكاء الاصطناعي ليس حكمًا نهائيًا: يقارن الطلاب بين المصادر، ويجرون القياسات، ويعلّلون متى يعتمدون الاقتراح أو يغيّرونه أو يرفضونه.","title":"حديقة المدرسة: من مشكلة إلى قرار معلّل"}},{"id":"ai-era","layout":"metrics","he":{"eyebrow":"בינה מלאכותית — עובדות ודילמות","title":"האדם נשאר המוביל","lead":"שילוב AI בבית הספר דורש מיומנויות יסוד, שיקול דעת ואחריות.","items":[{"k":"50%","v":"מהחיפושים — לפי שעלה בוובינר — כבר מתבצעים באמצעות סוכנים."},{"k":"×11","v":"גידול בשימוש בצ׳אטבוטים ללימודים ולשיעורי בית בתוך שנתיים — נתון מאירלנד שהוצג."},{"k":"4 כיוונים","v":"להבין את הבינה · להשתמש בה בתבונה · ליזום וליצור ערך · לפעול באחריות — מודל כשירות 2.0."},{"k":"קודמת","v":"מיומנויות היסוד הנדרשות לפני פתיחת שימוש בכלי AI."}],"note":"בתרחיש יסמין, תלמידת ה׳: המערכת מציעה רמות ורמזים — אבל המורה היא בעלת המילה האחרונה."},"ar":{"eyebrow":"الذكاء الاصطناعي — حقائق وإشكاليات","id":"ai-era","items":[{"k":"50%","v":"من عمليات البحث — بحسب ما ورد في الويبينار — تُجرى بالفعل بواسطة الوكلاء."},{"k":"×11","v":"زيادة استخدام روبوتات المحادثة للتعلّم والواجبات المنزلية خلال عامين — وهي بيانات من أيرلندا عُرضت في الويبينار."},{"k":"4 اتجاهات","v":"فهم الذكاء الاصطناعي · استخدامه بحكمة · المبادرة وخلق القيمة · التصرف بمسؤولية — نموذج الكفايات 2.0."},{"k":"تسبق","v":"ينبغي اكتساب المهارات الأساسية المطلوبة قبل إتاحة استخدام أدوات الذكاء الاصطناعي."}],"lead":"يتطلب دمج الذكاء الاصطناعي في المدرسة مهارات أساسية وحسن تقدير ومسؤولية.","note":"في سيناريو ياسمين، طالبة الصف الخامس: يقترح النظام مستويات وتلميحات، لكن المعلمة صاحبة الكلمة الأخيرة.","title":"الإنسان يبقى في موقع القيادة"}},{"id":"ethics","layout":"cards","he":{"eyebrow":"מה מותר ולמה","title":"שימוש אתי ואחראי — 6 עוגנים","lead":"משרד החינוך והג׳וינט פיתחו מסמכי תפיסה להטמעה בבתי הספר.","items":[{"k":"הוגנות","v":"הזדמנות שווה לכל תלמיד ותלמידה."},{"k":"מוגנות","v":"שמירה על פרטיות, כבוד וביטחון."},{"k":"אחריותיות","v":"תלמידים ומורים אחראים להחלטותיהם."},{"k":"שקיפות","v":"יודעים מתי, איפה ואיך משתמשים ב-AI."},{"k":"קשר אנושי","v":"AI מסייע — אינו מחליף את המורה או את הכיתה."},{"k":"חשיבה ביקורתית","v":"בודקים מקורות, טעויות והטיות."}],"note":"העיקרון: לטפח ולהגן. לזהות את ההזדמנויות — וגם את הגבולות."},"ar":{"eyebrow":"ما المسموح به ولماذا","id":"ethics","items":[{"k":"الإنصاف","v":"فرصة متكافئة لكل طالب وطالبة."},{"k":"الحماية","v":"صون الخصوصية والكرامة والأمان."},{"k":"المساءلة","v":"يتحمل الطلاب والمعلمون مسؤولية قراراتهم."},{"k":"الشفافية","v":"معرفة متى وأين وكيف يُستخدم الذكاء الاصطناعي."},{"k":"العلاقة الإنسانية","v":"يساعد الذكاء الاصطناعي، لكنه لا يحل محل المعلم أو الصف."},{"k":"التفكير النقدي","v":"التحقق من المصادر والأخطاء والتحيزات."}],"lead":"طوّرت وزارة التربية والتعليم وجوينت وثائق تصورية لترسيخ الاستخدام في المدارس.","note":"المبدأ: التنمية والحماية. التعرّف على الفرص، وكذلك على الحدود.","title":"استخدام أخلاقي ومسؤول — 6 ركائز"}},{"id":"goals","layout":"metrics","he":{"eyebrow":"יעדי תשפ״ז","title":"שלושה יעדים, מדד אחד ברור: תלמידים פעילים","lead":"המהלך אינו נשפט רק לפי \"האם ביצענו יחידות\".","items":[{"k":"100%","v":"מהתלמידים ירכשו כישורי בינה מלאכותית."},{"k":"90%","v":"מבתי הספר בפיילוט STEM יסודי עכשווי יגיעו לשלב מתקדם ויגשו לקבלת תו תקן."},{"k":"100%","v":"מבתי הספר היסודיים (כולל שמונה־שנתיים) יטמיעו את תפיסת STEM יסודי עכשווי."}],"note":"שנת הלימודים תשפ״ז · היעד עד סוף מאי."},"ar":{"eyebrow":"أهداف תשפ״ז","id":"goals","items":[{"k":"100%","v":"من الطلاب سيكتسبون مهارات الذكاء الاصطناعي."},{"k":"90%","v":"من المدارس المشاركة في البرنامج التجريبي للتعليم الابتدائي المعاصر في STEM ستصل إلى مرحلة متقدمة وتتقدم للحصول على علامة اعتماد."},{"k":"100%","v":"من المدارس الابتدائية، بما فيها المدارس الممتدة لثماني سنوات، سترسّخ مفهوم التعليم الابتدائي المعاصر في STEM."}],"lead":"ثلاثة أهداف، ومؤشر واضح واحد: طلاب نشطون.","note":"العام الدراسي תשפ״ז · الهدف بحلول نهاية مايو.","title":"ثلاثة أهداف، ومؤشر واضح واحد: طلاب نشطون"}},{"id":"tracks","layout":"cards","he":{"eyebrow":"כיתות ה׳–ו׳","title":"שלוש חלופות — בוחרים מסלול מרכזי אחד","lead":"השנה כל בית ספר בוחר מסלול אחד לפי צורכי האוכלוסייה והצוות.","items":[{"k":"מת״ח","v":"4 יחידות חובה. עוסקות גם בטקסטים ובעולם התוכן של AI וגם ביחידות מדעים. מורה למדעים יכול/ה להוביל; לעיתים עדיף שהמחנכת תוביל."},{"k":"סנונית","v":"4 יחידות חובה. סביבה מקוונת עם דשבורדים למורה: מי השלים, באילו שאלות התלמידים התקשו."},{"k":"מיינקראפט","v":"2 יחידות חובה + 2 רשות במשחק AI Craft. חוויה מבוססת משחק, 2 שיעורים לכל משחק חובה."}],"note":"בבית הספר הווירטואלי המסלולים פתוחים — לכן יש להנחות להתחיל במסלול הנבחר ולשמור את האחרים להעשרה."},"ar":{"eyebrow":"الصفان الخامس والسادس","id":"tracks","items":[{"k":"מת״ח","v":"4 وحدات إلزامية. تتناول أيضًا النصوص وعالم المحتوى الخاص بالذكاء الاصطناعي، إلى جانب وحدات العلوم. يمكن لمعلّم أو معلّمة العلوم قيادة المسار؛ وأحيانًا يُفضّل أن تقوده معلّمة الصف."},{"k":"سنونيت (סנונית)","v":"4 وحدات إلزامية. بيئة إلكترونية تتضمن لوحات متابعة للمعلم: من أتمّ الوحدات، وما الأسئلة التي واجه الطلاب صعوبة فيها."},{"k":"Minecraft","v":"وحدتان إلزاميتان + وحدتان اختياريتان في لعبة AI Craft. تجربة قائمة على اللعب، وحصتان لكل لعبة إلزامية."}],"lead":"يختار كلٌّ من المدارس هذا العام مسارًا واحدًا وفق احتياجات الطلاب والطاقم.","note":"المسارات متاحة في المدرسة الافتراضية؛ لذلك ينبغي توجيه الطلاب إلى البدء بالمسار المختار والاحتفاظ بالمسارات الأخرى للتوسّع والإثراء.","title":"ثلاثة خيارات — اختاروا مسارًا رئيسيًا واحدًا"}},{"id":"class-d","layout":"flow","he":{"eyebrow":"כיתה ד׳ · מסלול חדש","title":"מרעיון לעמדה בעזרת בינה מלאכותית","lead":"שתי יחידות חובה: \"ההפסקה\" (ינואר) ו\"ועדת יומולדת\" (פברואר).","items":[{"k":"1 · שיעור חינוך","v":"המורה והכיתה מנתחים סיפור וקונפליקט; מקשיבים לנקודות מבט ולצרכים שונים."},{"k":"2 · תרגול אישי","v":"כל תלמיד מתנסה בבוט חינוכי סגור — הבוט עוזר לנסח, התלמיד מחליט מה נכון לו."},{"k":"3 · חזרה לכיתה","v":"מציגים עמדות, מתלבטים, מגיעים להחלטות משותפות."}],"note":"הבוט אינו לייעוץ ואינו משתף; הוא אינו מחליט עבור התלמיד. AI תומכת בלמידה — לא מחליפה אותה."},"ar":{"eyebrow":"الصف الرابع · مسار جديد","id":"class-d","items":[{"k":"1 · درس تربية","v":"تحلّل المعلمة والصف قصةً وصراعًا، ويصغيان إلى وجهات نظر واحتياجات مختلفة."},{"k":"2 · تدريب فردي","v":"يجرّب كل طالب روبوت محادثة تعليميًا مغلقًا؛ يساعد الروبوت في صياغة الأفكار، ويقرر الطالب ما يناسبه."},{"k":"3 · العودة إلى الصف","v":"يعرض الطلاب مواقفهم، ويتداولون، ويتوصلون إلى قرارات مشتركة."}],"lead":"وحدتان إلزاميتان: «الاستراحة» (يناير) و«لجنة عيد الميلاد» (فبراير).","note":"الروبوت ليس أداة للاستشارة أو للمشاركة، ولا يقرر نيابةً عن الطالب. يدعم الذكاء الاصطناعي التعلّم ولا يحل محله.","title":"من فكرة إلى موقف بمساعدة الذكاء الاصطناعي"}},{"id":"minecraft","layout":"split","he":{"eyebrow":"AI Craft · למידה מבוססת משחק","title":"מתחת לפני השטח — ניסוח, בדיקה וביקורת","lead":"במשחק הראשון נבחרת STEM מעצבת פסלונים בעזרת עוזר AI לתחרות גיימינג.","items":[{"k":"מה לומדים?","v":"פרומפט מפורט, זיהוי טעויות והטיות, בדיקת תוצרים ושמירה על פרטיות."},{"k":"איך זה נבדק?","v":"שני משחקי חובה, כל אחד כ־2 שיעורים; תעודה על השלמת המסלול."},{"k":"ערכת מורה","v":"מצגת פתיחה, מצגת סיכום עם דיון, מערך שיעור ודף פתרונות."},{"k":"לוח בקרה","v":"מעקב בית־ספרי אחר התקדמות, זמן משחק ותעודות."}],"note":"המשחק השני: Read Smart — צוות עוזרים בסוכנות בלשים; הוצג בוובינר רק באופן חלקי. אין במשחקים אינטגרציה של AI אמיתי."},"ar":{"eyebrow":"AI Craft · التعلّم القائم على الألعاب","id":"minecraft","items":[{"k":"ما الذي نتعلّمه؟","v":"صياغة موجّه نصي مفصّل، واكتشاف الأخطاء والتحيّزات، وفحص المخرجات، والحفاظ على الخصوصية."},{"k":"كيف يتم التحقّق؟","v":"لعبتان إلزاميتان، تستغرق كل منهما نحو درسين؛ وتُمنح شهادة عند إكمال المسار."},{"k":"حقيبة المعلّم","v":"عرض تقديمي افتتاحي، وعرض ختامي يتضمن نقاشًا، وخطة درس، وورقة حلول."},{"k":"لوحة البيانات","v":"متابعة التقدّم، ووقت اللعب، والشهادات على مستوى المدرسة."}],"lead":"في اللعبة الأولى، يصمّم فريق STEM تماثيل صغيرة بمساعدة مساعد AI للمشاركة في مسابقة ألعاب إلكترونية.","note":"اللعبة الثانية: Read Smart — فريق من المساعدين في وكالة تحقيقات؛ عُرضت في الويبينار بصورة جزئية فقط. لا تتضمن الألعاب تكاملًا مع AI حقيقي.","title":"تحت السطح — الصياغة والاختبار والنقد"}},{"id":"more-tools","layout":"cards","he":{"eyebrow":"עוד הזדמנויות לכיתות ה׳–ו׳","title":"יחידות שעובדות בתוך השגרה","lead":"אפשר לשלב בכיתה, בלמידה עצמאית ובמסגרת 30 שעות הלמידה מרחוק.","items":[{"k":"יחידות AI · מט״ח","v":"2 יחידות: יצירת תוכן, זיהוי דיפ־פייק, שאלות אתיות על שיתוף תמונות וסרטונים, שימוש בצ׳אט לצרכים רגשיים."},{"k":"יחידות מדעים · מט״ח","v":"כיתה ה׳: \"איך ממציאים מוצר?\" · כיתה ו׳: \"יחסי גומלין וקשרי קיום\". תיקי חקירה ובדיקת תשובות AI."},{"k":"גלים פרו · סנונית","v":"4 יחידות שאינן משויכות למקצוע; שאלות ופעילויות אינטראקטיביות ודשבורדים."},{"k":"עקרון מנחה","v":"להתחיל מיחידת חובה אחת, לראות איך הכיתה מגיבה — ואז להרחיב."}],"note":"העבודה עם AI בכיתה צריכה לשרת את המטרה הפדגוגית — לא להיפך."},"ar":{"eyebrow":"فرص إضافية للصفين الخامس والسادس","id":"more-tools","items":[{"k":"وحدات AI · מט״ח","v":"وحدتان: إنشاء المحتوى، والتعرّف على التزييف العميق، وأسئلة أخلاقية حول مشاركة الصور ومقاطع الفيديو، واستخدام المحادثة لتلبية احتياجات عاطفية."},{"k":"وحدات العلوم · מט״ח","v":"الصف الخامس: «كيف نبتكر منتجًا؟» · الصف السادس: «التفاعلات والعلاقات اللازمة لاستمرار الحياة». ملفات استقصاء وفحص لإجابات AI."},{"k":"غاليم برو · سنونيت","v":"4 وحدات غير مرتبطة بمادة دراسية؛ أسئلة وأنشطة تفاعلية ولوحات بيانات."},{"k":"مبدأ توجيهي","v":"ابدؤوا بوحدة إلزامية واحدة، ولاحظوا استجابة الصف — ثم توسّعوا."}],"lead":"يمكن دمجها في الصف، وفي التعلّم المستقل، وضمن إطار ساعات التعلّم عن بُعد الثلاثين.","note":"ينبغي أن يخدم العمل مع AI في الصف الهدف التربوي — لا العكس.","title":"وحدات تنسجم مع الروتين اليومي"}},{"id":"grades-7-8","layout":"keyvalue","he":{"eyebrow":"שכבות ז׳–ח׳","title":"מה חובה ומה בחירה?","lead":"הכניסה לפעילות בשכבות ז׳–ח׳ — דרך בית הספר הווירטואלי בלבד.","items":[{"k":"שכבה ז׳","v":"4 יחידות חובה + 2 יחידות בחירה. את 4 יחידות החובה יש ללמד במהלך ינואר. מטרה: העמקת הכשירויות מהיסודי."},{"k":"שכבה ח׳","v":"20 שעות חובה מספק תוכן שנבחר במחוז; 4 שעות מתוכן בינואר. הלמידה מתחילה ב־17.1 — לא לפני."},{"k":"מי בוחר ספק?","v":"ממונה התקשוב במחוז בוחר את ספק התוכן לשכבה ח׳."},{"k":"הדרכות","v":"ייערכו הדרכות מסודרות גם לשכבה ז׳ וגם לשכבה ח׳."}],"note":"בית ספר שאינו לקוח של גלים פרו: סנונית תפתח את היחידות לאחר השארת פרטים."},"ar":{"eyebrow":"الصفان السابع والثامن","id":"grades-7-8","items":[{"k":"الصف السابع","v":"4 وحدات إلزامية + وحدتا اختيار. يجب تدريس الوحدات الإلزامية الأربع خلال شهر يناير. الهدف: تعميق الكفايات المكتسبة في المرحلة الابتدائية."},{"k":"الصف الثامن","v":"20 ساعة إلزامية من محتوى يختاره اللواء؛ 4 ساعات منها في يناير. يبدأ التعلّم في 17.1 — وليس قبل ذلك."},{"k":"من يختار المزوّد؟","v":"يختار مسؤول تكنولوجيا المعلومات والاتصالات في اللواء مزوّد المحتوى للصف الثامن."},{"k":"التدريبات","v":"ستُعقد تدريبات منظّمة للصفين السابع والثامن."}],"lead":"الدخول إلى النشاط في الصفين السابع والثامن يكون عبر المدرسة الافتراضية فقط.","note":"المدرسة التي لا تتعامل مع غاليم برو: ستتيح سنونيت الوحدات بعد تقديم بيانات الاتصال.","title":"ما هو إلزامي وما هو اختياري؟"}},{"id":"timeline","layout":"timeline","he":{"eyebrow":"עשו סדר ביומן","title":"ציר הזמן — מדצמבר 2026 ועד מאי 2027","lead":"לחצו על תאריך כדי לראות את הפעולה הנדרשת.","items":[{"k":"27.12","v":"כל התכנים אמורים להיות מונגשים באופן מסודר לבתי הספר."},{"k":"03.01","v":"פתיחה חגיגית של המהלך."},{"k":"11.01","v":"מפגש מנהלים נוסף בנושא STEM ביסודי."},{"k":"17.01","v":"תחילת הלמידה לשכבה ח׳ (לא לפני); בתי הספר בחברה הערבית חוזרים מחופשה ומתחילים בתהליך."},{"k":"25.01","v":"תחילת הפעילות בבוט החברתי \"בינת הלב\" — אחרי מערכי ההכנה."},{"k":"31.01","v":"מתחם פיתוח מקצועי בירושלים (התאריך תוקן בהודעה)."},{"k":"31.03","v":"יעד השלמת רכישת הכשירות (לפי שהוצג; יש להמתין לעדכוני המחוז)."},{"k":"סוף מאי","v":"100% מהתלמידים ירכשו כישורי AI; שכבה ח׳ משלימה את יתרת השעות."}],"note":"במהלך ינואר יתקיימו גם וובינרים לתלמידים, מורי ורכזי מתמטיקה, ואתגר חלל בשבוע החלל."},"ar":{"eyebrow":"رتّبوا مواعيدكم","id":"timeline","items":[{"k":"27.12","v":"من المفترض أن تكون جميع المواد متاحة للمدارس بصورة منظّمة."},{"k":"03.01","v":"الافتتاح الاحتفالي للمبادرة."},{"k":"11.01","v":"لقاء إضافي للمديرين حول STEM في المرحلة الابتدائية."},{"k":"17.01","v":"بدء التعلّم للصف الثامن (ليس قبل هذا التاريخ)؛ تعود المدارس في المجتمع العربي من العطلة وتبدأ العملية."},{"k":"25.01","v":"بدء النشاط في الروبوت الاجتماعي «بينة القلب» — بعد تنفيذ خطط التحضير."},{"k":"31.01","v":"مجمّع للتطوير المهني في القدس (عُدّل التاريخ في الإشعار)."},{"k":"31.03","v":"الموعد المستهدف لاستكمال اكتساب الكفاية (وفقًا لما عُرض؛ ينبغي انتظار تحديثات اللواء)."},{"k":"نهاية مايو","v":"سيكتسب 100% من الطلاب مهارات AI؛ ويستكمل الصف الثامن الساعات المتبقية."}],"lead":"انقروا على التاريخ للاطّلاع على الإجراء المطلوب.","note":"ستُعقد خلال يناير أيضًا ندوات إلكترونية للطلاب، ولمعلّمي الرياضيات ومنسّقيها، وتحدّي الفضاء خلال أسبوع الفضاء.","title":"الجدول الزمني — من ديسمبر 2026 حتى مايو 2027"}},{"id":"marathon","layout":"pillars","he":{"eyebrow":"מרתון ישראל ריאלית","title":"ארבעה ערוצים — למידה אחת","lead":"המרתון אינו הפסקה מהלמידה; הוא חלק ממנה, בתוך התוכנית המעודכנת ובהנחיות המפמ״ר.","items":[{"k":"לומדות","v":"פעילויות ומשימות Moodle לפי שכבות גיל; לב המרתון — משימות כיתות ה׳–ו׳."},{"k":"תחרויות","v":"אתגר הכוכבים (יותר מ־1,300 בתי ספר נרשמו), תחרות אקזיט, חדר בריחה, שבוע החלל ומשדר החלל."},{"k":"יחידות הוראה","v":"3 יחידות העמקה חדשות במתמטיקה לכיתות ה׳–ו׳, מבוססות חקר ובעיות מחיי היום־יום."},{"k":"סביבות מכוונות","v":"חוויות חקר ומשחקים, פורטל AI Craft, מפת המרתון בבית הספר הווירטואלי."}],"note":"המסלולים אושרו על ידי החמ״ד ובשיתוף החינוך המיוחד והאגפים. להצלחה נדרשת גם היערכות בית־ספרית — לא רק התלהבות."},"ar":{"eyebrow":"ماراثون إسرائيل الواقعية","id":"marathon","items":[{"k":"وحدات تعليمية تفاعلية","v":"أنشطة ومهام على Moodle بحسب الفئات العمرية؛ ومحور الماراثون هو مهام الصفين الخامس والسادس."},{"k":"مسابقات","v":"تحدّي النجوم (سجّلت أكثر من 1,300 مدرسة)، ومسابقة إكزيت، وغرفة هروب، وأسبوع الفضاء، والبث الفضائي."},{"k":"وحدات تدريسية","v":"3 وحدات جديدة لتعميق تعلّم الرياضيات للصفين الخامس والسادس، تستند إلى الاستقصاء ومشكلات من الحياة اليومية."},{"k":"بيئات مخصّصة","v":"تجارب استقصاء وألعاب، وبوابة AI Craft، وخريطة الماراثون في المدرسة الافتراضية."}],"lead":"الماراثون ليس استراحة من التعلّم؛ بل هو جزء منه، ضمن البرنامج المحدّث ووفق تعليمات מפמ״ר.","note":"أُقرّت المسارات من قِبل التعليم الديني الحكومي (חמ״ד)، وبالتعاون مع التعليم الخاص والأقسام. يتطلب النجاح استعدادًا مدرسيًا أيضًا — لا الحماس وحده.","title":"أربعة مسارات — تعلّم واحد"}},{"id":"recognition","layout":"cards","he":{"eyebrow":"הזדמנויות לצוותים","title":"פרס החדשנות ופיתוח מקצועי","lead":"שתי דרכים חזקות להפוך כוונה למעשה בכיתה.","items":[{"k":"פרס החדשנות","v":"שנה שנייה; הפרס גדל ומסלולי הזכייה הורחבו. חט״ב וחט״ע במסלולים נפרדים; בתי ספר שמונה־שנתיים יכולים להגיש למסלול חט״ב."},{"k":"מתחמי פיתוח מקצועי","v":"אמצע–סוף ינואר עד השבוע הראשון של פברואר; סדנאות עומק מחוזיות למורי מדעים ומתמטיקה, עם כלים ליישום בכיתה."},{"k":"שני סבבים","v":"בוקר עד 13:00 וסבב נוסף עד 17:00 — כדי לאפשר הגעה של צוותים."},{"k":"אופן ההגשה","v":"המידע יונגש בהמשך דרך המחוז והפיקוח; אין עדיין מועד הגשה מדויק בוובינר."}],"note":"וובינר על פרס החדשנות — באותו יום ב־18:30; התאריך יפורסם."},"ar":{"eyebrow":"فرص للفرق","id":"recognition","items":[{"k":"جائزة الابتكار","v":"السنة الثانية؛ ازدادت قيمة الجائزة وتوسّعت مسارات الفوز. للمرحلتين الإعدادية والثانوية مساران منفصلان؛ ويمكن للمدارس ذات السنوات الدراسية الثماني التقدّم لمسار المرحلة الإعدادية."},{"k":"مجمّعات التطوير المهني","v":"من منتصف يناير إلى نهايته وحتى الأسبوع الأول من فبراير؛ ورشات معمّقة على مستوى الألوية لمعلّمي العلوم والرياضيات، تتضمن أدوات للتطبيق في الصف."},{"k":"دورتان","v":"دورة صباحية حتى الساعة 13:00، ودورة إضافية حتى الساعة 17:00 — لإتاحة المشاركة للفرق."},{"k":"آلية التقديم","v":"ستُتاح المعلومات لاحقًا عبر اللواء والإشراف؛ ولم يُحدَّد موعد دقيق للتقديم في الويبينار."}],"lead":"هناك طريقتان فعّالتان لتحويل النية إلى ممارسة في الصف.","note":"ويبينار حول جائزة الابتكار — في اليوم نفسه عند الساعة 18:30؛ وسيُعلن عن التاريخ.","title":"جائزة الابتكار والتطوير المهني"}},{"id":"manager-steps","layout":"flow","he":{"eyebrow":"ההנחיות המעשיות","title":"6 צעדים למנהל/ת — מהחלטה לביצוע","lead":"המנהל מוביל עם צוות, ולא לבדו.","items":[{"k":"1","v":"בחרו מסלול מרכזי לה׳–ו׳ ולכיתה ד׳; מנו מוביל/ה וצוות הובלה."},{"k":"2","v":"שבצו את משימות ינואר ולומדות החובה בשעות ההוראה הקבועות."},{"k":"3","v":"בדקו תשתיות: חדר מורים, ציוד, זיהוי אחיד, Moodle וכיתות/קבוצות."},{"k":"4","v":"פנו זמן למורים ללמידה, התנסות וטעייה; התחילו בפיילוט כיתה אחת."},{"k":"5","v":"עקבו דרך דשבורדים ומפקחות STEM — זהו חסמים בזמן אמת."},{"k":"6","v":"שימו במרכז את הלמידה: מה התלמידים מבינים, מסוגלים לעשות ומיישמים."}],"note":"במקביל: סגרו לומדות שלא הושלמו בחודשים קודמים; עודדו השתתפות במתחמי פיתוח מקצועי ובפרס החדשנות."},"ar":{"eyebrow":"الإرشادات العملية","id":"manager-steps","items":[{"k":"1","v":"اختاروا مسارًا مركزيًا للصفين الخامس والسادس وللصف الرابع؛ وعيّنوا قائدًا/قائدة وفريق قيادة."},{"k":"2","v":"أدرجوا مهام يناير والوحدات التعليمية الإلزامية ضمن ساعات التدريس الثابتة."},{"k":"3","v":"تحقّقوا من البنية التحتية: غرفة المعلّمين، والمعدات، ونظام تسجيل دخول موحّد، وMoodle، والصفوف/المجموعات."},{"k":"4","v":"خصّصوا للمعلّمين وقتًا للتعلّم والتجربة والمحاولة والخطأ؛ وابدؤوا بتجربة رائدة في صف واحد."},{"k":"5","v":"تابعوا عبر لوحات البيانات ومفتشات STEM — وحدّدوا العوائق فورًا."},{"k":"6","v":"اجعلوا التعلّم محور التركيز: ما الذي يفهمه الطلاب، وما الذي يستطيعون فعله وتطبيقه؟"}],"lead":"يقود المدير العمل مع فريق، لا بمفرده.","note":"وبالتوازي: استكملوا الوحدات التعليمية التي لم تُنجز في الأشهر السابقة؛ وشجّعوا المشاركة في مجمّعات التطوير المهني وجائزة الابتكار.","title":"6 خطوات للمدير/ة — من القرار إلى التنفيذ"}},{"id":"roles","layout":"roles","he":{"eyebrow":"מי עושה מה","title":"תפקידים בבית הספר — חלוקת אחריות","lead":"כל תפקיד תורם למהלך; ההצלחה תלויה בתיאום.","items":[{"k":"מנהל/ת","v":"חזון, תיעדוף, הקצאת זמן, תשתיות, מעקב ושותפויות."},{"k":"מפקח/ת STEM","v":"ליווי, העברת נתוני דשבורד, זיהוי חסמים והסרתם."},{"k":"רכז/ת תקשוב","v":"זיהוי, Moodle, פתיחת כיתות, תמיכה טכנית."},{"k":"רכז/ת חינוך חברתי","v":"מסלול כיתה ד׳, \"בינת הלב\", מערכי \"ההפסקה\" ו\"ועדת יומולדת\"."},{"k":"רכז/ת פדגוגי/ת או שילוב","v":"התאמות להטרוגניות, ליווי מורים ותכנון למידה."},{"k":"מורות ומורי מדעים","v":"יחידות STEM, בדיקת טענות AI, תיקי חקר ודגש על חשיבה ביקורתית."}],"note":"זהו לא מסמך סמכויות — זה מפת עבודה; בית הספר מתאים תפקידים לפי המבנה שלו."},"ar":{"eyebrow":"من يفعل ماذا","id":"roles","items":[{"k":"المدير/ة","v":"الرؤية، وتحديد الأولويات، وتخصيص الوقت، والبنية التحتية، والمتابعة، والشراكات."},{"k":"مفتش/ة STEM","v":"المرافقة، ونقل بيانات لوحات البيانات، وتحديد العوائق وإزالتها."},{"k":"منسّق/ة تكنولوجيا المعلومات والاتصالات","v":"التعريف، وMoodle، وفتح الصفوف، والدعم التقني."},{"k":"منسّق/ة التربية الاجتماعية","v":"مسار الصف الرابع، و«بينة القلب»، وخطط «الاستراحة» و«لجنة أعياد الميلاد»."},{"k":"منسّق/ة تربوي/ة أو دمج","v":"ملاءمة التعلّم للتنوّع، ومرافقة المعلّمين، وتخطيط التعلّم."},{"k":"معلّمات ومعلّمو العلوم","v":"وحدات STEM، وفحص ادعاءات AI، وملفات الاستقصاء، والتركيز على التفكير النقدي."}],"lead":"يسهم كل دور في المبادرة؛ ويعتمد النجاح على التنسيق.","note":"هذه ليست وثيقة صلاحيات، بل خريطة عمل؛ وتكيّف المدرسة الأدوار وفق بنيتها.","title":"الأدوار في المدرسة — توزيع المسؤوليات"}},{"id":"support","layout":"pillars","he":{"eyebrow":"תמיכה ומעטפת","title":"אתם לא לבד במהלך","lead":"מהמטה, דרך המחוז ועד הספק — יש מעטפת תמיכה.","items":[{"k":"ערכות","v":"ערכת מנהל, ערכת מפקח וערכת צוות חינוכי; עלון מנהלים חודשי; צ׳ק־ליסט חודשי ולוח גאנט."},{"k":"ליווי","v":"מחוזות, מפקחות STEM, וובינרים, מתחמי פיתוח מקצועי ותמיכת ספקים."},{"k":"נתונים","v":"דשבורדים לזיהוי פערים; נתוני ביצוע ממפקחות STEM."},{"k":"יוזמות","v":"מנהלים המעוניינים ביוזמה בית־ספרית ממלאים טופס וקובעים פגישת חשיבה עם הצוות."}],"note":"שאלות מהצ׳אט יאוספו למסמך Q&A שיופץ; אפשר לפנות גם דרך הפיקוח והמחוז."},"ar":{"eyebrow":"الدعم والمساندة","id":"support","items":[{"k":"الحُزَم","v":"حقيبة للمدير، وحقيبة للمفتش، وحقيبة للفريق التربوي؛ ونشرة شهرية للمديرين؛ وقائمة تحقق شهرية ومخطط غانت."},{"k":"المرافقة","v":"الألوية، ومفتشات STEM، والندوات الإلكترونية، ومجمّعات التطوير المهني، ودعم المزوّدين."},{"k":"البيانات","v":"لوحات بيانات لتحديد الفجوات؛ وبيانات الأداء من مفتشات STEM."},{"k":"المبادرات","v":"يملأ المديرون المهتمون بمبادرة مدرسية نموذجًا ويحدّدون موعدًا لجلسة تفكير مع الفريق."}],"lead":"من المقرّ الرئيسي، مرورًا باللواء، وصولًا إلى المزوّد — هناك منظومة دعم متكاملة.","note":"ستُجمع الأسئلة الواردة في المحادثة في وثيقة أسئلة وأجوبة (Q&A) ستُوزّع؛ ويمكن التواصل أيضًا عبر الإشراف واللواء.","title":"لستم وحدكم في هذه المبادرة"}},{"id":"closing","layout":"closing","he":{"eyebrow":"לסיום","title":"שלוש החלטות לשבוע הראשון","lead":"אין צורך לעשות הכול ביום אחד — צריך להתחיל נכון.","items":[{"k":"מסלול","v":"איזה מסלול מרכזי בוחר בית הספר לה׳–ו׳? ומה עושים בכיתה ד׳?"},{"k":"יומן","v":"אילו משימות ינואר נכנסות למערכת השעות השבוע?"},{"k":"פיילוט","v":"איזו מורה ואיזו כיתה יובילו התנסות ראשונה — ומה נלמד ממנה?"}],"note":"מבוסס על וובינר משרד החינוך \"מרתון ישראל ריאלית — יוצאים לדרך\", 22.12.2026. סיכום למידה; יש לפעול לפי הנחיות המחוז והפיקוח."},"ar":{"eyebrow":"في الختام","id":"closing","items":[{"k":"المسار","v":"ما المسار المركزي الذي تختاره المدرسة للصفين الخامس والسادس؟ وماذا ستفعل في الصف الرابع؟"},{"k":"الجدول","v":"ما مهام يناير التي ستُدرج في الجدول الدراسي هذا الأسبوع؟"},{"k":"التجربة الرائدة","v":"أي معلّمة وأي صف سيقودان التجربة الأولى — وماذا سنتعلّم منها؟"}],"lead":"ليس من الضروري إنجاز كل شيء في يوم واحد — المهم أن نبدأ على نحو صحيح.","note":"استنادًا إلى ويبينار وزارة التربية والتعليم «ماراثون إسرائيل الواقعية — ننطلق»، 22.12.2026. خلاصة للتعلّم؛ ينبغي العمل وفق تعليمات اللواء والإشراف.","title":"ثلاثة قرارات للأسبوع الأول"}}],"guidelines":[{"id":"L1","role":"leader","when":"now","he":{"title":"בחרו מסלול מרכזי אחד","text":"לה׳–ו׳: מת״ח, סנונית או מיינקראפט — לפי צורכי בית הספר והאוכלוסייה. מנו מי מוביל/ה את המסלול."},"ar":{"id":"L1","text":"للصفين الخامس والسادس: מת״ח، سنونيت أو Minecraft، وفقًا لاحتياجات المدرسة والفئة السكانية. عيّنوا من يقود المسار.","title":"اختاروا مسارًا رئيسيًا واحدًا"}},{"id":"L2","role":"leader","when":"dec","he":{"title":"שבצו את ינואר במערכת השעות","text":"הכניסו את משימות החובה והלומדות לשעות ההוראה לפי שכבה; בדקו היקף שעות והנחיות המפמ״ר."},"ar":{"id":"L2","text":"أدرجوا المهام الإلزامية والوحدات التعليمية في الحصص التدريسية بحسب الصف؛ وافحصوا عدد الساعات وتعليمات מפמ״ר.","title":"أدرجوا شهر يناير في الجدول الدراسي"}},{"id":"L3","role":"leader","when":"now","he":{"title":"סגרו פערים מחודשים קודמים","text":"בדקו אם נותרו לומדות שלא הושלמו ודאגו להשלמתן."},"ar":{"id":"L3","text":"تحقّقوا مما إذا كانت هناك وحدات تعليمية لم تُستكمل، واحرصوا على استكمالها.","title":"سدّوا الفجوات من الأشهر السابقة"}},{"id":"L4","role":"leader","when":"dec","he":{"title":"הכינו את התשתית","text":"חדר מורים, ציוד, זיהוי אחיד, Moodle, כיתות וקבוצות. פתחו את החומרים למורים להתנסות מקדימה."},"ar":{"id":"L4","text":"غرفة المعلمين، المعدات، نظام تعريف موحّد، Moodle، الصفوف والمجموعات. أتيحوا المواد للمعلمين كي يجرّبوها مسبقًا.","title":"أعدّوا البنية التحتية"}},{"id":"L5","role":"leader","when":"jan","he":{"title":"התחילו בפיילוט כיתה אחת","text":"בחרו מורה וכיתה להתנסות ראשונה, קיימו שיח פדגוגי ולמדו לפני הרחבה."},"ar":{"id":"L5","text":"اختاروا معلمًا وصفًا لإجراء التجربة الأولى، واعقدوا نقاشًا تربويًا وتعلّموا قبل التوسّع.","title":"ابدؤوا بتجربة أولية في صف واحد"}},{"id":"L6","role":"leader","when":"jan","he":{"title":"נהלו מעקב ולמידה","text":"השתמשו בדשבורדים ובנתוני מפקחות STEM; זהו חסמים בזמן אמת. מדדו הבנה ויכולות — לא רק מספר יחידות."},"ar":{"id":"L6","text":"استخدموا لوحات المعلومات وبيانات مفتشات STEM، وحدّدوا العوائق في الوقت الفعلي. قيسوا الفهم والقدرات، لا عدد الوحدات فقط.","title":"تابعوا التقدّم والتعلّم"}},{"id":"L7","role":"leader","when":"now","he":{"title":"ודאו הזדמנות שווה","text":"בדקו שהפעילויות מותאמות לגיל, למגזר ולצרכים — ושאינן מוגבלות למצטיינים."},"ar":{"id":"L7","text":"تحقّقوا من ملاءمة الأنشطة للعمر والقطاع والاحتياجات، ومن أنها لا تقتصر على المتفوقين.","title":"احرصوا على تكافؤ الفرص"}},{"id":"L8","role":"leader","when":"jan","he":{"title":"עודדו צוותים להשתתף","text":"מתחמי פיתוח מקצועי מחוזיים, וובינרים ופרס החדשנות (שנה שנייה)."},"ar":{"id":"L8","text":"مساحات التطوير المهني على مستوى الألوية، والندوات الإلكترونية، وجائزة الابتكار (السنة الثانية).","title":"شجّعوا الطواقم على المشاركة"}},{"id":"L9","role":"leader","when":"later","he":{"title":"בקשו פגישת חשיבה","text":"מלאו את הטופס ליוזמה בית־ספרית ב-STEM/AI; אפשר לפנות גם דרך הפיקוח והמחוז."},"ar":{"id":"L9","text":"املؤوا استمارة المبادرة المدرسية في STEM/AI؛ ويمكن أيضًا التوجّه عبر الإشراف واللواء.","title":"اطلبوا عقد جلسة تفكير"}},{"id":"I1","role":"inspector","when":"now","he":{"title":"ללוו את בחירת המסלול","text":"ודאו התאמה לאוכלוסייה, לצוות ולשכבות; הכירו את החלופות יחד עם בית הספר."},"ar":{"id":"I1","text":"تحقّقوا من ملاءمة المسار للفئة السكانية والطواقم والصفوف، وتعرّفوا إلى البدائل بالتعاون مع المدرسة.","title":"رافقوا اختيار المسار"}},{"id":"I2","role":"inspector","when":"jan","he":{"title":"העבירו נתוני דשבורד","text":"סייעו למעקב אחר ביצוע הלמידה וזהו פערים."},"ar":{"id":"I2","text":"ساعدوا في متابعة تنفيذ التعلّم وتحديد الفجوات.","title":"انقلوا بيانات لوحة المعلومات"}},{"id":"I3","role":"inspector","when":"jan","he":{"title":"הסירו חסמים","text":"תשתיות, זיהוי, הדרכות ותיאום בין בעלי התפקידים."},"ar":{"id":"I3","text":"البنية التحتية، والتعريف، والتدريبات، والتنسيق بين أصحاب الأدوار.","title":"أزيلوا العوائق"}},{"id":"I4","role":"inspector","when":"now","he":{"title":"ודאו תכנון בית־ספרי","text":"שכל בית ספר משבץ את ינואר בשעות הקבועות ושמורים מקבלים ליווי."},"ar":{"id":"I4","text":"احرصوا على أن تدرج كل مدرسة شهر يناير ضمن الساعات الثابتة، وأن يحصل المعلمون على المرافقة.","title":"تحقّقوا من التخطيط المدرسي"}},{"id":"I5","role":"inspector","when":"later","he":{"title":"העבירו צרכים למטה","text":"אספו שאלות מהשטח והעבירו להתאמת מענים."},"ar":{"id":"I5","text":"اجمعوا الأسئلة من الميدان وأحيلوها لتكييف الاستجابات.","title":"انقلوا الاحتياجات إلى الإدارة المركزية"}},{"id":"S1","role":"stem","when":"now","he":{"title":"מפו את המשימות לפי שכבות","text":"ה׳–ו׳: מסלול נבחר; ז׳: 4 חובה + 2 בחירה; ח׳: 20 שעות, 4 בינואר."},"ar":{"id":"S1","text":"الصفان الخامس والسادس: مسار مختار؛ الصف السابع: 4 إلزامية + 2 اختياريتان؛ الصف الثامن: 20 ساعة، منها 4 في يناير.","title":"حدّدوا المهام بحسب الصفوف"}},{"id":"S2","role":"stem","when":"now","he":{"title":"הכינו את סביבת Moodle","text":"פתחו כיתות/קבוצות, בדקו זיהוי ותשתיות; תאמו עם רכזת השפה/תקשוב והמחוז."},"ar":{"id":"S2","text":"افتحوا الصفوف والمجموعات، وافحصوا نظام التعريف والبنية التحتية؛ ونسّقوا مع منسقة اللغة/تكنولوجيا المعلومات والاتصالات واللواء.","title":"أعدّوا بيئة Moodle"}},{"id":"S3","role":"stem","when":"jan","he":{"title":"הפעילו את המסלולים","text":"סייעו למורים ב-AI Craft, מת״ח או סנונית; הכירו ערכות מורה ודשבורדים."},"ar":{"id":"S3","text":"ساعدوا المعلمين في AI Craft وמת״ח أو سنونيت؛ وتعرّفوا إلى حقائب المعلمين ولوحات المعلومات.","title":"فعّلوا المسارات"}},{"id":"S4","role":"stem","when":"jan","he":{"title":"תאמו וובינרים והדרכות","text":"אתגר חלל, וובינרים למתמטיקה, הדרכות לז׳–ח׳ ומתחמי פיתוח מקצועי."},"ar":{"id":"S4","text":"تحدي الفضاء، وندوات إلكترونية للرياضيات، وتدريبات للصفين السابع والثامن، ومساحات التطوير المهني.","title":"نسّقوا الندوات الإلكترونية والتدريبات"}},{"id":"S5","role":"stem","when":"jan","he":{"title":"דווחו והתאימו מענים","text":"נתחו נתוני השתתפות והשלמה; החזירו תמונה למנהל/ת ולמפקח/ת."},"ar":{"id":"S5","text":"حلّلوا بيانات المشاركة والاستكمال، وقدّموا صورة عن الوضع للمدير/ة والمفتش/ة.","title":"أبلغوا وكيّفوا الاستجابات"}},{"id":"T1","role":"teacher","when":"now","he":{"title":"הכירו את המסלולים","text":"קראו את החומרים, צפו במצגות המורה והשתתפו בהדרכה לפני הבחירה."},"ar":{"id":"T1","text":"اقرؤوا المواد، وشاهدوا عروض المعلم، وشاركوا في تدريب قبل الاختيار.","title":"تعرّفوا إلى المسارات"}},{"id":"T2","role":"teacher","when":"jan","he":{"title":"כיתה ד׳ — הובילו את הרצף","text":"שיעור חינוך → תרגול אישי בבוט הסגור → חזרה לדיון כיתתי ולהחלטות משותפות."},"ar":{"id":"T2","text":"حصة تربية صفية ← تدريب فردي في روبوت المحادثة المغلق ← العودة إلى النقاش الصفي والقرارات المشتركة.","title":"الصف الرابع — قودوا التسلسل"}},{"id":"T3","role":"teacher","when":"jan","he":{"title":"ה׳–ו׳ — השלימו קודם חובה","text":"התחילו ביחידות החובה של המסלול הנבחר; אפשר לשלב גם 30 שעות למידה מרחוק."},"ar":{"id":"T3","text":"ابدؤوا بوحدات المسار الإلزامية المختار؛ ويمكن أيضًا دمج 30 ساعة من التعلّم عن بُعد.","title":"الصفان الخامس والسادس — استكملوا الإلزامي أولًا"}},{"id":"T4","role":"teacher","when":"jan","he":{"title":"שלבו AI בשיעורי מדעים","text":"עבדו עם תיקי חקר, בדקו תשובות AI מול מקורות ועודדו השערות והסברים."},"ar":{"id":"T4","text":"اعملوا بملفات الاستقصاء، وافحصوا إجابات AI بمقارنتها بالمصادر، وشجّعوا على وضع الفرضيات وتقديم التفسيرات.","title":"ادمجوا AI في دروس العلوم"}},{"id":"T5","role":"teacher","when":"jan","he":{"title":"שמרו על שיקול דעת מקצועי","text":"המלצת מערכת אינה מחליפה את המורה; בדקו התאמה, רמזים, פרטיות והטיות."},"ar":{"id":"T5","text":"توصية النظام لا تحل محل المعلم؛ افحصوا الملاءمة والتلميحات والخصوصية والتحيّزات.","title":"حافظوا على الحكم المهني"}},{"id":"C1","role":"counselor","when":"jan","he":{"title":"כיתה ד׳ — \"מרעיון לעמדה\"","text":"הובילו את המסלול עם המחנכת; \"ההפסקה\" בינואר ו\"ועדת יומולדת\" בפברואר."},"ar":{"id":"C1","text":"قودوا المسار بالتعاون مع معلمة الصف؛ «الاستراحة» في يناير و«لجنة عيد الميلاد» في فبراير.","title":"الصف الرابع — «من فكرة إلى موقف»"}},{"id":"C2","role":"counselor","when":"jan","he":{"title":"הכינו את \"בינת הלב\"","text":"ודאו מערכי הכנה לפני הכניסה ב־25.1 ולוו את הדיון הערכי."},"ar":{"id":"C2","text":"تحقّقوا من إعداد خطط التحضير قبل البدء في 25.1، ورافقوا النقاش القيمي.","title":"أعدّوا «بينات هاليف»"}},{"id":"A1","role":"all","when":"now","he":{"title":"קראו את מסמכי התפיסה","text":"\"למידה בעידן הבינה המלאכותית: לטפח ולהגן\", מודל כשירות 2.0 ומסמך שימוש אתי."},"ar":{"id":"A1","text":"«التعلّم في عصر الذكاء الاصطناعي: الرعاية والحماية»، ونموذج الكفاءات 2.0، ووثيقة الاستخدام الأخلاقي.","title":"اقرؤوا وثائق التصوّر"}},{"id":"A2","role":"all","when":"jan","he":{"title":"שמרו על 6 עוגנים","text":"הוגנות, מוגנות, אחריותיות, שקיפות, קשר אנושי וחשיבה ביקורתית."},"ar":{"id":"A2","text":"الإنصاف، والحماية، والمساءلة، والشفافية، والعلاقة الإنسانية، والتفكير النقدي.","title":"حافظوا على الركائز الست"}},{"id":"A3","role":"all","when":"now","he":{"title":"תכננו למידה פעילה","text":"חקר, בעיה אמיתית, עבודה שיתופית, הצגת תוצר ומשוב."},"ar":{"id":"A3","text":"الاستقصاء، ومشكلة حقيقية، والعمل التعاوني، وعرض نتاج، وتقديم تغذية راجعة.","title":"خطّطوا لتعلّم نشط"}}],"quiz":[{"id":"q1","answer":0,"he":{"q":"מה נדרש מכיתות ה׳–ו׳ השנה?","opts":["לבחור מסלול מרכזי אחד לבית הספר","להפעיל את כל ארבעת המסלולים בכל בית ספר","אין מסלול מרכזי","רק מיינקראפט"],"exp":"השנה בוחרים מסלול מרכזי אחד מתוך מת״ח, סנונית או מיינקראפט."},"ar":{"exp":"يُختار هذا العام مسار رئيسي واحد من بين מת״ח، سنونيت أو Minecraft.","id":"q1","opts":["اختيار مسار رئيسي واحد للمدرسة","تفعيل المسارات الأربعة كلها في كل مدرسة","لا يوجد مسار رئيسي","Minecraft فقط"],"q":"ما المطلوب من الصفين الخامس والسادس هذا العام؟"}},{"id":"q2","answer":2,"he":{"q":"מתי מתחילה הלמידה לשכבה ח׳?","opts":["3.1","11.1","17.1 — ולא לפני","25.1"],"exp":"17 בינואר, דרך בית הספר הווירטואלי, בספק התוכן שנבחר במחוז."},"ar":{"exp":"في 17 يناير، عبر المدرسة الافتراضية، لدى مزوّد المحتوى الذي اختير في اللواء.","id":"q2","opts":["3.1","11.1","17.1 — وليس قبل ذلك","25.1"],"q":"متى يبدأ التعلّم للصف الثامن؟"}},{"id":"q3","answer":1,"he":{"q":"מי בעל/ת המילה האחרונה כשמערכת AI ממליצה על רמה או רמז?","opts":["האלגוריתם","המורה","התלמיד/ה","המפקח/ת"],"exp":"שיקול דעת המורה גובר על המלצת המערכת."},"ar":{"exp":"حكم المعلم المهني يعلو على توصية النظام.","id":"q3","opts":["الخوارزمية","المعلم","الطالب/ة","المفتش/ة"],"q":"من له الكلمة الأخيرة عندما يوصي نظام AI بمستوى أو تلميح؟"}},{"id":"q4","answer":2,"he":{"q":"כמה שעות חובה נדרשות לשכבה ח׳?","opts":["4","10","20","40"],"exp":"20 שעות חובה; 4 מהן בינואר."},"ar":{"exp":"20 ساعة إلزامية؛ 4 منها في يناير.","id":"q4","opts":["4","10","20","40"],"q":"كم ساعة إلزامية مطلوبة للصف الثامن؟"}},{"id":"q5","answer":2,"he":{"q":"מהו המסלול החדש לכיתה ד׳?","opts":["AI Craft","בינת הלב","מרעיון לעמדה","אתגר הכוכבים"],"exp":"שתי יחידות: \"ההפסקה\" ו\"ועדת יומולדת\"."},"ar":{"exp":"وحدتان: «الاستراحة» و«لجنة عيد الميلاد».","id":"q5","opts":["AI Craft","بينات هاليف","من فكرة إلى موقف","تحدي النجوم"],"q":"ما المسار الجديد للصف الرابع؟"}},{"id":"q6","answer":1,"he":{"q":"מה צריך לבנות לפני פתיחת שימוש בכלי AI?","opts":["רק חיבור לאינטרנט","מיומנויות יסוד","מצלמה","תשלום"],"exp":"קודם מניחים יסודות ומיומנויות יסוד; AI לא בא במקומן."},"ar":{"exp":"تُرسى أولًا الأسس والمهارات الأساسية؛ فالذكاء الاصطناعي لا يحل محلها.","id":"q6","opts":["الاتصال بالإنترنت فقط","المهارات الأساسية","كاميرا","دفع رسوم"],"q":"ما الذي ينبغي بناؤه قبل فتح المجال لاستخدام أدوات AI؟"}},{"id":"q7","answer":0,"he":{"q":"דרך איפה נכנסים לפעילות בשכבות ז׳–ח׳?","opts":["בבית הספר הווירטואלי","בקבוצת הוואטסאפ","בטופס נייר","במכון מחקר"],"exp":"הכניסה לשכבות ז׳–ח׳ היא דרך בית הספר הווירטואלי בלבד."},"ar":{"exp":"الدخول إلى أنشطة الصفين السابع والثامن يكون عبر المدرسة الافتراضية فقط.","id":"q7","opts":["عبر المدرسة الافتراضية","في مجموعة WhatsApp","في استمارة ورقية","في معهد أبحاث"],"q":"من أين يدخل الطلاب إلى النشاط في الصفين السابع والثامن؟"}},{"id":"q8","answer":2,"he":{"q":"מהו המדד המרכזי להצלחת המהלך?","opts":["מספר הפעילויות","מספר הלומדות","מה התלמידים מבינים ומסוגלים לעשות","מספר המורים"],"exp":"הצלחה נמדדת בלמידה, ביכולות ובפעלנות — לא רק בספירת פעילויות."},"ar":{"exp":"يُقاس النجاح بالتعلّم والقدرات والفاعلية، لا بمجرد إحصاء الأنشطة.","id":"q8","opts":["عدد الأنشطة","عدد الوحدات التعليمية","ما يفهمه الطلاب وما يستطيعون فعله","عدد المعلمين"],"q":"ما المقياس الأساسي لنجاح المبادرة؟"}}],"resources":[{"id":"r1","kind":"source","he":{"title":"הקלטת הוובינר","text":"וובינר ארצי למנהלות, מנהלים, מפקחות ומפקחים — מרתון ישראל ריאלית — יוצאים לדרך · 22.12.2026 · 89:59 דקות."},"ar":{"id":"r1","text":"ندوة إلكترونية وطنية للمديرات والمديرين والمفتشات والمفتشين — ماراثون إسرائيل للعلوم الدقيقة — ننطلق · 22.12.2026 · 89:59 دقيقة.","title":"تسجيل الندوة الإلكترونية"}},{"id":"r2","kind":"portal","he":{"title":"בית הספר הווירטואלי","text":"מסלולי ה׳–ו׳, מפת המרתון ופעילויות שכבות ז׳–ח׳."},"ar":{"id":"r2","text":"مسارات الصفين الخامس والسادس، وخريطة الماراثون، وأنشطة الصفين السابع والثامن.","title":"المدرسة الافتراضية"}},{"id":"r3","kind":"portal","he":{"title":"המרחב הפדגוגי","text":"מסמכי תפיסה, מודל כשירות 2.0, מערכי שיעור וערכות."},"ar":{"id":"r3","text":"وثائق التصوّر، ونموذج الكفاءات 2.0، وخطط الدروس والحقائب.","title":"المساحة التربوية"}},{"id":"r4","kind":"platform","he":{"title":"Moodle","text":"לומדות STEM ומשימות לפי שכבות גיל."},"ar":{"id":"r4","text":"وحدات تعليمية في STEM ومهام بحسب الفئات العمرية.","title":"Moodle"}},{"id":"r5","kind":"tool","he":{"title":"דשבורדים","text":"נתוני התקדמות, השתתפות ופערים ממפקחות STEM."},"ar":{"id":"r5","text":"بيانات التقدّم والمشاركة والفجوات من مفتشات STEM.","title":"لوحات المعلومات"}},{"id":"r6","kind":"kit","he":{"title":"ערכות המעטפת","text":"ערכת מנהל, מפקח וצוות חינוכי; עלון מנהלים חודשי; צ׳ק־ליסט ולוח גאנט."},"ar":{"id":"r6","text":"حقيبة المدير، والمفتش، والطواقم التربوية؛ ونشرة شهرية للمديرين؛ وقائمة تحقق ومخطط Gantt.","title":"حقائب الدعم"}},{"id":"r7","kind":"form","he":{"title":"טופס פגישת חשיבה","text":"למנהלים המעוניינים לפתח יוזמה בית־ספרית ב-STEM או AI."},"ar":{"id":"r7","text":"للمديرين الراغبين في تطوير مبادرة مدرسية في STEM أو AI.","title":"استمارة جلسة التفكير"}},{"id":"r8","kind":"doc","he":{"title":"מסמכי התפיסה","text":"\"למידה בעידן הבינה המלאכותית: לטפח ולהגן\" · שימוש אתי ב-AI."},"ar":{"id":"r8","text":"«التعلّم في عصر الذكاء الاصطناعي: الرعاية والحماية» · الاستخدام الأخلاقي لـAI.","title":"وثائق التصوّر"}}]};
+
+function slideBodyHtml(s){
+  var d=langData(s), items=d.items||[];
+  var simple=function(cls){ var h='<div class="'+cls+'">'; for(var i=0;i<items.length;i++){ h+='<div class="item"><div class="item-k">'+esc(items[i].k)+'</div><div class="item-v">'+esc(items[i].v)+'</div></div>'; } return h+'</div>'; };
+  if(s.layout==='cover'){
+    var h='<div class="cover-chips">';
+    U('coverChips').forEach(function(c){ h+='<span class="cover-chip">'+esc(c)+'</span>'; });
+    h+='</div><div class="cover-meta">';
+    U('coverMeta').forEach(function(m){ h+='<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'; });
+    return h+'</div>';
+  }
+  if(s.layout==='statement'){
+    var h='<div class="statement-card"><p>'+esc(d.lead)+'</p></div><div class="statement-grid">';
+    for(var i=0;i<items.length;i++){ h+='<div class="item"><div class="item-k">'+esc(items[i].k)+'</div><div class="item-v">'+esc(items[i].v)+'</div></div>'; }
+    return h+'</div>';
+  }
+  if(s.layout==='split'){
+    return '<div class="side-art"><div class="big-idea">'+esc(d.lead)+'</div><div class="art-tag">'+esc(d.eyebrow)+'</div></div>'+simple('items');
+  }
+  if(s.layout==='pillars'){
+    return simple('items'+(items.length===5?' cols-5':''));
+  }
+  if(s.layout==='flow'){
+    return simple('items'+(items.length>=6?' steps-6':''));
+  }
+  if(s.layout==='cards'){
+    return simple('items'+(items.length===4?' cols-2':''));
+  }
+  if(s.layout==='roles'){
+    return simple('items');
+  }
+  if(s.layout==='metrics' || s.layout==='keyvalue' || s.layout==='closing'){
+    return simple('items');
+  }
+  if(s.layout==='timeline'){
+    var h='<div class="timeline-wrap"><div class="tl-rail">';
+    for(var i=0;i<items.length;i++){
+      h+='<button type="button" class="tl-btn'+(i===0?' active':'')+'" data-tl="'+i+'"><span class="tl-date">'+esc(items[i].k)+'</span><span class="tl-short">'+esc(items[i].v).slice(0,74)+(items[i].v.length>74?'…':'')+'</span></button>';
+    }
+    h+='</div><div class="tl-detail" id="tlDetail"><div class="tl-big">'+esc(items[0].k)+'</div><div class="tl-text">'+esc(items[0].v)+'</div><div class="tl-hint">'+esc(U('timelineClick'))+'</div></div></div>';
+    return h;
+  }
+  return simple('items');
+}
+
+function slideHtml(s,i){
+  var d=langData(s), total=DATA.slides.length;
+  var h='<article class="slide-card slide layout-'+s.layout+(i===0?' active':'')+'" data-slide="'+i+'">';
+  h+='<div class="slide-head"><span class="eyebrow">'+esc(d.eyebrow||'')+'</span><span class="slide-no">'+esc(fmt(U('slideOf'),i+1,total))+'</span></div>';
+  h+='<h2>'+esc(d.title||'')+'</h2>';
+  if(d.lead && s.layout!=='statement' && s.layout!=='split'){ h+='<p class="slide-lead">'+esc(d.lead)+'</p>'; }
+  h+='<div class="slide-body">'+slideBodyHtml(s)+'</div>';
+  if(d.note){ h+='<div class="slide-note">'+esc(d.note)+'</div>'; }
+  var left=(s.layout==='cover'||s.layout==='closing')?U('credit'):U('appTitle');
+  h+='<div class="slide-footer"><span>'+esc(left)+'</span><span>'+esc(U('org'))+'</span></div>';
+  return h+'</article>';
+}
+
+function renderDeck(){
+  el('deck').innerHTML=DATA.slides.map(slideHtml).join('');
+  updateDeckUI();
+}
+function updateDeckUI(){
+  var slides=el('deck').children, total=DATA.slides.length;
+  for(var i=0;i<slides.length;i++){ slides[i].classList.toggle('active', i===state.slide); }
+  var pct=Math.round(((state.slide+1)/total)*100);
+  el('progressBar').style.width=pct+'%';
+  el('deckCount').textContent=fmt(U('slideOf'),state.slide+1,total);
+  el('prevBtn').textContent=(document.documentElement.dir==='rtl'?'→ ':'← ')+U('prev');
+  el('nextBtn').textContent=U('next')+(document.documentElement.dir==='rtl'?' ←':' →');
+  el('prevBtn').disabled=state.slide===0;
+  el('nextBtn').disabled=state.slide===total-1;
+}
+function goSlide(n){
+  var total=DATA.slides.length;
+  state.slide=Math.max(0,Math.min(total-1,n));
+  updateDeckUI();
+}
+
+function renderGuide(){
+  var total=DATA.guidelines.length, done=state.done.size;
+  var pct=total?Math.round(done/total*100):0;
+  var deg=pct*3.6;
+  el('guideHero').innerHTML='<div><span class="eyebrow">'+esc(U('guideEyebrow'))+'</span><h2>'+esc(U('guideTitle'))+'</h2><p>'+esc(U('guideSub'))+'</p></div><div class="ring-wrap"><div class="ring" style="background:conic-gradient(var(--gold) '+deg+'deg, rgba(255,255,255,.2) 0)"><span>'+done+'/'+total+'</span></div><div class="ring-label"><b>'+esc(U('sideProgress'))+'</b>'+esc(fmt(U('doneOf'),done,total))+'</div></div>';
+  var counts={};
+  DATA.guidelines.forEach(function(g){ counts[g.role]=(counts[g.role]||0)+1; });
+  var fh='<span class="badge role">'+esc(U('filterLabel'))+'</span>';
+  fh+='<button type="button" class="chip'+(state.guideRole==='all'?' active':'')+'" data-gfilter="all">'+esc(U('roleAll'))+'<span class="count">'+total+'</span></button>';
+  ROLE_ORDER.forEach(function(r){ if(r==='all'||!counts[r]) return; fh+='<button type="button" class="chip'+(state.guideRole===r?' active':'')+'" data-gfilter="'+r+'">'+esc(U('role'+r.charAt(0).toUpperCase()+r.slice(1)))+'<span class="count">'+counts[r]+'</span></button>'; });
+  el('guideFilters').innerHTML=fh;
+  var list='';
+  DATA.guidelines.forEach(function(g){
+    if(state.guideRole!=='all' && g.role!==state.guideRole) return;
+    var d=langData(g), isDone=state.done.has(g.id);
+    var roleKey='role'+g.role.charAt(0).toUpperCase()+g.role.slice(1);
+    var whenKey='when'+g.when.charAt(0).toUpperCase()+g.when.slice(1);
+    list+='<div class="guide-card'+(isDone?' done':'')+'" data-gid="'+g.id+'"><input type="checkbox" class="guide-check" data-gid="'+g.id+'" '+(isDone?'checked':'')+' aria-label="'+esc(d.title)+'"><div class="guide-main"><div class="guide-meta"><span class="badge role">'+esc(U(roleKey))+'</span><span class="badge when">'+esc(U(whenKey))+'</span></div><div class="guide-title">'+esc(d.title)+'</div><div class="guide-text">'+esc(d.text)+'</div></div></div>';
+  });
+  el('guideList').innerHTML=list;
+  var tl=DATA.slides.filter(function(s){return s.id==='timeline';})[0];
+  var mini='';
+  if(tl){ langData(tl).items.forEach(function(it){ mini+='<div class="mini-date"><b>'+esc(it.k)+'</b><span>'+esc(it.v)+'</span></div>'; }); }
+  el('guideSide').innerHTML='<div class="side-card"><h3>'+esc(U('sideProgress'))+'</h3><div class="progress-line"><i style="width:'+pct+'%"></i></div><p>'+esc(fmt(U('doneOf'),done,total))+'</p><p>'+esc(U('markedHint'))+'</p></div><div class="side-card"><h3>'+esc(U('sideDates'))+'</h3>'+mini+'</div><div class="side-card side-actions"><h3>'+esc(U('sideActions'))+'</h3><button type="button" class="icon-btn" data-view="deck">'+esc(U('backDeck'))+'</button><button type="button" class="icon-btn" id="printBtn">'+esc(U('printGuide'))+'</button><button type="button" class="icon-btn" id="resetGuideBtn">'+esc(U('resetGuide'))+'</button></div>';
+}
+function toggleGuide(id){
+  if(state.done.has(id)) state.done.delete(id); else state.done.add(id);
+  save('webinarDone',Array.from(state.done)); renderGuide();
+}
+
+function renderQuiz(){
+  var total=DATA.quiz.length, answered=0, score=0;
+  DATA.quiz.forEach(function(q){ if(typeof state.quiz[q.id]==='number'){ answered++; if(state.quiz[q.id]===q.answer) score++; } });
+  el('quizHero').innerHTML='<div><span class="eyebrow">'+esc(U('quizEyebrow'))+'</span><h2>'+esc(U('quizTitle'))+'</h2><p>'+esc(U('quizSub'))+'</p></div><div class="quiz-score"><b>'+score+'/'+total+'</b><span>'+esc(U('scoreLabel'))+'</span></div>';
+  var h='';
+  DATA.quiz.forEach(function(q,qi){
+    var d=langData(q), sel=state.quiz[q.id], has=typeof sel==='number', ok=has&&sel===q.answer;
+    h+='<div class="q-card"><div class="q-num">'+esc((qi+1)+' / '+total)+'</div><div class="q-text">'+esc(d.q)+'</div><div class="q-opts">';
+    d.opts.forEach(function(opt,oi){
+      var cls='q-opt'; if(has){ cls+=' disabled'; if(oi===q.answer) cls+=' correct'; else if(oi===sel) cls+=' wrong'; }
+      h+='<button type="button" class="'+cls+'" data-qid="'+q.id+'" data-opt="'+oi+'" '+(has?'disabled':'')+'><span class="letter">'+['A','B','C','D'][oi]+'</span><span>'+esc(opt)+'</span></button>';
+    });
+    h+='</div>';
+    if(has){ h+='<div class="q-feedback show '+(ok?'ok':'no')+'">'+esc(ok?U('correct'):(U('wrongPrefix')+d.opts[q.answer]+'. '))+esc(d.exp||'')+'</div>'; }
+    h+='</div>';
+  });
+  if(answered===total && total>0){
+    h+='<div class="quiz-done show"><b>'+score+'/'+total+'</b><div>'+esc(U('quizDone'))+' '+esc(fmt(U('quizDoneText'),score,total))+'</div><button type="button" class="nav-btn secondary" id="resetQuizBtn" style="margin-top:14px">'+esc(U('tryAgain'))+'</button></div>';
+  }
+  el('quizList').innerHTML=h;
+}
+function answerQuiz(qid,opt){
+  if(typeof state.quiz[qid]==='number') return;
+  state.quiz[qid]=opt; save('webinarQuiz',state.quiz); renderQuiz();
+}
+function resetQuiz(){ state.quiz={}; save('webinarQuiz',state.quiz); renderQuiz(); }
+
+function renderResources(){
+  el('resHero').innerHTML='<span class="eyebrow">'+esc(U('resEyebrow'))+'</span><h2>'+esc(U('resTitle'))+'</h2><p>'+esc(U('resSub'))+'</p>';
+  var h='';
+  DATA.resources.forEach(function(r){
+    var d=langData(r), icon=RES_ICONS[r.kind]||'◆';
+    h+='<div class="res-card"><div class="res-icon">'+icon+'</div><div><h3>'+esc(d.title)+'</h3><p>'+esc(d.text)+'</p>';
+    if(r.id==='r1') h+='<a class="res-link" href="https://youtu.be/Nmw2uRwOzKI" target="_blank" rel="noopener">'+esc(U('watchRecording'))+'</a>';
+    h+='</div></div>';
+  });
+  el('resGrid').innerHTML=h;
+}
+
+function applyStatic(){
+  el('brandTitle').textContent=U('appTitle');
+  el('brandSub').textContent=U('appSub');
+  el('tabDeck').textContent=U('tabDeck'); el('tabGuide').textContent=U('tabGuide'); el('tabQuiz').textContent=U('tabQuiz'); el('tabResources').textContent=U('tabResources');
+  el('btnOverview').textContent=U('overview'); el('btnFull').textContent=U('fullscreen');
+  el('deckHint').textContent=U('deckHint');
+}
+function renderAll(){
+  document.documentElement.lang=state.lang;
+  document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+  save('webinarLang',state.lang);
+  applyStatic(); renderDeck(); renderGuide(); renderQuiz(); renderResources();
+  document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===state.lang); });
+}
+function setLang(l){ state.lang=l; closeOverlay(); renderAll(); }
+
+function buildOverview(){
+  var d=DATA.slides.map(function(s,i){ var x=langData(s); return '<button type="button" class="ov-btn'+(i===state.slide?' active':'')+'" data-go="'+i+'"><span class="ov-num">'+(i+1)+'</span><span>'+esc(x.title)+'</span></button>'; }).join('');
+  el('overlayPanel').innerHTML='<div class="overlay-head"><div><h3>'+esc(U('overviewTitle'))+'</h3><div style="font-size:12px;color:#6b7d8d;margin-top:3px">'+esc(U('overviewHint'))+'</div></div><button type="button" class="icon-btn" id="closeOverlayBtn">'+esc(U('close'))+'</button></div><div class="overlay-grid">'+d+'</div>';
+}
+function openOverview(){ buildOverview(); el('overlay').classList.remove('hidden'); }
+function closeOverlay(){ el('overlay').classList.add('hidden'); }
+function setView(v){
+  state.view=v;
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.toggle('active', x.id==='view-'+v); });
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('active', b.dataset.view===v); });
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var tab=t.closest('.tab'); if(tab){ setView(tab.dataset.view); return; }
+  var viewBtn=t.closest('[data-view]'); if(viewBtn){ setView(viewBtn.dataset.view); return; }
+  var langBtn=t.closest('.lang-btn'); if(langBtn){ setLang(langBtn.dataset.lang); return; }
+  if(t.closest('#btnOverview')){ openOverview(); return; }
+  if(t.closest('#closeOverlayBtn') || t.id==='overlay'){ closeOverlay(); return; }
+  var ovBtn=t.closest('.ov-btn'); if(ovBtn){ var n=Number(ovBtn.dataset.go); closeOverlay(); setView('deck'); goSlide(n); return; }
+  if(t.closest('#btnFull')){ if(!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); else if(document.exitFullscreen) document.exitFullscreen().catch(function(){}); return; }
+  if(t.closest('#prevBtn')){ goSlide(state.slide-1); return; }
+  if(t.closest('#nextBtn')){ goSlide(state.slide+1); return; }
+  var tlBtn=t.closest('.tl-btn'); if(tlBtn){ var idx=Number(tlBtn.dataset.tl); var slide=tlBtn.closest('.slide-card'); var items=langData(DATA.slides[Number(slide.dataset.slide)]).items; slide.querySelectorAll('.tl-btn').forEach(function(b){ b.classList.toggle('active', b===tlBtn); }); var det=slide.querySelector('#tlDetail'); det.querySelector('.tl-big').textContent=items[idx].k; det.querySelector('.tl-text').textContent=items[idx].v; return; }
+  var chip=t.closest('[data-gfilter]'); if(chip){ state.guideRole=chip.dataset.gfilter; renderGuide(); return; }
+  var card=t.closest('.guide-card'); if(card && !t.classList.contains('guide-check')){ toggleGuide(card.dataset.gid); return; }
+  var qopt=t.closest('.q-opt'); if(qopt && !qopt.disabled){ answerQuiz(qopt.dataset.qid,Number(qopt.dataset.opt)); return; }
+  if(t.closest('#printBtn')){ window.print(); return; }
+  if(t.closest('#resetGuideBtn')){ state.done=new Set(); save('webinarDone',[]); renderGuide(); return; }
+  if(t.closest('#resetQuizBtn')){ resetQuiz(); return; }
+});
+document.addEventListener('change',function(e){
+  var cb=e.target.closest('.guide-check'); if(cb){ toggleGuide(cb.dataset.gid); }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ closeOverlay(); return; }
+  if(state.view!=='deck') return;
+  if(e.key==='ArrowRight'){ goSlide(state.slide+1); }
+  if(e.key==='ArrowLeft'){ goSlide(state.slide-1); }
+});
+renderAll();
+setView('deck');
+
+</script>
+</body>
+</html>
