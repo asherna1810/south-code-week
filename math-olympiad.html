@@ -196,6 +196,9 @@ details.qa .qa-a{padding:0 17px 15px;color:var(--muted);font-size:15px;line-heig
 .final-links{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0 10px}
 .final-link{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-weight:800;font-size:14px}
 .final-link:hover{background:rgba(255,255,255,.14)}
+.card.wide{grid-column:1/-1}
+.yt-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#FF4D4D,#C4302B);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;box-shadow:0 8px 22px -12px rgba(255,77,77,.9)}
+.yt-link:hover{filter:brightness(1.08)}
 .wa-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;box-shadow:0 8px 22px -12px rgba(37,211,102,.9)}
 .wa-link:hover{filter:brightness(1.08)}
 .final-link.gold{background:linear-gradient(135deg,var(--gold),#FF9F1C);color:#231500;border-color:transparent;box-shadow:0 10px 26px -12px rgba(255,180,40,.8)}
@@ -400,6 +403,9 @@ const I18N = {
   tool4Title:["חומרים ומכתב להורים","مواد ورسالة للوالدين"],
   tool4Text:["בארגז הכלים. חלק מהמשתתפים דיווחו שלא מצאו; הובטח מענה מסודר.","في صندوق الأدوات. أشار بعض المشاركين إلى عدم العثور عليها؛ ووُعد بردّ منظّم."],
   toolRecording:["ההקלטה בענן הופעלה, והמארגנות הבטיחו מענה מסודר על השאלות בסיום ההדרכה.","تم تشغيل التسجيل السحابي، ووعدت المنظمات بالرد المنظم على الأسئلة بعد انتهاء الإرشاد."],
+  tool5Title:["הפעלת „ראש בראש” — מדריך למורה","تشغيل «وجهاً لوجه» — دليل للمعلم"],
+  tool5Text:["סרטון הדרכה קצר של מטיפיק שמראה כיצד המורה מפעיל את „ראש בראש” בכיתה.","فيديو إرشادي قصير من Matific يوضح كيف يشغّل المعلم لعبة «وجهاً لوجه» في الصف."],
+  tool5Link:["לצפייה בסרטון","لمشاهدة الفيديو"],
 
   s9Kicker:["מהצ׳אט","من الدردشة"],
   s9Title:["שאלות שעלו","أسئلة طُرحت"],
@@ -548,6 +554,7 @@ return `<section class="slide" data-slide="toolbox"><div class="wrap"><div class
 <div class="card"><span class="ic">☎️</span><h3>${t('tool2Title')}</h3><p>${t('tool2Text')}</p></div>
 <div class="card"><span class="ic">🎬</span><h3>${t('tool3Title')}</h3><p>${t('tool3Text')}</p></div>
 <div class="card"><span class="ic">🧰</span><h3>${t('tool4Title')}</h3><p>${t('tool4Text')}</p></div>
+<div class="card wide"><span class="ic">🎮</span><h3>${t('tool5Title')}</h3><p>${t('tool5Text')}</p><a class="yt-link" href="https://www.youtube.com/watch?v=bC_OSR4empY" target="_blank" rel="noopener">▶ ${t('tool5Link')} <span>↗</span></a></div>
 </div>
 <div class="callout cyan"><span class="co-ic">☁️</span><span>${t('toolRecording')}</span></div></div></section>`;}
 
