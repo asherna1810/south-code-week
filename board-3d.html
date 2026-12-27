@@ -76,8 +76,8 @@ button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 
 .dice-box{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:22px;padding:12px;box-shadow:0 10px 24px rgba(30,60,150,.14);display:flex;flex-direction:column;gap:8px}
 .dice-wrap{background:linear-gradient(180deg,#eef5ff,#dfeaff);border:1px solid #d0e0ff;border-radius:18px;padding:10px 6px 4px;box-shadow:inset 0 2px 10px rgba(40,80,180,.1)}
-.dice{display:flex;justify-content:center;align-items:center;gap:20px;perspective:820px;direction:ltr;padding:8px 0 12px}
-.die{--s:74px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.28,.62,.3,1);flex:0 0 var(--s)}
+.dice{display:flex;justify-content:center;align-items:center;perspective:820px;direction:ltr;padding:12px 0 16px}
+.die{--s:90px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.28,.62,.3,1);flex:0 0 var(--s)}
 .face{position:absolute;inset:0;border-radius:16%;background:linear-gradient(145deg,#ffffff 0%,#e9f0ff 100%);border:1px solid #c3d4f5;
   display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12%;
   box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),inset 0 -5px 9px rgba(70,100,180,.14)}
@@ -191,12 +191,11 @@ button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 .brand h1{font-size:1rem}
   .logo{width:40px;height:40px;flex-basis:40px;font-size:1.25rem;border-radius:12px}
   .modal{padding:20px 16px;border-radius:24px}
-  .die{--s:60px}
-  .dice{gap:16px}
+  .die{--s:70px}
   .pawn{width:3.9%}
   .credit{display:none}
 }
-@media (max-width:400px){ .die{--s:54px} }
+@media (max-width:400px){ .die{--s:62px} }
 @media (prefers-reduced-motion:reduce){
   .tile-glow,.trophy{animation:none}
   .die{transition-duration:.35s}
@@ -248,12 +247,11 @@ button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
     <div class="dice-box">
       <div class="dice-wrap">
         <div class="dice" aria-hidden="true">
-          <div class="die" id="die1"></div>
-          <div class="die" id="die2"></div>
+          <div class="die" id="die"></div>
         </div>
         <div class="dice-sum" id="diceSum"></div>
       </div>
-      <button id="rollBtn" class="roll-btn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-dice"></use></svg><span data-i18n="roll">הטל קוביות</span></button>
+      <button id="rollBtn" class="roll-btn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-dice"></use></svg><span data-i18n="roll">הטל קובייה</span></button>
       <div class="hint" id="hint" aria-live="polite"></div>
     </div>
 
@@ -270,7 +268,7 @@ button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
     <button class="ghost corner-lang" id="langBtn2" type="button"><span id="langLabel2">العربية</span></button>
     <div class="setup-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-dice"></use></svg></div>
     <h2 data-i18n="setupTitle">מי מצטרף למסע?</h2>
-    <p class="sub" data-i18n="setupSub">2–3 שחקנים · שתי קוביות · 50 משבצות · סולמות, נחשים ומשימות</p>
+    <p class="sub" data-i18n="setupSub">2–3 שחקנים · קובייה אחת · 50 משבצות · סולמות, נחשים ומשימות</p>
     <div class="seg" id="countSeg">
       <button type="button" data-n="2" data-i18n="players2" class="active">2 שחקנים</button>
       <button type="button" data-n="3" data-i18n="players3">3 שחקנים</button>
@@ -355,44 +353,44 @@ var MISSIONS={
 var UI={
  he:{
   title:'סולמות ונחשים – מסע התלת מיינקראפט', credit:'יוצר: אשר נחמני', rulesBtn:'איך משחקים?', newGame:'משחק חדש', langSwitch:'العربية',
-  turn:'התור של', setupTitle:'מי מצטרף למסע?', setupSub:'2–3 שחקנים · שתי קוביות · 50 משבצות · סולמות, נחשים ומשימות',
+  turn:'התור של', setupTitle:'מי מצטרף למסע?', setupSub:'2–3 שחקנים · קובייה אחת · 50 משבצות · סולמות, נחשים ומשימות',
   players2:'2 שחקנים', players3:'3 שחקנים', namePlaceholder:'שם השחקן', playerWord:'שחקן', start:'מתחילים לשחק',
-  roll:'הטל קוביות', rolling:'הקוביות מתגלגלות…', turnHint:'{name}, תורך! הטילו את הקוביות',
-  doubles:'דאבל! תור נוסף!', ladder:'סולם! {a} → {b} – מטפסים למעלה!', snake:'נחש! {a} → {b} – מחליקים למטה!',
+  roll:'הטל קובייה', rolling:'הקובייה מתגלגלת…', rolled:'יצא {n}', turnHint:'{name}, תורך! הטיל את הקובייה',
+  ladder:'סולם! {a} → {b} – מטפסים למעלה!', snake:'נחש! {a} → {b} – מחליקים למטה!',
   bounce:'מעל 50 – חוזרים אחורה {n} משבצות', advanceMsg:'קדימה {n} משבצות!', backMsg:'אחורה {n} משבצות', loseMsg:'הפסדת את התור',
   undoMsg:'Undo! חזרת למקום הקודם', noneMsg:'כל הכבוד, המשימה בוצעה!', skip:'לא הפעם – ממשיכים', doneBtn:'ביצעתי – ממשיכים',
   rollAgain:'מדפסת מהירה! זרוק שוב', missionTitle:'משימה במשבצת {n}', win:'ניצחון!', winText:'{name} הגיע בדיוק למשבצת 50!',
   playAgain:'שחקו שוב', close:'סגור', players:'שחקנים', atTile:'משבצת {n}', rulesTitle:'איך משחקים?',
   rules:[
-   '2 או 3 שחקנים. מציבים חייל על התחלה (1), ובכל תור זורקים את 2 הקוביות.',
-   'דאבל (שתי קוביות זהות)? מקבלים תור נוסף!',
+   '2 או 3 שחקנים. כל אחד בוחר חייל ומציב אותו על התחלה (1).',
+   'בכל תור שחקן אחד מטיל את הקובייה, מתקדם לפי המספר שיצא, ואז התור עובר לשחקן הבא.',
    'תחתית סולם? טפסו למעלה! מסלול פילמנט? החליקו עד הסוף.',
-   'משבצת משימה: סורקים את ה־QR ומבצעים. ויכוח? המורה מחליט.',
+   'משבצת משימה: מבצעים את הפעילות. ויכוח? המורה מחליט.',
    'לסיום (50) מגיעים רק במספר מדויק. עודף? חוזרים אחורה את ההפרש.'
   ]
  },
  ar:{
   title:'السلالم والثعابين – رحلة الثري دي ماينكرافت', credit:'المُصمّم: آشر نحماني', rulesBtn:'كيف نلعب؟', newGame:'لعبة جديدة', langSwitch:'עברית',
-  turn:'دور', setupTitle:'من ينضم إلى الرحلة؟', setupSub:'2–3 لاعبين · حجرا نرد · 50 مربّعًا · سلالم وثعابين ومهامّ',
+  turn:'دور', setupTitle:'من ينضم إلى الرحلة؟', setupSub:'2–3 لاعبين · حجر نرد واحد · 50 مربّعًا · سلالم وثعابين ومهامّ',
   players2:'لاعبان', players3:'3 لاعبين', namePlaceholder:'اسم اللاعب', playerWord:'لاعب', start:'لنبدأ اللعب',
-  roll:'ارمِ النرد', rolling:'النرد يتدحرج…', turnHint:'{name}، دورك! ارمِ النرد',
-  doubles:'دوبل! دور إضافي!', ladder:'سُلَّم! {a} → {b} – نصعد إلى الأعلى!', snake:'ثعبان! {a} → {b} – ننزلق إلى الأسفل!',
+  roll:'ارمِ النرد', rolling:'النرد يتدحرج…', rolled:'ظهر {n}', turnHint:'{name}، دورك! ارمِ النرد',
+  ladder:'سُلَّم! {a} → {b} – نصعد إلى الأعلى!', snake:'ثعبان! {a} → {b} – ننزلق إلى الأسفل!',
   bounce:'أكثر من 50 – نرجع إلى الخلف {n} مربّعات', advanceMsg:'تقدّم {n} مربّعات!', backMsg:'ارجع {n} مربّعات', loseMsg:'خسرت دورك',
   undoMsg:'Undo! عُدت إلى مكانك السابق', noneMsg:'أحسنت، تمّ تنفيذ المهمّة!', skip:'ليس هذه المرة – نكمل', doneBtn:'نفّذتُ – لنكمل',
   rollAgain:'طابعة سريعة! ارمِ النرد مجددًا', missionTitle:'مهمّة في المربّع {n}', win:'فوز!', winText:'{name} وصل بالضبط إلى المربّع 50!',
   playAgain:'العبوا مجددًا', close:'إغلاق', players:'اللاعبون', atTile:'مربّع {n}', rulesTitle:'كيف نلعب؟',
   rules:[
-   '2–3 لاعبين. يضع كل لاعب قطعته على البداية (1)، وفي كل دور نرمي حجري النرد.',
-   'دوبل (نفس الرقم على الحجرين)؟ تحصل على دور إضافي!',
+   '2–3 لاعبين. كل لاعب يختار قطعته ويضعها على البداية (1).',
+   'في كل دور يرمي لاعب واحد حجر النرد، يتقدّم حسب الرقم الذي يظهر، ثم ينتقل الدور إلى اللاعب التالي.',
    'أسفل سُلَّم؟ اصعد للأعلى! طريق الفيلمنت؟ انزلق حتى النهاية.',
-   'مربّع مهمّة: امسح رمز QR ونفّذ النشاط. عند الجدل؟ المعلّم يقرّر.',
+   'مربّع مهمّة: نفّذ النشاط. عند الجدل؟ المعلّم يقرّر.',
    'الوصول إلى النهاية (50) بالعدد الدقيق فقط. إذا زاد؟ نرجع للخلف بمقدار الزيادة.'
   ]
  }
 };
 
 /* =====================  state + helpers  ===================== */
-var state={lang:'he',n:2,names:[],players:[],cur:0,busy:false,started:false,gen:0,turnStart:1,spinX:[0,0],spinY:[0,0],winner:''};
+var state={lang:'he',n:2,names:[],players:[],cur:0,busy:false,started:false,gen:0,turnStart:1,spinX:[0],spinY:[0],winner:''};
 function $(s){return document.querySelector(s);}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function t(key,params){var s=(UI[state.lang]&&UI[state.lang][key]!=null)?UI[state.lang][key]:key; if(params){for(var k in params){s=s.split('{'+k+'}').join(params[k]);}} return s;}
@@ -437,11 +435,11 @@ function buildDie(el){
    el.appendChild(f);
  }
 }
-function animDie(el,val,i){
+function animDie(el,val){
  var base={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]}[val];
- state.spinX[i]+=3+Math.floor(Math.random()*3);
- state.spinY[i]+=3+Math.floor(Math.random()*3);
- el.style.transform='rotateX(-14deg) rotateY(16deg) rotateX('+(base[0]+360*state.spinX[i])+'deg) rotateY('+(base[1]+360*state.spinY[i])+'deg)';
+ state.spinX[0]+=3+Math.floor(Math.random()*3);
+ state.spinY[0]+=3+Math.floor(Math.random()*3);
+ el.style.transform='rotateX(-14deg) rotateY(16deg) rotateX('+(base[0]+360*state.spinX[0])+'deg) rotateY('+(base[1]+360*state.spinY[0])+'deg)';
 }
 
 /* =====================  pawns + board glow  ===================== */
@@ -525,16 +523,14 @@ function startGame(){
 async function roll(){
  if(!state.started||state.busy||anyOverlayOpen()) return;
  var g=state.gen; state.busy=true; setRollEnabled(false); setHint(t('rolling')); setDiceSum('');
- var d1=1+Math.floor(Math.random()*6), d2=1+Math.floor(Math.random()*6);
- animDie($('#die1'),d1,0); animDie($('#die2'),d2,1);
+ var d=1+Math.floor(Math.random()*6);
+ animDie($('#die'),d);
  await sleep(1120); if(g!==state.gen) return;
- var sumHTML='<span dir="ltr">'+d1+' + '+d2+' = '+(d1+d2)+'</span>';
- if(d1===d2) sumHTML+=' &nbsp;•&nbsp; '+t('doubles');
- setDiceSum(sumHTML);
- await sleep(340); if(g!==state.gen) return;
+ setDiceSum(t('rolled',{n:d}));
+ await sleep(400); if(g!==state.gen) return;
  var p=state.players[state.cur]; state.turnStart=p.pos;
- await moveForward(p,d1+d2,g); if(g!==state.gen) return;
- await resolveTile(p,{doubles:d1===d2},g);
+ await moveForward(p,d,g); if(g!==state.gen) return;
+ await resolveTile(p,{},g);
 }
 async function hop(p,g){
  layoutPawns(); updatePlayersList();
@@ -576,7 +572,7 @@ async function afterArrival(p,opts,g){
  var m=MISSIONS[p.pos]; if(!m) return finishTurn(opts,g);
  var res=await showMission(p.pos,g); if(g!==state.gen) return;
  if(m.kind==='again'){ state.busy=false; setRollEnabled(true); setHint(t('rollAgain')); return; }
- if(m.kind==='lose'){ setHint(t('loseMsg')); await sleep(600); if(g!==state.gen) return; return finishTurn({doubles:false},g); }
+ if(m.kind==='lose'){ setHint(t('loseMsg')); await sleep(600); if(g!==state.gen) return; return finishTurn({},g); }
  if(m.kind==='undo'){
    setHint(t('undoMsg')); await sleep(380); if(g!==state.gen) return;
    await slidePawnTo(p,state.turnStart,g); if(g!==state.gen) return;
@@ -599,7 +595,6 @@ async function afterArrival(p,opts,g){
 }
 function finishTurn(opts,g){
  if(g!==state.gen) return;
- if(opts&&opts.doubles){ state.busy=false; setRollEnabled(true); updatePlayersList(); setHint(t('doubles')); return; }
  state.cur=(state.cur+1)%state.players.length; state.busy=false;
  updateTurnUI(); updatePlayersList(); layoutPawns(); setRollEnabled(true);
  setHint(t('turnHint',{name:state.players[state.cur].name}));
@@ -685,11 +680,10 @@ function toggleLang(){
  applyLang();
 }
 function init(){
- buildDie($('#die1')); buildDie($('#die2'));
- var d1=$('#die1'), d2=$('#die2');
- d1.style.transition='none'; d1.style.transform='rotateX(-14deg) rotateY(16deg) rotateX(-8deg) rotateY(6deg)';
- d2.style.transition='none'; d2.style.transform='rotateX(-14deg) rotateY(16deg) rotateX(6deg) rotateY(-10deg)';
- void d1.offsetWidth; d1.style.transition=''; d2.style.transition='';
+ buildDie($('#die'));
+ var d=$('#die');
+ d.style.transition='none'; d.style.transform='rotateX(-14deg) rotateY(16deg) rotateX(-8deg) rotateY(6deg)';
+ void d.offsetWidth; d.style.transition='';
 
  $('#countSeg').addEventListener('click',function(e){
    var b=e.target.closest('button'); if(!b) return;
